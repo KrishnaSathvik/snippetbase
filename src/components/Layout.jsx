@@ -151,6 +151,7 @@ function Footer() {
           <Link to="/snippets" className="hover:text-fg">Snippets</Link>
           <Link to="/cheat-sheets" className="hover:text-fg">Cheat Sheets</Link>
           <Link to="/library" className="hover:text-fg">My Library</Link>
+          <Link to="/about" className="hover:text-fg">About</Link>
           <a href="https://github.com/KrishnaSathvik/snippetbase" className="hover:text-fg" rel="noopener noreferrer" target="_blank">GitHub</a>
         </nav>
       </div>

@@ -18,7 +18,7 @@ export default function Home() {
     <>
       <Seo
         path="/"
-        description={`${snippets.length} copy-ready code snippets and ${cheatSheets.length} cheat sheets for SQL, Python, PySpark, dbt, Airflow, Kafka and Docker. Find it, understand it, use it.`}
+        description="Copy-ready SQL, Python, PySpark and data engineering snippets with explanations, examples and cheat sheets."
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'WebSite',

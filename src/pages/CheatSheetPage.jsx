@@ -45,8 +45,8 @@ export default function CheatSheetPage() {
   return (
     <div className="mx-auto flex max-w-6xl gap-10 px-4 py-8 sm:px-6 sm:py-10">
       <Seo
-        title={sheet.title}
-        description={`${sheet.description}. Quick reference with copy-ready examples.`}
+        title={/cheat sheet/i.test(sheet.title) ? sheet.title : `${sheet.title} — Cheat Sheet`}
+        description={`${sheet.description}. A printable quick reference in ${toc.length} sections, with copy-ready examples.`}
         path={path}
         type="article"
         jsonLd={{

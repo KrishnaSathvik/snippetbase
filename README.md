@@ -32,7 +32,10 @@ npm run verify   # run every snippet example and update src/data/verification.js
 
 1. `vite build` builds the client bundle.
 2. `vite build --ssr src/entry-server.jsx` builds a server renderer.
-3. `scripts/prerender.mjs` renders every public route to `dist/<path>.html` with its own title, description, canonical URL and JSON-LD, then writes `404.html`, `sitemap.xml` and `robots.txt`.
+3. `scripts/prerender.mjs` renders every public route to `dist/<path>.html` with its own title, description, canonical URL and JSON-LD, then writes `404.html`, `sitemap.xml` and `robots.txt`, `robots.txt` and `llms.txt`. The build fails if two indexable pages share a title or description.
+4. It also renders a 1200×630 social card for every indexable page into `dist/og/<path>.png` (`scripts/og.mjs`, using satori and resvg, about 15 seconds). Pages reference them with `og:image` and `twitter:card = summary_large_image`; the home page and noindex pages use `og/default.png`.
+
+`robots.txt` allows search engines and AI crawlers, including OAI-SearchBot, GPTBot, Claude-SearchBot, ClaudeBot and PerplexityBot. To stay in AI search but opt out of model training, move GPTBot and ClaudeBot into a `Disallow: /` group (see the comment in `scripts/prerender.mjs`).
 
 In the browser, React hydrates the pre-rendered HTML. On Vercel, `cleanUrls` serves `/snippets/sql/x` from `snippets/sql/x.html`, and unknown paths get `404.html` with a real 404 status.
 
@@ -52,7 +55,8 @@ src/
                    Library, LegacyRedirect, NotFound
   entry-server.jsx render(url) for pre-rendering
 scripts/
-  prerender.mjs      pre-renders pages, sitemap, robots.txt
+  prerender.mjs      pre-renders pages, sitemap, robots.txt, llms.txt, social cards
+  og.mjs             social card templates
   export-examples.mjs, verify.py   the verification runner (see docs/VERIFICATION.md)
 tests/               incl. searchBenchmark.js: the search relevance benchmark
 ```

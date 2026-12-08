@@ -12,6 +12,7 @@ import CheatSheetPage from './pages/CheatSheetPage';
 import Library from './pages/Library';
 import LegacyRedirect from './pages/LegacyRedirect';
 import NotFound from './pages/NotFound';
+import About from './pages/About';
 
 // Pages are imported eagerly (not lazy) so the pre-rendered HTML and the first
 // client render are identical; the page code is small next to the content.
@@ -29,6 +30,7 @@ export default function App() {
               <Route path="/cheat-sheets" element={<CheatSheetsIndex />} />
               <Route path="/cheat-sheets/:slug" element={<CheatSheetPage />} />
               <Route path="/library" element={<Library />} />
+              <Route path="/about" element={<About />} />
               <Route path="/snippet/:id" element={<LegacyRedirect />} />
               <Route path="/cheat-sheet/:id" element={<LegacyRedirect />} />
               <Route path="*" element={<NotFound />} />

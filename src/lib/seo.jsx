@@ -17,10 +17,28 @@ export const clampDescription = (s, max = 158) => {
   return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.\s]+$/, '') + '…';
 };
 
-export const buildHead = ({ title, description = DEFAULT_DESCRIPTION, path = '/', noindex = false, type = 'website', jsonLd }) => {
+export const HOME_TITLE = `${SITE_NAME} — Data engineering snippets and cheat sheets`;
+
+// Social card for a page: scripts/prerender.mjs writes one 1200x630 PNG per
+// indexable route at /og/<route>.png; the home page and noindex pages use the
+// site-wide card.
+export const OG_WIDTH = 1200;
+export const OG_HEIGHT = 630;
+export const ogImagePath = (path, noindex = false) => (noindex || path === '/' ? '/og/default.png' : `/og${path}.png`);
+
+export const buildHead = ({ title, description = DEFAULT_DESCRIPTION, path = '/', noindex = false, type = 'website', jsonLd, imageAlt }) => {
   description = clampDescription(description);
-  const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} — Practical code snippets and cheat sheets for developers`;
-  return { title: fullTitle, description, canonical: SITE_URL + (path === '/' ? '/' : path), noindex, type, jsonLd: jsonLd || null };
+  const fullTitle = title ? `${title} | ${SITE_NAME}` : HOME_TITLE;
+  return {
+    title: fullTitle,
+    description,
+    canonical: SITE_URL + (path === '/' ? '/' : path),
+    image: SITE_URL + ogImagePath(path, noindex),
+    imageAlt: imageAlt || (title ? `${title} on ${SITE_NAME}` : HOME_TITLE),
+    noindex,
+    type,
+    jsonLd: jsonLd || null,
+  };
 };
 
 const escapeAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -38,9 +56,15 @@ export const headToHtml = (h) =>
     `<meta property="og:url" content="${escapeAttr(h.canonical)}" />`,
     `<meta property="og:title" content="${escapeAttr(h.title)}" />`,
     `<meta property="og:description" content="${escapeAttr(h.description)}" />`,
-    '<meta name="twitter:card" content="summary" />',
+    `<meta property="og:image" content="${escapeAttr(h.image)}" />`,
+    `<meta property="og:image:width" content="${OG_WIDTH}" />`,
+    `<meta property="og:image:height" content="${OG_HEIGHT}" />`,
+    `<meta property="og:image:alt" content="${escapeAttr(h.imageAlt)}" />`,
+    '<meta name="twitter:card" content="summary_large_image" />',
     `<meta name="twitter:title" content="${escapeAttr(h.title)}" />`,
     `<meta name="twitter:description" content="${escapeAttr(h.description)}" />`,
+    `<meta name="twitter:image" content="${escapeAttr(h.image)}" />`,
+    `<meta name="twitter:image:alt" content="${escapeAttr(h.imageAlt)}" />`,
     h.jsonLd ? `<script type="application/ld+json">${safeJson(h.jsonLd)}</script>` : '',
   ]
     .filter(Boolean)
@@ -73,6 +97,13 @@ export function Seo(props) {
     setMeta('meta[property="og:title"]', 'property', 'og:title', head.title);
     setMeta('meta[property="og:description"]', 'property', 'og:description', head.description);
     setMeta('meta[property="og:url"]', 'property', 'og:url', head.canonical);
+    setMeta('meta[property="og:type"]', 'property', 'og:type', head.type);
+    setMeta('meta[property="og:image"]', 'property', 'og:image', head.image);
+    setMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', head.imageAlt);
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', head.title);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', head.description);
+    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', head.image);
+    setMeta('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', head.imageAlt);
     document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
     if (head.jsonLd) {
       const s = document.createElement('script');
@@ -80,7 +111,7 @@ export function Seo(props) {
       s.textContent = JSON.stringify(head.jsonLd);
       document.head.appendChild(s);
     }
-  }, [head.title, head.description, head.canonical, head.noindex, JSON.stringify(head.jsonLd)]);
+  }, [head.title, head.description, head.canonical, head.noindex, head.image, head.type, JSON.stringify(head.jsonLd)]);
 
   return null;
 }

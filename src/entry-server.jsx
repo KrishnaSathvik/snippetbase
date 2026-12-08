@@ -4,6 +4,7 @@ import App from './App.jsx';
 import { HeadContext, headToHtml, buildHead } from './lib/seo';
 
 export { snippets, cheatSheets, languageList, snippetPath, cheatSheetPath, SITE_URL } from './content';
+export { languageLabel, languageColor } from './content/languages';
 
 export function render(url) {
   const collector = { head: null };
