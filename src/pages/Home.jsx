@@ -1,17 +1,12 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, FileText, Search } from 'lucide-react';
-import { cheatSheets, cheatSheetPath, getSnippetById, languageList, snippets, snippetPath } from '../content';
+import { FileText } from 'lucide-react';
+import { cheatSheets, cheatSheetPath, languageList } from '../content';
 import { Seo } from '../lib/seo';
-import { useSearchDialog } from '../components/SearchDialog';
-import CodeBlock from '../components/CodeBlock';
-import { LanguageBadge } from '../components/ui';
 import { languageLabel } from '../content/languages';
 
-const FEATURED_SHEETS = ['sql-window-functions-visual-guide', 'pyspark-functions-cheat-sheet', 'git-commands-for-data-engineers', 'regex-patterns-for-data-cleaning'];
+const FEATURED_SHEETS = ['sql-window-functions-visual-guide', 'prompt-and-structured-output', 'pyspark-functions-cheat-sheet', 'classification-metrics'];
 
 export default function Home() {
-  const { open } = useSearchDialog();
-  const featured = getSnippetById('sql-deduplication-with-row-number');
   const sheets = FEATURED_SHEETS.map((id) => cheatSheets.find((c) => c.id === id)).filter(Boolean);
 
   return (
@@ -24,48 +19,16 @@ export default function Home() {
           '@type': 'WebSite',
           name: 'SnippetBase',
           url: 'https://snippetbase.dev/',
-          potentialAction: { '@type': 'SearchAction', target: 'https://snippetbase.dev/snippets?q={search_term_string}', 'query-input': 'required name=search_term_string' },
         }}
       />
-      <section className="border-b border-line">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:gap-10 sm:px-6 sm:py-14 lg:grid-cols-[1.05fr_1fr] lg:items-center">
-          <div className="min-w-0">
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">Find the code you need.</h1>
-            <p className="mt-3 max-w-xl text-base leading-relaxed text-muted sm:mt-4 sm:text-lg">
-              SQL, Python, PySpark, and more. Browse code snippets and cheat sheets, see how they work, and copy what you need.
-            </p>
-            <button
-              type="button"
-              onClick={open}
-              className="mt-6 flex h-12 w-full max-w-lg sm:mt-8 items-center gap-3 rounded-xl border border-line bg-surface px-4 text-left text-subtle shadow-sm transition hover:border-accent/50"
-            >
-              <Search size={18} />
-              <span className="flex-1 truncate">Search snippets, commands, and examples…</span>
-              <span className="hidden gap-0.5 sm:flex"><kbd className="kbd">⌘</kbd><kbd className="kbd">K</kbd></span>
-            </button>
-            <dl className="mt-6 hidden gap-8 text-sm sm:flex">
-              <div><dt className="text-subtle">Snippets</dt><dd className="font-mono text-lg font-semibold">{snippets.length}</dd></div>
-              <div><dt className="text-subtle">Cheat sheets</dt><dd className="font-mono text-lg font-semibold">{cheatSheets.length}</dd></div>
-              <div><dt className="text-subtle">Technologies</dt><dd className="font-mono text-lg font-semibold">{languageList.length}</dd></div>
-            </dl>
-          </div>
-          {featured && (
-            <Link to={snippetPath(featured)} className="group block min-w-0 rounded-2xl border border-line bg-surface p-4 shadow-sm transition hover:border-accent/40 sm:p-5">
-              <div className="mb-3 flex flex-wrap items-center gap-2">
-                <LanguageBadge language={featured.language} />
-                              </div>
-              <h2 className="text-lg font-semibold">Remove duplicate rows with ROW_NUMBER()</h2>
-              <p className="mb-4 mt-1 text-sm text-muted">{featured.description}, with sample input and output.</p>
-              <CodeBlock code={featured.code} language="sql" preview maxLines={8} />
-              <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent">
-                Read the snippet <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
-              </span>
-            </Link>
-          )}
-        </div>
-      </section>
+      <div className="page">
+        <header className="border-b border-line py-8 sm:py-10">
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Code snippets and cheat sheets</h1>
+          <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
+            Practical references for SQL, Python, PySpark, and the rest of the data stack. Browse by technology, or open a cheat sheet below.
+          </p>
+        </header>
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <section className="py-10 sm:py-12">
           <div className="mb-5 flex items-end justify-between">
             <h2 className="text-xl font-semibold tracking-tight">Browse by technology</h2>
@@ -90,7 +53,7 @@ export default function Home() {
         <section className="pb-4 pt-2">
           <div className="mb-5 flex items-end justify-between">
             <h2 className="text-xl font-semibold tracking-tight">Cheat sheets</h2>
-            <Link to="/cheat-sheets" className="text-sm font-medium text-accent hover:underline">All {cheatSheets.length}</Link>
+            <Link to="/cheat-sheets" className="text-sm font-medium text-accent hover:underline">All cheat sheets</Link>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2">
             {sheets.map((c) => (
@@ -107,7 +70,6 @@ export default function Home() {
             ))}
           </ul>
         </section>
-
       </div>
     </>
   );

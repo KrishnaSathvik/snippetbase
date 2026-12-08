@@ -77,6 +77,27 @@
       ],
       "date": "2026-12-08"
     },
+    "python-cosine-similarity": {
+      "key": "ba1bc8d67aea9b2e",
+      "engines": [
+        "Python 3.14.3"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-count-values-with-counter": {
+      "key": "95084c7b5368a28c",
+      "engines": [
+        "Python 3.14.3"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-cut-text-at-stop-marker": {
+      "key": "b2963b6c07f3b888",
+      "engines": [
+        "Python 3.14.3"
+      ],
+      "date": "2026-12-08"
+    },
     "python-dataclass-for-data-validation": {
       "key": "31985c35b5aded82",
       "engines": [
@@ -105,10 +126,45 @@
       ],
       "date": "2026-12-08"
     },
+    "python-extract-structured-object": {
+      "key": "345aa5a1aad938de",
+      "engines": [
+        "Python 3.14.3"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-fill-prompt-template": {
+      "key": "1351f5f552728fad",
+      "engines": [
+        "Python 3.14.3"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-group-sorted-rows": {
+      "key": "fc8c2203f35c28a0",
+      "engines": [
+        "Python 3.14.3"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-hold-out-rows-with-seed": {
+      "key": "27007b633d75a934",
+      "engines": [
+        "Python 3.14.3"
+      ],
+      "date": "2026-12-08"
+    },
     "python-json-handling-and-pretty-printing": {
       "key": "f9201080f57986f7",
       "engines": [
         "Python 3.13.18"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-one-hot-encode-labels": {
+      "key": "a9563aabece35e40",
+      "engines": [
+        "Python 3.14.3"
       ],
       "date": "2026-12-08"
     },
@@ -126,6 +182,20 @@
       ],
       "date": "2026-12-08"
     },
+    "python-precision-and-recall": {
+      "key": "76a0ec8767f5fb0a",
+      "engines": [
+        "Python 3.14.3"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-read-csv-rows": {
+      "key": "13946fa756c63913",
+      "engines": [
+        "Python 3.14.3"
+      ],
+      "date": "2026-12-08"
+    },
     "python-retry-decorator-with-exponential-backoff": {
       "key": "b3576b11043f2f6d",
       "engines": [
@@ -133,10 +203,45 @@
       ],
       "date": "2026-12-08"
     },
+    "python-scale-numbers-to-unit-range": {
+      "key": "f8b8f5476fb8e098",
+      "engines": [
+        "Python 3.14.3"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-shared-word-score": {
+      "key": "c4da136b2ad51f9c",
+      "engines": [
+        "Python 3.14.3"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-softmax-probabilities": {
+      "key": "c688bc929711a151",
+      "engines": [
+        "Python 3.14.3"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-split-text-into-overlapping-chunks": {
+      "key": "5b9015574b74a9cd",
+      "engines": [
+        "Python 3.14.3"
+      ],
+      "date": "2026-12-08"
+    },
     "python-time-based-feature-engineering": {
       "key": "4eed5e6ff2b9da69",
       "engines": [
         "Python 3.13.18, pandas 3.1.2"
+      ],
+      "date": "2026-12-08"
+    },
+    "sql-anti-join-with-not-exists": {
+      "key": "765ba994a11eceef",
+      "engines": [
+        "SQLite 3.54.1"
       ],
       "date": "2026-12-08"
     },
@@ -164,11 +269,25 @@
       ],
       "date": "2026-12-08"
     },
+    "sql-filter-groups-with-having": {
+      "key": "bdfe297d18f49eac",
+      "engines": [
+        "SQLite 3.54.1"
+      ],
+      "date": "2026-12-08"
+    },
     "sql-find-gaps-in-sequences": {
       "key": "bd74b11b1d1bf022",
       "engines": [
         "SQLite 3.53.1",
         "DuckDB 2.0.1"
+      ],
+      "date": "2026-12-08"
+    },
+    "sql-moving-average": {
+      "key": "374c27c9d6012e70",
+      "engines": [
+        "SQLite 3.54.1"
       ],
       "date": "2026-12-08"
     },
@@ -180,11 +299,25 @@
       ],
       "date": "2026-12-08"
     },
+    "sql-rank-and-dense-rank": {
+      "key": "92216698d24f33a1",
+      "engines": [
+        "SQLite 3.54.1"
+      ],
+      "date": "2026-12-08"
+    },
     "sql-recursive-cte-for-hierarchies": {
       "key": "a6315c70b224c1b9",
       "engines": [
         "SQLite 3.53.1",
         "DuckDB 2.0.1"
+      ],
+      "date": "2026-12-08"
+    },
+    "sql-replace-nulls-with-coalesce": {
+      "key": "0061fc10ac6f42b9",
+      "engines": [
+        "SQLite 3.54.1"
       ],
       "date": "2026-12-08"
     },

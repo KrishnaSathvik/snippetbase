@@ -20,7 +20,9 @@ describe('content catalogue', () => {
 
   it('ids do not change between loads (no generated ids)', async () => {
     const again = await import('../src/data/seedSnippets.js?reload');
-    expect(again.seedSnippets.map((s) => s.id)).toEqual(snippets.map((s) => s.id));
+    const extra = await import('../src/data/additions.js?reload');
+    const ids = [...again.seedSnippets, ...extra.additions].map((s) => s.id);
+    expect(ids).toEqual(snippets.map((s) => s.id));
   });
 
   it('has no duplicate titles', () => {

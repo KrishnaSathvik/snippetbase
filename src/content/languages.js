@@ -12,7 +12,7 @@ export const LANGUAGES = {
 };
 
 export const CATEGORY_LABELS = {
-  airflow: 'Airflow', api: 'APIs', bash: 'Bash', css: 'CSS', databricks: 'Databricks', dbt: 'dbt',
+  ai: 'AI', airflow: 'Airflow', api: 'APIs', bash: 'Bash', css: 'CSS', databricks: 'Databricks', dbt: 'dbt',
   docker: 'Docker', git: 'Git', http: 'HTTP', kafka: 'Kafka', linux: 'Linux', markdown: 'Markdown',
   mongodb: 'MongoDB', numpy: 'NumPy', pandas: 'pandas', pyspark: 'PySpark', python: 'Python',
   regex: 'Regex', sql: 'SQL', vscode: 'VS Code', yaml: 'YAML',

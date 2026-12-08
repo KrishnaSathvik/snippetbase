@@ -32,14 +32,6 @@ function RunDetails({ snippet }) {
   );
 }
 
-const SECTIONS = [
-  { id: 'code', label: 'Code', when: () => true },
-  { id: 'example', label: 'Example', when: (s) => s.example },
-  { id: 'how-it-works', label: 'How it works', when: (s) => s.explanation },
-  { id: 'gotchas', label: 'Gotchas', when: (s) => s.gotchas.length },
-  { id: 'related', label: 'Related', when: (s, r) => r.length },
-];
-
 function OutputTable({ output }) {
   return (
     <div className="overflow-x-auto rounded-xl border border-line">
@@ -125,7 +117,6 @@ export default function SnippetPage() {
   if (!snippet) return <NotFound />;
 
   const related = relatedSnippets(snippet);
-  const sections = SECTIONS.filter((s) => s.when(snippet, related));
   const path = snippetPath(snippet);
   const crumbs = [
     { name: 'Snippets', path: '/snippets' },
@@ -139,7 +130,7 @@ export default function SnippetPage() {
   };
 
   return (
-    <div className="mx-auto flex max-w-6xl gap-10 px-4 py-8 sm:px-6 sm:py-10">
+    <div className="page py-8 sm:py-10">
       <Seo
         title={snippet.title}
         description={`${sentence(snippet.description)}${snippet.explanation ? ' ' + snippet.explanation.split('\n')[0] : ''}`.slice(0, 300)}
@@ -163,7 +154,7 @@ export default function SnippetPage() {
           ],
         }}
       />
-      <article className="min-w-0 max-w-3xl flex-1">
+      <article className="min-w-0">
         <Breadcrumbs items={crumbs} />
         <header>
           <h1 className="text-[1.6rem] font-semibold leading-tight tracking-tight sm:text-3xl">{snippet.title}</h1>
@@ -175,17 +166,6 @@ export default function SnippetPage() {
             ))}
             <span className="ml-auto"><FavoriteButton id={snippet.id} title={snippet.title} /></span>
           </div>
-          {sections.length > 2 && (
-            <nav aria-label="On this page" className="-mx-4 mt-4 overflow-x-auto px-4 xl:hidden">
-              <ul className="flex gap-2 whitespace-nowrap">
-                {sections.map((s) => (
-                  <li key={s.id}>
-                    <a href={`#${s.id}`} className="chip px-3 py-1 hover:border-accent/50 hover:text-fg">{s.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )}
         </header>
 
         <Section id="code" title="Code">
@@ -231,33 +211,13 @@ export default function SnippetPage() {
             </ul>
           </Section>
         )}
-      </article>
 
-      <aside aria-label="About this snippet" className="hidden w-56 shrink-0 xl:block print:!hidden">
-        <div className="sticky top-24 space-y-8 text-sm">
-          <nav aria-label="On this page">
-            <p className="eyebrow mb-3">On this page</p>
-            <ul className="space-y-2 border-l border-line">
-              {sections.map((s) => (
-                <li key={s.id}>
-                  <a href={`#${s.id}`} className="-ml-px block border-l border-transparent pl-3 text-muted hover:border-subtle hover:text-fg">{s.label}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <dl className="space-y-4">
-            {snippet.updatedAt && (
-              <div>
-                <dt className="eyebrow mb-1">Last updated</dt>
-                <dd className="text-muted"><time dateTime={snippet.updatedAt}>{snippet.updatedAt}</time></dd>
-              </div>
-            )}
-          </dl>
-          <Link to={`/snippets/${snippet.language}`} className="block text-accent hover:underline">
+        <p className="mt-10 border-t border-line pt-6">
+          <Link to={`/snippets/${snippet.language}`} className="link">
             More {languageLabel(snippet.language)} snippets →
           </Link>
-        </div>
-      </aside>
+        </p>
+      </article>
     </div>
   );
 }

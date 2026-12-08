@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { ListTree, Printer } from 'lucide-react';
+import { Printer } from 'lucide-react';
 import { cheatSheets, cheatSheetPath, getCheatSheet, SITE_URL } from '../content';
 import { languageLabel } from '../content/languages';
 import { Seo, breadcrumbJsonLd } from '../lib/seo';
@@ -43,7 +43,7 @@ export default function CheatSheetPage() {
   const more = cheatSheets.filter((c) => c.category === sheet.category && c.id !== sheet.id).slice(0, 4);
 
   return (
-    <div className="mx-auto flex max-w-6xl gap-10 px-4 py-8 sm:px-6 sm:py-10">
+    <div className="page py-8 sm:py-10">
       <Seo
         title={/cheat sheet/i.test(sheet.title) ? sheet.title : `${sheet.title} — Cheat Sheet`}
         description={`${sheet.description}. A printable quick reference in ${toc.length} sections, with copy-ready examples.`}
@@ -66,7 +66,7 @@ export default function CheatSheetPage() {
           ],
         }}
       />
-      <article className="min-w-0 max-w-3xl flex-1">
+      <article className="min-w-0">
         <div data-print="hide"><Breadcrumbs items={crumbs} /></div>
         <header className="mb-8 border-b border-line pb-6">
           <p className="eyebrow mb-2">{languageLabel(sheet.category)} cheat sheet</p>
@@ -80,21 +80,6 @@ export default function CheatSheetPage() {
           </div>
           <p className="mt-4 hidden text-xs text-subtle print:block">{SITE_URL}{path}</p>
         </header>
-        {toc.length > 1 && (
-          <details className="group mb-8 rounded-xl border border-line bg-surface xl:hidden" data-print="hide">
-            <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-sm font-medium">
-              <ListTree size={16} className="text-subtle" /> Jump to a section
-              <span className="ml-auto text-xs text-subtle">{toc.length} sections</span>
-            </summary>
-            <ul className="grid gap-1 border-t border-line px-2 py-2 text-sm sm:grid-cols-2">
-              {toc.map((h) => (
-                <li key={h.id}>
-                  <a href={`#${h.id}`} className="block rounded-md px-2 py-1.5 text-muted hover:bg-raised hover:text-fg">{h.text}</a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        )}
         <Markdown
           tokens={tokens}
           onCopy={() => {
@@ -113,20 +98,6 @@ export default function CheatSheetPage() {
           </section>
         )}
       </article>
-      {toc.length > 1 && (
-        <aside aria-label="Contents" className="hidden w-56 shrink-0 xl:block print:!hidden">
-          <nav aria-label="On this page" className="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto text-sm">
-            <p className="eyebrow mb-3">On this page</p>
-            <ul className="space-y-2 border-l border-line">
-              {toc.map((h) => (
-                <li key={h.id}>
-                  <a href={`#${h.id}`} className="-ml-px block border-l border-transparent pl-3 text-muted hover:border-subtle hover:text-fg">{h.text}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </aside>
-      )}
     </div>
   );
 }

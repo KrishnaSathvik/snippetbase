@@ -4147,6 +4147,229 @@ def hello():
     tags: ["markdown", "documentation", "writing"],
     createdAt: new Date("2025-02-10").toISOString(),
     updatedAt: new Date("2025-02-10").toISOString()
+  },
+
+  {
+    id: "sql-aggregation-and-nulls",
+    slug: "sql-aggregation-and-nulls",
+    title: "SQL Aggregation and NULL Handling",
+    category: "sql",
+    description: "GROUP BY, HAVING, COALESCE and the difference between a missing value and a zero",
+    content: `# SQL Aggregation and NULL Handling
+
+## Aggregates
+
+\`\`\`sql
+SELECT
+  customer_id,
+  COUNT(*)            AS rows,          -- counts every row
+  COUNT(amount)       AS amounts,       -- skips NULL amounts
+  SUM(amount)         AS total,         -- skips NULL amounts
+  AVG(amount)         AS average,
+  MIN(order_date)     AS first_order,
+  MAX(order_date)     AS last_order
+FROM orders
+GROUP BY customer_id;
+\`\`\`
+
+COUNT(*) counts rows. COUNT(column) counts rows where that column is not NULL.
+
+## WHERE filters rows, HAVING filters groups
+
+\`\`\`sql
+SELECT customer_id, SUM(amount) AS total
+FROM orders
+WHERE status = 'paid'              -- drop rows first
+GROUP BY customer_id
+HAVING SUM(amount) >= 100;         -- then drop small groups
+\`\`\`
+
+A condition on SUM, COUNT or AVG belongs in HAVING. Putting it in WHERE is a syntax error, because the aggregate does not exist yet.
+
+## Fill a NULL for display
+
+\`\`\`sql
+SELECT
+  product,
+  COALESCE(units, 0)          AS units,
+  COALESCE(note, 'unknown')   AS note
+FROM inventory;
+\`\`\`
+
+COALESCE returns the first argument that is not NULL. It does not treat an empty string as missing.
+
+\`\`\`sql
+-- Turn a blank string into NULL, then fill it
+SELECT COALESCE(NULLIF(note, ''), 'unknown') AS note
+FROM inventory;
+\`\`\`
+
+## Rows with no match
+
+\`\`\`sql
+SELECT c.customer_id, c.name
+FROM customers c
+WHERE NOT EXISTS (
+  SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id
+);
+\`\`\`
+
+NOT EXISTS stays correct when the other table contains NULL keys. NOT IN does not: one NULL in the list makes the whole test unknown.
+
+## Tips
+
+- ✅ Filter raw rows in WHERE and groups in HAVING
+- ✅ Use COALESCE when a report should show 0 instead of a blank
+- ✅ Prefer NOT EXISTS to NOT IN for anti-joins
+- ❌ Do not turn every NULL into 0 before you store it; you lose "we do not know yet"
+- ❌ Do not use COUNT(column) when you meant to count rows
+`,
+    tags: ["aggregation", "null", "group-by", "coalesce", "having"],
+    createdAt: new Date("2026-12-08").toISOString(),
+    updatedAt: new Date("2026-12-08").toISOString()
+  },
+
+  {
+    id: "prompt-and-structured-output",
+    slug: "prompt-and-structured-output",
+    title: "Prompt and Structured Output",
+    category: "ai",
+    description: "Write a prompt with a role, examples, and a shape the model must follow",
+    content: `# Prompt and Structured Output
+
+## Role, task, and the source text
+
+Keep the instruction, the source text, and the requested shape in separate blocks. Delimiters make it obvious which part the model should treat as data.
+
+\`\`\`text
+You are a reviewer. Use only the note below.
+
+Note:
+"""
+{note}
+"""
+
+Return one risk, in a single sentence.
+\`\`\`
+
+## A few examples beat a long lecture
+
+Show the input and the output you want, then the new input.
+
+\`\`\`text
+Note: Payment failed twice.
+Risk: The customer may abandon checkout.
+
+Note: Address field was blank.
+Risk: The shipment has nowhere to go.
+
+Note: {note}
+Risk:
+\`\`\`
+
+Two or three examples are enough. Make them different from each other, and different from the row you are about to send.
+
+## Ask for one object
+
+Name the keys. Say what to do when the answer is unknown.
+
+\`\`\`text
+Return one JSON object with keys "label" and "reason".
+label is "risk" or "ok".
+If the note does not say, use "ok" and a short reason.
+Do not add keys. Do not add a sentence before the object.
+\`\`\`
+
+## Stop, then cut
+
+Tell the model the marker that ends the answer. If the marker still comes back, drop it and everything after it.
+
+\`\`\`text
+Answer:
+{one sentence}
+###
+\`\`\`
+
+## Tips
+
+- ✅ Put the source text in delimiters so it is not mixed with the instruction
+- ✅ Name every key you expect, and what to write when the source is silent
+- ✅ Keep a few fixed examples in the template, not a new style each call
+- ❌ Do not ask for "a JSON object" and also for a friendly introduction
+- ❌ Do not trust a reply that has the object buried after a paragraph; parse the object, or reject the reply
+`,
+    tags: ["prompt", "few-shot", "structured-output"],
+    createdAt: new Date("2026-12-08").toISOString(),
+    updatedAt: new Date("2026-12-08").toISOString()
+  },
+
+  {
+    id: "classification-metrics",
+    slug: "classification-metrics",
+    title: "Classification Metrics",
+    category: "ai",
+    description: "Accuracy, precision, recall, and F1 for a yes-or-no prediction",
+    content: `# Classification Metrics
+
+Use one positive class, written here as 1. A true positive is a row where the truth is 1 and the prediction is 1.
+
+| | Predicted 1 | Predicted 0 |
+| --- | --- | --- |
+| Actual 1 | true positive | false negative |
+| Actual 0 | false positive | true negative |
+
+## Accuracy
+
+\`\`\`text
+accuracy = (true positives + true negatives) / all rows
+\`\`\`
+
+Accuracy is the share of rows that are right. It looks strong when almost every row is 0, even if the model never finds a 1.
+
+## Precision
+
+\`\`\`text
+precision = true positives / (true positives + false positives)
+\`\`\`
+
+Of the rows the model called positive, how many were positive? Low precision means a lot of false alarms.
+
+## Recall
+
+\`\`\`text
+recall = true positives / (true positives + false negatives)
+\`\`\`
+
+Of the rows that really were positive, how many did the model find? Low recall means missed cases.
+
+## F1
+
+\`\`\`text
+f1 = 2 * precision * recall / (precision + recall)
+\`\`\`
+
+F1 is high only when precision and recall are both high. If either one is 0, F1 is 0.
+
+## A worked set
+
+Truth: 1, 0, 1, 1, 0. Prediction: 1, 0, 0, 1, 1.
+
+- True positives: 2. False positives: 1. False negatives: 1. True negatives: 1.
+- Accuracy: 3/5 = 0.60
+- Precision: 2/3 = 0.67
+- Recall: 2/3 = 0.67
+
+## Tips
+
+- ✅ Report precision and recall for the class you act on, not accuracy alone
+- ✅ Keep the truth and the prediction in the same row order
+- ✅ Say what you do when the model predicts no positives, because precision has nothing to divide by
+- ❌ Do not average a metric across classes until you know whether each class should count the same
+- ❌ Do not compute the score on the rows the model was trained on and treat it as the score for new rows
+`,
+    tags: ["precision", "recall", "evaluation", "classification"],
+    createdAt: new Date("2026-12-08").toISOString(),
+    updatedAt: new Date("2026-12-08").toISOString()
   }
 ];
 

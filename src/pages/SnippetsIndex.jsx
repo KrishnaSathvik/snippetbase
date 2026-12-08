@@ -1,52 +1,36 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { Search, X } from 'lucide-react';
-import { languageList, snippets, snippetsByLanguage, getSnippetById } from '../content';
+import { useMemo } from 'react';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { languageList, snippets, snippetsByLanguage } from '../content';
 import { LANGUAGES } from '../content/languages';
-import { createIndex, runSearch } from '../lib/search';
 import { Seo, breadcrumbJsonLd } from '../lib/seo';
-import { useHydrated } from '../hooks/useHydrated';
 import SnippetRow from '../components/SnippetRow';
-import { Breadcrumbs, Container, PageHeader } from '../components/ui';
+import { Breadcrumbs, CategorySelect, Container, PageHeader, Pagination } from '../components/ui';
 import NotFound from './NotFound';
 
-let index;
-const getIndex = () => (index ||= createIndex());
+const PAGE_SIZE = 20;
 
 export default function SnippetsIndex() {
   const { language } = useParams();
+  const navigate = useNavigate();
   const meta = language ? LANGUAGES[language] : null;
-  const hydrated = useHydrated();
   const [params, setParams] = useSearchParams();
-  const [query, setQuery] = useState('');
-  const [sort, setSort] = useState('default');
 
-  // Read ?q= only after hydration so the pre-rendered list always matches.
-  useEffect(() => {
-    if (hydrated) setQuery(params.get('q') || '');
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hydrated]);
-
-  const base = useMemo(() => (language ? snippetsByLanguage(language) : snippets), [language]);
-
-  const list = useMemo(() => {
-    let out;
-    if (query.trim()) {
-      out = runSearch(getIndex(), query, { kind: 'snippet', language, limit: 200 }).map((r) => getSnippetById(r.id)).filter(Boolean);
-    } else if (sort === 'az') out = [...base].sort((a, b) => a.title.localeCompare(b.title));
-    else if (sort === 'updated') out = [...base].sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
-    else out = base;
-    return out;
-  }, [base, query, sort, language]);
+  const base = useMemo(() => {
+    const items = language ? snippetsByLanguage(language) : snippets;
+    return [...items].sort((a, b) => Number(b.recent) - Number(a.recent) || a.title.localeCompare(b.title));
+  }, [language]);
+  const pageCount = Math.max(1, Math.ceil(base.length / PAGE_SIZE));
+  const page = Math.min(pageCount, Math.max(1, Number(params.get('page')) || 1));
+  const list = base.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   if (language && !meta) return <NotFound />;
 
-  const updateQuery = (value) => {
-    setQuery(value);
+  const setPage = (nextPage) => {
     const next = new URLSearchParams(params);
-    if (value) next.set('q', value);
-    else next.delete('q');
-    setParams(next, { replace: true });
+    if (nextPage <= 1) next.delete('page');
+    else next.set('page', String(nextPage));
+    setParams(next);
+    window.scrollTo(0, 0);
   };
 
   const path = language ? `/snippets/${language}` : '/snippets';
@@ -70,73 +54,26 @@ export default function SnippetsIndex() {
         {meta ? meta.blurb : 'Copy-ready code for everyday data and backend work.'}
       </PageHeader>
 
-      <div className="mb-6 space-y-4">
-        <div className="relative">
-          <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-subtle" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => updateQuery(e.target.value)}
-            placeholder={meta ? `Filter ${meta.label} snippets…` : 'Filter snippets…'}
-            aria-label="Filter snippets"
-            className="input h-10 pl-9 pr-9"
-          />
-          {query && (
-            <button type="button" onClick={() => updateQuery('')} className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-md text-subtle hover:bg-raised" aria-label="Clear filter">
-              <X size={15} />
-            </button>
-          )}
-        </div>
-        <div className="flex flex-wrap items-center justify-end gap-2">
-          <nav aria-label="Technologies" className="-mx-1 flex flex-1 gap-1.5 overflow-x-auto px-1 pb-1 lg:hidden">
-            <FilterLink to="/snippets" active={!language}>All</FilterLink>
-            {languageList.map((l) => (
-              <FilterLink key={l.key} to={`/snippets/${l.key}`} active={language === l.key}>
-                {l.label} <span className="font-mono text-[11px] opacity-60">{l.count}</span>
-              </FilterLink>
-            ))}
-          </nav>
-          <label className="flex items-center gap-2 text-sm text-subtle">
-            <span className="sr-only sm:not-sr-only">Sort</span>
-            <select value={sort} onChange={(e) => setSort(e.target.value)} disabled={!!query} className="input h-8 w-auto py-0 pr-8">
-              <option value="default">Default</option>
-              <option value="az">A–Z</option>
-              <option value="updated">Recently updated</option>
-            </select>
-          </label>
-        </div>
+      <div className="mb-6">
+        <CategorySelect
+          value={language || 'all'}
+          onChange={(value) => navigate(value === 'all' ? '/snippets' : `/snippets/${value}`)}
+          options={languageList}
+        />
       </div>
 
-      {query && (
-        <p className="mb-2 px-4 text-sm text-subtle" aria-live="polite">
-          {list.length} result{list.length === 1 ? '' : 's'} for “{query}”
-        </p>
-      )}
       {list.length ? (
-        <ul className="divide-y divide-line border-y border-line">
-          {list.map((s) => <SnippetRow key={s.id} snippet={s} showLanguage={!language} />)}
-        </ul>
+        <>
+          <ul className="divide-y divide-line border-y border-line">
+            {list.map((s) => <SnippetRow key={s.id} snippet={s} showLanguage={!language} />)}
+          </ul>
+          <Pagination page={page} pageCount={pageCount} onPage={setPage} />
+        </>
       ) : (
         <div className="card px-6 py-14 text-center">
-          <p className="font-medium">{query ? <>No snippets match “{query}”.</> : 'No snippets to show.'}</p>
-          <p className="mt-1 text-sm text-muted">Try a shorter search, or look in another technology.</p>
-          <button type="button" className="btn-secondary mt-4" onClick={() => updateQuery('')}>Clear filter</button>
+          <p className="font-medium">No snippets to show.</p>
         </div>
       )}
     </Container>
-  );
-}
-
-function FilterLink({ to, active, children }) {
-  return (
-    <Link
-      to={to}
-      aria-current={active ? 'page' : undefined}
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-sm transition-colors ${
-        active ? 'border-accent bg-accent/10 font-medium text-accent-strong dark:text-accent' : 'border-line text-muted hover:border-subtle/50 hover:text-fg'
-      }`}
-    >
-      {children}
-    </Link>
   );
 }

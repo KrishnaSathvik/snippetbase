@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Download, FileText, HardDrive, Pencil, Plus, Star, Trash2, Upload } from 'lucide-react';
+import { Download, FileText, HardDrive, Pencil, Star, Trash2, Upload } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { cheatSheetPath, getCheatSheetById, getSnippetById, snippetPath } from '../content';
 import { languageLabel } from '../content/languages';
@@ -222,10 +222,10 @@ function Backup() {
 }
 
 export default function Library() {
-  const { ready, state, addPersonal, updatePersonal, deletePersonal } = useUserData();
+  const { ready, state, updatePersonal, deletePersonal } = useUserData();
   const [params, setParams] = useSearchParams();
   const [tab, setTab] = useState('saved');
-  const [editing, setEditing] = useState(null); // null | 'new' | snippet
+  const [editing, setEditing] = useState(null);
   const [openId, setOpenId] = useState(null);
 
   useEffect(() => {
@@ -248,14 +248,7 @@ export default function Library() {
   return (
     <Container>
       <Seo title="My Library" description="Your saved snippets and personal code library, stored in your browser." path="/library" noindex />
-      <PageHeader
-        title="My Library"
-        actions={
-          <button type="button" className="btn-primary" onClick={() => { selectTab('mine'); setEditing('new'); }}>
-            <Plus size={15} /> New snippet
-          </button>
-        }
-      >
+      <PageHeader title="My Library">
         Saved references and your own snippets. Stored privately in this browser.
       </PageHeader>
 
@@ -290,16 +283,11 @@ export default function Library() {
           <div className="space-y-4">
             {editing && (
               <SnippetForm
-                initial={editing === 'new' ? null : editing}
+                initial={editing}
                 onCancel={() => setEditing(null)}
                 onSave={(fields) => {
-                  if (editing === 'new') {
-                    const s = addPersonal(fields);
-                    if (s) { setOpenId(s.id); toast.success('Snippet added'); }
-                  } else {
-                    updatePersonal(editing.id, fields);
-                    toast.success('Snippet updated');
-                  }
+                  updatePersonal(editing.id, fields);
+                  toast.success('Snippet updated');
                   setEditing(null);
                 }}
               />
@@ -319,8 +307,8 @@ export default function Library() {
               </ul>
             ) : (
               !editing && (
-                <Empty icon={Plus} title="No snippets of your own yet" action={<button type="button" className="btn-primary" onClick={() => setEditing('new')}><Plus size={15} /> New snippet</button>}>
-                  Keep the queries and commands you reuse alongside the public reference. They are searchable with ⌘K.
+                <Empty icon={FileText} title="No snippets of your own">
+                  Saved snippets and cheat sheets are on the Saved tab.
                 </Empty>
               )
             )}

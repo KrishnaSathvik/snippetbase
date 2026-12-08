@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ChevronRight, Star } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { languageColor, languageLabel } from '../content/languages';
 import { useUserData } from '../state/UserData';
 
@@ -70,6 +70,75 @@ export function PageHeader({ eyebrow, title, children, actions }) {
   );
 }
 
-export const Container = ({ children, wide = false, className = '' }) => (
-  <div className={`mx-auto ${wide ? 'max-w-6xl' : 'max-w-5xl'} px-4 py-8 sm:px-6 sm:py-10 ${className}`}>{children}</div>
+export const Container = ({ children, className = '' }) => (
+  <div className={`page py-8 sm:py-10 ${className}`}>{children}</div>
 );
+
+export function CategorySelect({ value, onChange, options, label = 'Category' }) {
+  return (
+    <div className="relative w-full sm:w-60">
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-label={label}
+        className="input h-10 w-full cursor-pointer appearance-none pr-10"
+      >
+        <option value="all">All categories</option>
+        {options.map((option) => (
+          <option key={option.key} value={option.key}>
+            {option.label} ({option.count})
+          </option>
+        ))}
+      </select>
+      <ChevronDown size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-subtle" aria-hidden="true" />
+    </div>
+  );
+}
+
+function pageItems(page, pageCount) {
+  if (pageCount <= 7) return Array.from({ length: pageCount }, (_, i) => i + 1);
+  const visible = [1, pageCount, page - 2, page - 1, page, page + 1, page + 2].filter((n) => n >= 1 && n <= pageCount);
+  const sorted = [...new Set(visible)].sort((a, b) => a - b);
+  const items = [];
+  sorted.forEach((n, i) => {
+    if (i > 0 && n - sorted[i - 1] > 1) items.push(`gap-${n}`);
+    items.push(n);
+  });
+  return items;
+}
+
+export function Pagination({ page, pageCount, onPage }) {
+  if (pageCount <= 1) return null;
+  return (
+    <nav aria-label="Pagination" className="mt-8 flex flex-wrap items-center justify-center gap-1">
+      <button type="button" className="btn-ghost h-9 px-2.5" disabled={page <= 1} onClick={() => onPage(page - 1)}>
+        <ChevronLeft size={16} aria-hidden="true" />
+        Previous
+      </button>
+      <ul className="flex items-center gap-1">
+        {pageItems(page, pageCount).map((item) =>
+          typeof item === 'string' ? (
+            <li key={item} className="px-1 text-subtle" aria-hidden="true">…</li>
+          ) : (
+            <li key={item}>
+              <button
+                type="button"
+                aria-current={item === page ? 'page' : undefined}
+                onClick={() => onPage(item)}
+                className={`grid h-9 min-w-9 place-items-center rounded-lg px-2 text-sm ${
+                  item === page ? 'bg-accent font-medium text-on-accent' : 'text-muted hover:bg-raised hover:text-fg'
+                }`}
+              >
+                {item}
+              </button>
+            </li>
+          ),
+        )}
+      </ul>
+      <button type="button" className="btn-ghost h-9 px-2.5" disabled={page >= pageCount} onClick={() => onPage(page + 1)}>
+        Next
+        <ChevronRight size={16} aria-hidden="true" />
+      </button>
+    </nav>
+  );
+}
