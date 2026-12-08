@@ -1,8 +1,7 @@
-import { v4 as uuidv4 } from 'uuid';
-
 export const cheatSheets = [
   {
-    id: uuidv4(),
+    id: "pyspark-functions-cheat-sheet",
+    slug: "pyspark-functions-cheat-sheet",
     title: "PySpark Functions Cheat Sheet",
     category: "pyspark",
     description: "Complete reference for PySpark transformations, actions, and functions",
@@ -117,18 +116,16 @@ coalesce(col("phone"), col("email"), lit("N/A"))
 - ❌ Avoid UDFs when possible (use native functions)
 `,
     tags: ["pyspark", "functions", "reference"],
-    views: 1247,
-    timesUsed: 342,
-    isFavorite: false,
     createdAt: new Date("2025-01-15").toISOString(),
     updatedAt: new Date("2025-01-15").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "sql-window-functions-visual-guide",
+    slug: "sql-window-functions-visual-guide",
     title: "SQL Window Functions Visual Guide",
     category: "sql",
-    description: "Master SQL window functions with visual examples and common patterns",
+    description: "SQL window functions with visual examples and common patterns",
     emoji: "🪟",
     color: "#4ECDC4",
     content: `# SQL Window Functions Cheat Sheet
@@ -214,15 +211,13 @@ ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING  -- All rows after
 - ❌ Avoid UNBOUNDED when not needed
 `,
     tags: ["sql", "window-functions", "analytics"],
-    views: 892,
-    timesUsed: 267,
-    isFavorite: false,
     createdAt: new Date("2025-01-16").toISOString(),
     updatedAt: new Date("2025-01-16").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "dbt-jinja-template-reference",
+    slug: "dbt-jinja-template-reference",
     title: "dbt Jinja Template Reference",
     category: "dbt",
     description: "Essential Jinja syntax and macros for dbt development",
@@ -329,15 +324,13 @@ loop.last        -- True on last iteration
 - ❌ Don't overuse Jinja - keep SQL readable
 `,
     tags: ["dbt", "jinja", "templates"],
-    views: 734,
-    timesUsed: 198,
-    isFavorite: false,
     createdAt: new Date("2025-01-17").toISOString(),
     updatedAt: new Date("2025-01-17").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "kafka-cli-commands",
+    slug: "kafka-cli-commands",
     title: "Kafka CLI Commands",
     category: "kafka",
     description: "Essential Kafka command-line operations for topic management and debugging",
@@ -508,15 +501,13 @@ kafka-configs.sh --describe \\
 - Use performance tests to validate throughput
 `,
     tags: ["kafka", "cli", "commands"],
-    views: 1089,
-    timesUsed: 412,
-    isFavorite: true,
     createdAt: new Date("2025-01-18").toISOString(),
     updatedAt: new Date("2025-01-18").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "git-commands-for-data-engineers",
+    slug: "git-commands-for-data-engineers",
     title: "Git Commands for Data Engineers",
     category: "git",
     description: "Essential Git workflows and commands for data pipeline development",
@@ -694,9 +685,6 @@ data/processed/
 - ❌ Don't force push to shared branches
 `,
     tags: ["git", "version-control", "workflow"],
-    views: 645,
-    timesUsed: 189,
-    isFavorite: false,
     createdAt: new Date("2025-01-19").toISOString(),
     updatedAt: new Date("2025-01-19").toISOString()
   },
@@ -704,7 +692,8 @@ data/processed/
   // ===== 20 NEW CHEAT SHEETS =====
 
   {
-    id: uuidv4(),
+    id: "docker-commands-essential",
+    slug: "docker-commands-essential",
     title: "Docker Commands Essential",
     category: "docker",
     description: "Complete Docker reference for containers, images, and debugging",
@@ -866,15 +855,13 @@ CMD ["python", "app.py"]
 - ❌ Don't use \`:latest\` in production
 `,
     tags: ["docker", "containers", "devops"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-01-20").toISOString(),
     updatedAt: new Date("2025-01-20").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "python-data-structures-quick-reference",
+    slug: "python-data-structures-quick-reference",
     title: "Python Data Structures Quick Reference",
     category: "python",
     description: "Lists, dicts, sets, tuples - operations and best practices",
@@ -1020,15 +1007,13 @@ t.index(2)             # Find index
 - ❌ Don't modify list while iterating
 `,
     tags: ["python", "data-structures", "basics"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-01-21").toISOString(),
     updatedAt: new Date("2025-01-21").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "pandas-essential-operations",
+    slug: "pandas-essential-operations",
     title: "Pandas Essential Operations",
     category: "pandas",
     description: "DataFrames, Series, filtering, grouping, and transformations",
@@ -1194,15 +1179,13 @@ df.to_sql('table_name', connection, if_exists='replace')
 - ❌ Don't chain too many operations
 `,
     tags: ["pandas", "python", "data-analysis"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: true,
     createdAt: new Date("2025-01-22").toISOString(),
     updatedAt: new Date("2025-01-22").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "regex-patterns-for-data-cleaning",
+    slug: "regex-patterns-for-data-cleaning",
     title: "Regex Patterns for Data Cleaning",
     category: "regex",
     description: "Common regex patterns for validating and extracting data",
@@ -1369,15 +1352,13 @@ text = re.sub(r'\\d{3}-\\d{2}-\\d{4}', 'XXX-XX-XXXX', text)
 - ❌ Avoid greedy quantifiers when possible
 `,
     tags: ["regex", "data-cleaning", "validation"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-01-23").toISOString(),
     updatedAt: new Date("2025-01-23").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "linux-shell-commands-for-data-engineers",
+    slug: "linux-shell-commands-for-data-engineers",
     title: "Linux Shell Commands for Data Engineers",
     category: "linux",
     description: "Essential bash commands for file processing and data manipulation",
@@ -1603,18 +1584,16 @@ tail -n +2 data.csv | \\       # Skip header
 - ❌ Don't process huge files without sampling
 `,
     tags: ["linux", "bash", "shell"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: true,
     createdAt: new Date("2025-01-24").toISOString(),
     updatedAt: new Date("2025-01-24").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "sql-joins-visual-guide",
+    slug: "sql-joins-visual-guide",
     title: "SQL Joins Visual Guide",
     category: "sql",
-    description: "Master SQL joins with visual examples and common patterns",
+    description: "SQL joins with visual examples and common patterns",
     color: "#4ECDC4",
     content: `# SQL Joins Cheat Sheet
 
@@ -1864,15 +1843,13 @@ INNER JOIN courses c
 - ❌ Be careful with FULL OUTER JOIN (expensive)
 `,
     tags: ["sql", "joins", "database"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-01-25").toISOString(),
     updatedAt: new Date("2025-01-25").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "python-datetime-operations",
+    slug: "python-datetime-operations",
     title: "Python Datetime Operations",
     category: "python",
     description: "Working with dates, times, and timezones in Python",
@@ -2118,15 +2095,13 @@ df.withColumn('days_diff', F.datediff('end_date', 'start_date'))
 - ❌ Don't hardcode timezones (use pytz)
 `,
     tags: ["python", "datetime", "dates"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-01-26").toISOString(),
     updatedAt: new Date("2025-01-26").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "databricks-magic-commands",
+    slug: "databricks-magic-commands",
     title: "Databricks Magic Commands",
     category: "databricks",
     description: "Essential magic commands and notebook utilities for Databricks",
@@ -2496,15 +2471,13 @@ for notebook in notebooks:
 - ❌ Don't use %sh for production code
 `,
     tags: ["databricks", "magic-commands", "notebooks"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-01-27").toISOString(),
     updatedAt: new Date("2025-01-27").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "numpy-essential-operations",
+    slug: "numpy-essential-operations",
     title: "NumPy Essential Operations",
     category: "numpy",
     description: "Array operations, mathematical functions, and performance tips",
@@ -2822,15 +2795,13 @@ dist = np.linalg.norm(points[:, None] - points, axis=2)
 - ❌ Don't use NumPy for string operations
 `,
     tags: ["numpy", "python", "arrays"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-01-28").toISOString(),
     updatedAt: new Date("2025-01-28").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "vs-code-shortcuts-for-developers",
+    slug: "vs-code-shortcuts-for-developers",
     title: "VS Code Shortcuts for Developers",
     category: "vscode",
     description: "Productivity keyboard shortcuts for VS Code",
@@ -2898,15 +2869,13 @@ Cmd/Ctrl + Shift + \`   New terminal
 - ✅ Use Command Palette when unsure
 `,
     tags: ["vscode", "shortcuts", "productivity"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-01-29").toISOString(),
     updatedAt: new Date("2025-01-29").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "http-status-codes-reference",
+    slug: "http-status-codes-reference",
     title: "HTTP Status Codes Reference",
     category: "http",
     description: "Common HTTP status codes and their meanings",
@@ -2962,18 +2931,16 @@ Cmd/Ctrl + Shift + \`   New terminal
 - ❌ Don't use 200 for everything
 `,
     tags: ["http", "api", "web"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-01-30").toISOString(),
     updatedAt: new Date("2025-01-30").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "python-list-dict-comprehensions",
+    slug: "python-list-dict-comprehensions",
     title: "Python List/Dict Comprehensions",
     category: "python",
-    description: "Master Python comprehensions for clean, efficient code",
+    description: "List, dict and set comprehensions in Python",
     color: "#FFE66D",
     content: `# Python Comprehensions Cheat Sheet
 
@@ -3102,15 +3069,13 @@ words = ["hello", "world", "python"]
 - ❌ Don't use for complex logic (use functions)
 `,
     tags: ["python", "comprehensions", "functional"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-01-31").toISOString(),
     updatedAt: new Date("2025-01-31").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "airflow-dag-patterns",
+    slug: "airflow-dag-patterns",
     title: "Airflow DAG Patterns",
     category: "airflow",
     description: "Common Airflow DAG patterns and best practices",
@@ -3276,15 +3241,13 @@ for i in range(10):
 - ❌ Don't use dynamic start dates
 `,
     tags: ["airflow", "dag", "orchestration"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-02-01").toISOString(),
     updatedAt: new Date("2025-02-01").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "yaml-configuration-reference",
+    slug: "yaml-configuration-reference",
     title: "YAML Configuration Reference",
     category: "yaml",
     description: "YAML syntax for configs, docker-compose, and CI/CD",
@@ -3432,15 +3395,13 @@ jobs:
 - ❌ Don't mix tabs and spaces
 `,
     tags: ["yaml", "config", "devops"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-02-02").toISOString(),
     updatedAt: new Date("2025-02-02").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "json-operations-in-python",
+    slug: "json-operations-in-python",
     title: "JSON Operations in Python",
     category: "python",
     description: "Working with JSON data - parsing, serialization, and manipulation",
@@ -3519,15 +3480,13 @@ filtered = [x for x in data if x['status'] == 'active']
 - ❌ Don't parse untrusted JSON
 `,
     tags: ["python", "json", "data"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-02-03").toISOString(),
     updatedAt: new Date("2025-02-03").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "bash-scripting-essentials",
+    slug: "bash-scripting-essentials",
     title: "Bash Scripting Essentials",
     category: "bash",
     description: "Variables, loops, conditionals, and functions in bash",
@@ -3652,15 +3611,13 @@ done < file.txt
 - ❌ Don't forget spaces in [ ]
 `,
     tags: ["bash", "shell", "scripting"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-02-04").toISOString(),
     updatedAt: new Date("2025-02-04").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "mongodb-query-operations",
+    slug: "mongodb-query-operations",
     title: "MongoDB Query Operations",
     category: "mongodb",
     description: "Essential MongoDB queries for data operations",
@@ -3743,15 +3700,13 @@ db.collection.aggregate([
 - ✅ Use aggregation for complex queries
 `,
     tags: ["mongodb", "database", "nosql"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-02-05").toISOString(),
     updatedAt: new Date("2025-02-05").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "postgresql-essential-queries",
+    slug: "postgresql-essential-queries",
     title: "PostgreSQL Essential Queries",
     category: "sql",
     description: "Common PostgreSQL patterns and functions",
@@ -3848,15 +3803,13 @@ SELECT * FROM ranked_data WHERE rn = 1;
 - ❌ Don't use SELECT * in production
 `,
     tags: ["sql", "postgresql", "database"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-02-06").toISOString(),
     updatedAt: new Date("2025-02-06").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "rest-api-design-patterns",
+    slug: "rest-api-design-patterns",
     title: "REST API Design Patterns",
     category: "api",
     description: "Best practices for designing RESTful APIs",
@@ -3954,15 +3907,13 @@ GET /api/users?fields=id,name,email
 - ❌ Don't return 200 for errors
 `,
     tags: ["api", "rest", "web"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-02-07").toISOString(),
     updatedAt: new Date("2025-02-07").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "python-error-handling",
+    slug: "python-error-handling",
     title: "Python Error Handling",
     category: "python",
     description: "Try-except patterns, custom exceptions, and best practices",
@@ -4055,15 +4006,13 @@ with handle_error():
 - ❌ Don't use bare except:
 `,
     tags: ["python", "exceptions", "error-handling"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-02-08").toISOString(),
     updatedAt: new Date("2025-02-08").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "css-flexbox-and-grid",
+    slug: "css-flexbox-and-grid",
     title: "CSS Flexbox & Grid",
     category: "css",
     description: "Modern CSS layout techniques for responsive design",
@@ -4119,15 +4068,13 @@ with handle_error():
 - ✅ Combine both when needed
 `,
     tags: ["css", "layout", "frontend"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-02-09").toISOString(),
     updatedAt: new Date("2025-02-09").toISOString()
   },
 
   {
-    id: uuidv4(),
+    id: "markdown-syntax-reference",
+    slug: "markdown-syntax-reference",
     title: "Markdown Syntax Reference",
     category: "markdown",
     description: "Complete Markdown syntax for documentation",
@@ -4198,9 +4145,6 @@ def hello():
 - ✅ Keep line length reasonable
 `,
     tags: ["markdown", "documentation", "writing"],
-    views: 0,
-    timesUsed: 0,
-    isFavorite: false,
     createdAt: new Date("2025-02-10").toISOString(),
     updatedAt: new Date("2025-02-10").toISOString()
   }
@@ -4210,9 +4154,3 @@ def hello():
 export const getCheatSheetsByCategory = (category) => {
   return cheatSheets.filter(cs => cs.category === category);
 };
-
-// Helper to get all categories
-export const getCategories = () => {
-  return [...new Set(cheatSheets.map(cs => cs.category))];
-};
-

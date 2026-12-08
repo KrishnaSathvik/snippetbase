@@ -1,274 +1,111 @@
-# ⚡ SnippetBase
+# SnippetBase
 
-> Your knowledge base for everything code
+**The practical code reference. Find it. Understand it. Use it.**
 
-🌐 **Live at:** [snippetbase.dev](https://snippetbase.dev)
+Live at [snippetbase.dev](https://snippetbase.dev).
 
-![SnippetBase](https://img.shields.io/badge/snippets-153-brightgreen) ![Cheat Sheets](https://img.shields.io/badge/cheat%20sheets-27-blue) ![React](https://img.shields.io/badge/react-18-blue) ![License](https://img.shields.io/badge/license-MIT-blue)
+SnippetBase is a fast, searchable reference of copy-ready code snippets and cheat sheets for SQL, Python, PySpark, dbt, Airflow, Databricks, Kafka and Docker. Every snippet has a permanent URL and its own pre-rendered page, and you can keep a private library of saved items and your own snippets in the browser, with no account.
 
-SnippetBase is your complete knowledge base for developers. Find production-tested code snippets, quick reference cheat sheets, in-depth guides, and interview prep for data engineering, machine learning, and software development.
+## Sections
 
-## 🚀 Features
+| Section | Path | What it has |
+| --- | --- | --- |
+| Snippets | `/snippets`, `/snippets/<technology>`, `/snippets/<technology>/<slug>` | 145 snippets, 30 of them tested (10 SQL, 10 Python, 10 PySpark) |
+| Cheat Sheets | `/cheat-sheets`, `/cheat-sheets/<slug>` | 27 sheets: section links, mobile contents menu, print layout |
+| My Library | `/library` | Saved items, personal snippets, import/export. Browser-only, no account |
 
-### Code Snippets (153+)
-- **Production-Ready Snippets** - PySpark, SQL, Python, dbt, Kafka, Airflow, Databricks, Docker
-- **Advanced Search** - Powered by MiniSearch with fuzzy matching, field boosts, prefix queries, and synonym expansion
-- **Language Filters** - Filter by technology stack (8 languages)
-- **Syntax Highlighting** - Powered by Prism.js with dynamic language imports (tree-shaking optimized)
-- **Code Formatting** - Automatic beautification and formatting
-- **One-Click Copy** - Copy code to clipboard instantly with toast notifications
-- **Favorites** - Star your most-used snippets
-- **Pagination** - Browse snippets efficiently (8 per page)
-- **Short URLs** - Clean, short snippet IDs using nanoid
-- **Keyboard Navigation** - Arrow keys, Enter, C for copy, Esc to close
+Press <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> or <kbd>/</kbd> anywhere to search.
 
-### Cheat Sheets (27+)
-- **Quick Reference Guides** - Comprehensive cheat sheets for various technologies
-- **21 Categories** - Organized by technology and use case
-- **Markdown Support** - Rich content with code blocks
-- **Syntax Highlighting** - Full code highlighting in cheat sheets
-- **Search & Filter** - Find cheat sheets quickly
-- **Dedicated Detail Pages** - Full-screen view with copy functionality
+Fixes, Comparisons and Playground are on the roadmap ([docs/ROADMAP.md](docs/ROADMAP.md)). They are left out of the navigation until they have real content.
 
-### Design & UX
-- **Neobrutalist Design** - Bold, high-contrast UI that stands out
-- **Responsive** - Works perfectly on mobile, tablet, and desktop with optimized touch scrolling
-- **Offline-First** - Progressive Web App (PWA) with IndexedDB storage for large datasets
-- **Fast Loading** - Code-splitting, lazy loading, and tree-shaking for optimal performance
-- **Error Handling** - Error boundaries and 404 pages for graceful error handling
-- **Command Palette** - Press Cmd/Ctrl+K to quickly search and navigate (powered by cmdk)
-- **Toast Notifications** - Beautiful toast notifications for user feedback
-
-### Data Management
-- **IndexedDB Storage** - Upgraded from localStorage for better performance and larger storage capacity
-- **Export/Import** - Export all snippets as JSON or import from JSON files
-- **Merge or Replace** - Choose to merge new snippets or replace existing ones on import
-- **Data Migration** - Automatic migration from localStorage to IndexedDB
-
-## 🎯 Tech Stack
-
-- **Frontend:** React 18 + Vite
-- **Routing:** React Router DOM v7
-- **Styling:** Tailwind CSS
-- **Syntax Highlighting:** Prism.js (with dynamic imports for tree-shaking)
-- **Icons:** Lucide React
-- **Storage:** IndexedDB (via idb library) with localStorage migration
-- **Search:** MiniSearch for advanced in-browser search
-- **PWA:** vite-plugin-pwa for offline support and installability
-- **Command Palette:** cmdk for keyboard-driven navigation
-- **Notifications:** react-hot-toast for user feedback
-- **Deployment:** Vercel
-- **Fonts:** Inter (body), Space Grotesk (headings), JetBrains Mono/Fira Code (code)
-
-## 🎨 Design System
-
-SnippetBase features a **neobrutalist design** with:
-
-- **Color Palette:**
-  - Primary: `#4ECDC4` (Cyan) - Main brand color
-  - Secondary: `#FF6B6B` (Coral) - Code snippets
-  - Tertiary: `#FFE66D` (Yellow) - Cheat sheets
-  - Accent: `#A8E6CF` (Mint) - Guides
-  - Dark: `#000000` (Black) - Borders/text
-  - Light: `#FAFAF5` (Cream) - Background
-
-- **Typography:**
-  - Headings: Space Grotesk (Bold/Black)
-  - Body: Inter Regular
-  - Code: JetBrains Mono / Fira Code
-
-- **Design Elements:**
-  - Thick black borders (2-8px)
-  - Bold box shadows
-  - High-contrast color palette
-  - Smooth animations and transitions
-
-## 📦 Content
-
-### Code Snippets (153 Total)
-
-- **PySpark (25+):** Window functions, Delta Lake, caching, optimization, schema evolution, partitioning
-- **SQL (20+):** Deduplication, window functions, CTEs, SCD Type 2, pagination, JSON queries
-- **Python (10+):** Retry patterns, validation, logging, parallel processing
-- **dbt (15+):** Incremental models, tests, snapshots, macros, SCD Type 3, freshness monitoring
-- **Airflow (8+):** DAGs, sensors, XCom communication, dynamic DAGs, TaskFlow API
-- **Databricks (8+):** Auto Loader, widgets, secrets, Unity Catalog, DLT, Photon
-- **Kafka (7+):** Producer, consumer, exactly-once, schema registry, DLQ
-- **Docker (2+):** Multi-stage builds, docker-compose
-
-### Cheat Sheets (27 Total)
-
-- **21 Categories:** PySpark, SQL, Python, dbt, Kafka, Git, Docker, Pandas, Regex, Linux, Databricks, NumPy, VSCode, HTTP, Airflow, YAML, Bash, MongoDB, API, CSS, Markdown
-
-## 🏃 Quick Start
+## Development
 
 ```bash
-# Clone the repository
-git clone https://github.com/KrishnaSathvik/snippetbase.git
-
-# Install dependencies
-cd snippetbase
 npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
+npm run dev      # http://localhost:3001 (client-rendered)
+npm test         # Vitest: content, verification records, search benchmark, migration, import safety, rendering
+npm run build    # client build → SSR build → pre-render every page into dist/
+npm run verify   # run every snippet example and update src/data/verification.json
 ```
 
-## 📝 Project Structure
+`npm run build` runs three steps:
+
+1. `vite build` builds the client bundle.
+2. `vite build --ssr src/entry-server.jsx` builds a server renderer.
+3. `scripts/prerender.mjs` renders every public route to `dist/<path>.html` with its own title, description, canonical URL and JSON-LD, then writes `404.html`, `sitemap.xml` and `robots.txt`, `robots.txt` and `llms.txt`. The build fails if two indexable pages share a title or description.
+4. It also renders a 1200×630 social card for every indexable page into `dist/og/<path>.png` (`scripts/og.mjs`, using satori and resvg, about 15 seconds). Pages reference them with `og:image` and `twitter:card = summary_large_image`; the home page and noindex pages use `og/default.png`.
+
+`robots.txt` allows search engines and AI crawlers, including OAI-SearchBot, GPTBot, Claude-SearchBot, ClaudeBot and PerplexityBot. To stay in AI search but opt out of model training, move GPTBot and ClaudeBot into a `Disallow: /` group (see the comment in `scripts/prerender.mjs`).
+
+In the browser, React hydrates the pre-rendered HTML. On Vercel, `cleanUrls` serves `/snippets/sql/x` from `snippets/sql/x.html`, and unknown paths get `404.html` with a real 404 status.
+
+## Project layout
 
 ```
-snippetbase/
-├── public/
-│   └── favicon.svg          # Lightning bolt favicon
-├── src/
-│   ├── components/          # Reusable components
-│   │   ├── CodeBlock.jsx    # Syntax highlighting & copy
-│   │   ├── CommandPalette.jsx # Cmd/Ctrl+K command palette
-│   │   ├── ErrorBoundary.jsx # Error handling
-│   │   ├── FilterBar.jsx    # Language filters
-│   │   ├── Header.jsx       # Navigation header with export/import
-│   │   ├── Footer.jsx        # Footer
-│   │   └── ...
-│   ├── data/                # Seed data
-│   │   ├── seedSnippets.js  # 153 code snippets
-│   │   └── cheatSheets.js   # 27 cheat sheets
-│   ├── hooks/               # Custom React hooks
-│   │   ├── useSnippets.js    # Snippet management with IndexedDB
-│   │   ├── useCheatSheets.js # Cheat sheet management
-│   │   ├── useIndexedDB.js   # IndexedDB wrapper with migration
-│   │   └── useLocalStorage.js # localStorage wrapper (legacy)
-│   ├── utils/               # Utility functions
-│   │   └── searchIndex.js   # MiniSearch integration
-│   ├── pages/               # Page components
-│   │   ├── Home.jsx          # Landing page
-│   │   ├── LandingPage.jsx   # Landing page content
-│   │   ├── SnippetsPage.jsx  # Snippets listing
-│   │   ├── SnippetDetail.jsx # Snippet detail view
-│   │   ├── CheatSheetsPage.jsx # Cheat sheets listing
-│   │   ├── CheatSheetDetail.jsx # Cheat sheet detail view
-│   │   └── NotFound.jsx      # 404 page
-│   ├── App.jsx              # Main app component
-│   ├── main.jsx             # Entry point
-│   └── index.css            # Global styles
-├── index.html              # HTML template
-├── vercel.json             # Vercel configuration
-├── vite.config.js          # Vite configuration
-└── package.json            # Dependencies
+src/
+  data/            seedSnippets.js, cheatSheets.js: the content, with permanent ids and slugs
+                   flagship/: reviewed, runnable rewrites of the tested snippets
+                   verification.json: generated by scripts/verify.py, do not edit by hand
+  content/         normalised, read-only content API, technology metadata, navigation
+  lib/             userData (migration, import/export validation), storage (IndexedDB),
+                   highlight (Prism, SSR-safe), search (MiniSearch), seo (head + JSON-LD)
+  state/           UserDataProvider: the single source of user state
+  components/      Layout, SearchDialog, CodeBlock, Markdown, SnippetRow, ui
+  pages/           Home, SnippetsIndex, SnippetPage, CheatSheetsIndex, CheatSheetPage,
+                   Library, LegacyRedirect, NotFound
+  entry-server.jsx render(url) for pre-rendering
+scripts/
+  prerender.mjs      pre-renders pages, sitemap, robots.txt, llms.txt, social cards
+  og.mjs             social card templates
+  export-examples.mjs, verify.py   the verification runner (see docs/VERIFICATION.md)
+tests/               incl. searchBenchmark.js: the search relevance benchmark
 ```
 
-## 🔧 Development
+## Content
 
-```bash
-# Run development server (port 3001)
-npm run dev
+Each snippet in `src/data/seedSnippets.js` has a permanent `id` (`<technology>-<slug>`) and `slug`. Never change an id once it is published: user libraries refer to content by id.
 
-# Build for production
-npm run build
+Optional fields that make a richer page:
 
-# Preview production build
-npm run preview
+```js
+{
+  explanation: 'Paragraphs separated by blank lines',
+  prerequisites: ['PostgreSQL 9.5+, SQLite 3.24+ or DuckDB', '…'],
+  example: { … },                 // see docs/VERIFICATION.md for the format per language
+  gotchas: ['…'],
+  expectedCompatibility: ['PostgreSQL', 'Snowflake'],   // listed as untested in the example's run details
+}
 ```
 
-## 🚢 Deployment
+### Tested snippets
 
-### Vercel (Recommended)
+Testing is an internal quality check, not a feature of the page. `npm run verify` executes every snippet example and stores the result in `src/data/verification.json`, together with a fingerprint of the code and example. `npm test` fails if a snippet has an example without a current record, so a change to code or example can't ship without being re-run. Details: [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
-The project is configured for Vercel deployment:
+On the page, readers see the code, sample input, output, explanation and gotchas. The engines and date of the last run sit in a collapsed "How this example was checked" line under the example. There are no badges, counts or "untested" warnings. Requirements are shown only when a snippet needs a specific version, library or setup.
 
-1. Push code to GitHub
-2. Connect repository to Vercel
-3. Deploy automatically
+### Search
 
-Configuration is in `vercel.json`:
-- Build command: `npm run build`
-- Output directory: `dist`
-- SPA rewrites configured
-- Cache headers optimized
+Search ranks matches in title, tags, description and technology first, then exact matches in code. Every word must match (with synonyms such as "env" → "environment"), typos are tolerated on longer words, and the last word is matched as a prefix. There is no broad "any word" fallback: a query with no good match says so. `tests/searchBenchmark.js` holds 55 realistic queries (including misspellings, partial words, synonyms and no-result queries) with the results that must appear in the top 5; it runs with `npm test`.
 
-### Manual Deployment
+## User data and privacy
 
-```bash
-# Build the project
-npm run build
+Public content is never written to the browser. The user's library (favourites, copy and view counts, personal snippets) is one record in the IndexedDB database `snippetbase-v2`. On first visit, data from v1 (`snippetbase-db` / `localStorage`) is migrated:
 
-# Deploy dist folder to your hosting provider
-```
+- seed records are matched to permanent ids by title;
+- favourites and copy counts that only came from the v1 seed defaults are dropped;
+- snippets the user created become personal snippets;
+- old random-id links (`/snippet/<id>`, `/cheat-sheet/<id>`) redirect to the new pages.
 
-## 🎯 Key Features Explained
+Every snippet keeps its v1 title as `legacyTitle`, so data still migrates when a snippet is renamed.
 
-### Code Quality Features
-- **Syntax Highlighting:** Full Prism.js integration with language detection and dynamic imports
-- **Line Numbers:** Numbered lines for easier reference
-- **Code Formatting:** Automatic beautification and whitespace cleanup
-- **Copy Functionality:** One-click copy for entire code blocks with toast notifications
+The library page says plainly that the data lives only in this browser and shows when the last backup (export) was made. Export files (`snippetbase-library` v2) and v1 exports can both be imported.
 
-### Search Features
-- **Advanced Search:** MiniSearch-powered search with:
-  - Field boosts (title > tags > description > code)
-  - Fuzzy matching for typos
-  - Prefix queries for autocomplete-like behavior
-  - Synonym expansion (e.g., "spark" matches "pyspark")
-- **Real-time Results:** Instant search results as you type
-- **Multi-field Search:** Searches across title, tags, description, and code content
+The v1 data is read but never modified or deleted. Imports are size-limited, schema-validated and coerced to plain text, and code is always HTML-escaped before it is highlighted.
 
-### Performance Optimizations
-- **Code Splitting:** Route-based and data-based code splitting
-- **Lazy Loading:** Pages and data loaded on demand
-- **Tree-shaking:** Dynamic Prism.js language imports reduce bundle size
-- **Optimized Bundles:** Separate chunks for vendor, data, and code
-- **IndexedDB:** Efficient storage for large datasets
-- **Caching:** PWA service worker with cache-first strategy
+## Stack
 
-### PWA Features
-- **Installable:** Add to home screen on supported browsers
-- **Offline Support:** Works without internet connection
-- **Service Worker:** Automatic caching of assets and data
-- **Manifest:** App metadata for installation
+React 18, React Router 7, Vite 7, Tailwind CSS 3, Prism.js, MiniSearch, cmdk, marked (lexer only; rendered as React elements), idb, vite-plugin-pwa, Vitest. Fonts: Inter and JetBrains Mono (self-hosted via Fontsource). Hosted on Vercel.
 
-### Keyboard Shortcuts
-- **Cmd/Ctrl+K:** Open command palette
-- **Arrow Keys:** Navigate between snippets
-- **Enter:** Open selected snippet
-- **C:** Copy focused snippet
-- **Esc:** Close modals/command palette
+## License
 
-### Data Management
-- **Export:** Download all snippets as JSON file
-- **Import:** Upload JSON file to restore or merge snippets
-- **Migration:** Automatic migration from localStorage to IndexedDB
-- **Validation:** Import validation to ensure data integrity
-
-### Error Handling
-- **Error Boundaries:** React error boundaries to catch and handle errors gracefully
-- **404 Page:** Custom 404 page for unknown routes
-- **Production Logging:** Console errors only in development mode
-
-## 📄 License
-
-MIT License - feel free to use this project for your own knowledge base!
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to:
-- Add more snippets or cheat sheets
-- Improve the UI/UX
-- Fix bugs
-- Add new features
-- Improve documentation
-
-## 📧 Contact
-
-- **Website:** [snippetbase.dev](https://snippetbase.dev)
-- **GitHub:** [@KrishnaSathvik/snippetbase](https://github.com/KrishnaSathvik/snippetbase)
-
----
-
-**⭐ Star this repo if you find it useful!**
-
-Built with ❤️ for developers who want to stop Googling the same things over and over.
+MIT

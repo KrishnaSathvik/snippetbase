@@ -1,0 +1,224 @@
+{
+  "results": {
+    "pyspark-broadcast-join-for-performance": {
+      "key": "340353df85bd31ec",
+      "engines": [
+        "PySpark 3.5.10 (local)"
+      ],
+      "date": "2026-12-08"
+    },
+    "pyspark-complex-nested-json-parsing": {
+      "key": "73001589860900c2",
+      "engines": [
+        "PySpark 3.5.10 (local)"
+      ],
+      "date": "2026-12-08"
+    },
+    "pyspark-conditional-aggregation": {
+      "key": "3458b1dfa3a5d99c",
+      "engines": [
+        "PySpark 3.5.10 (local)"
+      ],
+      "date": "2026-12-08"
+    },
+    "pyspark-data-quality-checks": {
+      "key": "2393f2fc4e75afaf",
+      "engines": [
+        "PySpark 3.5.10 (local)"
+      ],
+      "date": "2026-12-08"
+    },
+    "pyspark-dynamic-column-renaming": {
+      "key": "3ac4dbb519d6fecf",
+      "engines": [
+        "PySpark 3.5.10 (local)"
+      ],
+      "date": "2026-12-08"
+    },
+    "pyspark-explode-array-column": {
+      "key": "fe19672445e3ca24",
+      "engines": [
+        "PySpark 3.5.10 (local)"
+      ],
+      "date": "2026-12-08"
+    },
+    "pyspark-handle-null-values": {
+      "key": "bedfc8d7d1dad912",
+      "engines": [
+        "PySpark 3.5.10 (local)"
+      ],
+      "date": "2026-12-08"
+    },
+    "pyspark-json-parsing": {
+      "key": "1b32c20d201b68c0",
+      "engines": [
+        "PySpark 3.5.10 (local)"
+      ],
+      "date": "2026-12-08"
+    },
+    "pyspark-udf-with-type-hints": {
+      "key": "75d486cc1cb61b72",
+      "engines": [
+        "PySpark 3.5.10 (local)"
+      ],
+      "date": "2026-12-08"
+    },
+    "pyspark-window-function-running-total": {
+      "key": "cbf07ded961e59ae",
+      "engines": [
+        "PySpark 3.5.10 (local)"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-aggregate-features-from-related-tables": {
+      "key": "e3a02f5a05316a5f",
+      "engines": [
+        "Python 3.13.18, pandas 3.1.2"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-dataclass-for-data-validation": {
+      "key": "31985c35b5aded82",
+      "engines": [
+        "Python 3.13.18"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-date-and-time-utilities": {
+      "key": "5fad609418b49209",
+      "engines": [
+        "Python 3.13.18"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-detect-data-anomalies": {
+      "key": "4e267f3679c2c8f4",
+      "engines": [
+        "Python 3.13.18, pandas 3.1.2"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-environment-variables-and-secrets": {
+      "key": "f054d67ec6d0e3be",
+      "engines": [
+        "Python 3.13.18"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-json-handling-and-pretty-printing": {
+      "key": "f9201080f57986f7",
+      "engines": [
+        "Python 3.13.18"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-pandas-data-quality-checks": {
+      "key": "6f4ebef90303fc55",
+      "engines": [
+        "Python 3.13.18, pandas 3.1.2"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-parallel-processing-with-threadpoolexecutor": {
+      "key": "493dad07dd289c50",
+      "engines": [
+        "Python 3.13.18"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-retry-decorator-with-exponential-backoff": {
+      "key": "b3576b11043f2f6d",
+      "engines": [
+        "Python 3.13.18"
+      ],
+      "date": "2026-12-08"
+    },
+    "python-time-based-feature-engineering": {
+      "key": "4eed5e6ff2b9da69",
+      "engines": [
+        "Python 3.13.18, pandas 3.1.2"
+      ],
+      "date": "2026-12-08"
+    },
+    "sql-cumulative-distribution-and-percentiles": {
+      "key": "3b4e4497339fc073",
+      "engines": [
+        "SQLite 3.53.1",
+        "DuckDB 2.0.1"
+      ],
+      "date": "2026-12-08"
+    },
+    "sql-deduplication-with-row-number": {
+      "key": "912200dea0fc0d4c",
+      "engines": [
+        "SQLite 3.53.1",
+        "DuckDB 2.0.1"
+      ],
+      "date": "2026-12-08"
+    },
+    "sql-efficient-pagination-keyset-method": {
+      "key": "33553ff6f8b562ce",
+      "engines": [
+        "SQLite 3.53.1",
+        "DuckDB 2.0.1"
+      ],
+      "date": "2026-12-08"
+    },
+    "sql-find-gaps-in-sequences": {
+      "key": "bd74b11b1d1bf022",
+      "engines": [
+        "SQLite 3.53.1",
+        "DuckDB 2.0.1"
+      ],
+      "date": "2026-12-08"
+    },
+    "sql-pivot-table": {
+      "key": "e21c8db9fe898e76",
+      "engines": [
+        "SQLite 3.53.1",
+        "DuckDB 2.0.1"
+      ],
+      "date": "2026-12-08"
+    },
+    "sql-recursive-cte-for-hierarchies": {
+      "key": "a6315c70b224c1b9",
+      "engines": [
+        "SQLite 3.53.1",
+        "DuckDB 2.0.1"
+      ],
+      "date": "2026-12-08"
+    },
+    "sql-running-total-with-window-function": {
+      "key": "412725ccdf7df441",
+      "engines": [
+        "SQLite 3.53.1",
+        "DuckDB 2.0.1"
+      ],
+      "date": "2026-12-08"
+    },
+    "sql-unpivot-melt-data": {
+      "key": "c4ab2774817e75a9",
+      "engines": [
+        "SQLite 3.53.1",
+        "DuckDB 2.0.1"
+      ],
+      "date": "2026-12-08"
+    },
+    "sql-upsert-patterns-merge-on-conflict": {
+      "key": "19ff282db829dad2",
+      "engines": [
+        "SQLite 3.53.1",
+        "DuckDB 2.0.1"
+      ],
+      "date": "2026-12-08"
+    },
+    "sql-window-functions-lag-and-lead": {
+      "key": "1f233e3dcfaea7e3",
+      "engines": [
+        "SQLite 3.53.1",
+        "DuckDB 2.0.1"
+      ],
+      "date": "2026-12-08"
+    }
+  }
+}
