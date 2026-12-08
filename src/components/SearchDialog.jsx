@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Command } from 'cmdk';
 import { ArrowRight, Bookmark, Code2, FileText, Search, ShieldCheck, User } from 'lucide-react';
@@ -19,6 +19,8 @@ function Dialog({ onClose }) {
   const [query, setQuery] = useState('');
   const index = useMemo(() => createIndex(state.personal), [state.personal]);
   const results = useMemo(() => runSearch(index, query, { limit: 30 }), [index, query]);
+  const listRef = useRef(null);
+  const [selected, setSelected] = useState('');
 
   const go = (path) => {
     onClose();
@@ -32,9 +34,23 @@ function Dialog({ onClose }) {
     };
   }, []);
 
-  const groups = ['snippet', 'cheatsheet', 'personal']
-    .map((kind) => ({ kind, items: results.filter((r) => r.kind === kind) }))
-    .filter((g) => g.items.length);
+  // Strong matches (title, tags, description) grouped by type; entries that
+  // only mention the words in their code come last, in their own group.
+  const groups = [
+    ...['snippet', 'cheatsheet', 'personal'].map((kind) => ({
+      key: kind,
+      heading: `${KIND_LABEL[kind]}s`,
+      items: results.filter((r) => r.kind === kind && r.tier !== 'code'),
+    })),
+    { key: 'code', heading: 'Also mentioned in code', items: results.filter((r) => r.tier === 'code').slice(0, 5) },
+  ].filter((g) => g.items.length);
+
+  // Every new query starts at the top, with the best result selected.
+  const firstValue = groups[0] ? `${groups[0].items[0].kind}:${groups[0].items[0].id}` : '';
+  useEffect(() => {
+    setSelected(query.trim() ? firstValue : '');
+    if (listRef.current) listRef.current.scrollTop = 0;
+  }, [query, firstValue]);
 
   return (
     <div className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[12vh]" role="presentation">
@@ -43,6 +59,8 @@ function Dialog({ onClose }) {
         label="Search SnippetBase"
         shouldFilter={false}
         loop
+        value={selected}
+        onValueChange={setSelected}
         className="relative w-full max-w-xl animate-pop-in overflow-hidden rounded-xl border border-line bg-surface shadow-2xl shadow-black/30"
         onKeyDown={(e) => e.key === 'Escape' && onClose()}
       >
@@ -57,7 +75,7 @@ function Dialog({ onClose }) {
           />
           <kbd className="kbd">Esc</kbd>
         </div>
-        <Command.List className="max-h-[min(60vh,440px)] overflow-y-auto p-2">
+        <Command.List ref={listRef} className="max-h-[min(60vh,440px)] overflow-y-auto p-2">
           {query.trim() && (
             <Command.Empty className="px-3 py-8 text-center text-sm">
               <p className="font-medium text-fg">No results for “{query}”</p>
@@ -90,7 +108,7 @@ function Dialog({ onClose }) {
             </Command.Group>
           )}
           {groups.map((g) => (
-            <Command.Group key={g.kind} heading={`${KIND_LABEL[g.kind]}s`} className="sb-cmd-group">
+            <Command.Group key={g.key} heading={g.heading} className="sb-cmd-group">
               {g.items.map((r) => {
                 const Icon = KIND_ICON[r.kind] || Bookmark;
                 return (

@@ -110,7 +110,12 @@ export const runSearch = (index, query, { kind, language, limit = 50 } = {}) => 
     })
     .filter((r) => keep(r) && !seen.has(r.id));
 
-  return [...primary, ...secondary].slice(0, limit).map((r) => ({ ...r, matchedIn: matchedFields(r) }));
+  return [
+    ...primary.map((r) => ({ ...r, tier: 'primary' })),
+    ...secondary.map((r) => ({ ...r, tier: 'code' })),
+  ]
+    .slice(0, limit)
+    .map((r) => ({ ...r, matchedIn: matchedFields(r) }));
 };
 
 // Shown in the search dialog before the user types anything.

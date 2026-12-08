@@ -23,6 +23,17 @@ describe('search relevance benchmark', () => {
 });
 
 describe('search behaviour', () => {
+  it('puts code-only matches after every title/tag/description match, per type', () => {
+    for (const q of ['window function', 'json', 'merge']) {
+      const res = runSearch(index, q, { kind: 'snippet' });
+      const firstCode = res.findIndex((r) => r.tier === 'code');
+      if (firstCode !== -1) expect(res.slice(firstCode).every((r) => r.tier === 'code'), q).toBe(true);
+    }
+    const strongSnippets = runSearch(index, 'window function', { kind: 'snippet' }).filter((r) => r.tier !== 'code').map((r) => r.id);
+    expect(strongSnippets).not.toContain('pyspark-structured-streaming-watermarks');
+    expect(strongSnippets).not.toContain('databricks-photon-acceleration-tips');
+  });
+
   it('returns nothing for an empty query', () => {
     expect(runSearch(index, '   ')).toEqual([]);
   });
