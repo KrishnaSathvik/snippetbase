@@ -48,7 +48,6 @@ const toDoc = (item) => ({
   language: item.kind === 'cheatsheet' ? item.category : item.language,
   languageLabel: languageLabel(item.kind === 'cheatsheet' ? item.category : item.language),
   body: item.kind === 'cheatsheet' ? item.content : item.code,
-  tested: item.status === 'verified',
   path: item.kind === 'cheatsheet' ? cheatSheetPath(item) : item.kind === 'personal' ? `/library?snippet=${item.id}` : snippetPath(item),
 });
 
@@ -56,7 +55,7 @@ export const createIndex = (personal = []) => {
   const ms = new MiniSearch({
     idField: 'key',
     fields: ['title', 'tags', 'description', 'languageLabel', 'body'],
-    storeFields: ['kind', 'id', 'title', 'description', 'language', 'path', 'tested'],
+    storeFields: ['kind', 'id', 'title', 'description', 'language', 'path'],
     tokenize,
     processTerm,
   });

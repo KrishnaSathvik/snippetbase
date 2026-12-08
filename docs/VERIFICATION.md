@@ -1,7 +1,9 @@
 # Snippet verification
 
-SnippetBase shows a snippet as **Tested** only when its example has been run
-and produced the documented output. Nothing is marked by hand.
+Every snippet example is run to make sure it produces the output shown on the
+page. This is an internal quality check: the page itself shows no badges or
+test reports, only a collapsed "How this example was checked" line under the
+example with the engines and date of the last run. Nothing is marked by hand.
 
 ## How it works
 
@@ -19,9 +21,9 @@ and produced the documented output. Nothing is marked by hand.
    `key` is a fingerprint (`src/lib/hash.js`) of the snippet's language, code and
    example. `date` is the UTC date of the run and only changes when the key or
    the engine list changes.
-4. At build time `src/content/index.js` marks a snippet as tested only if its
+4. At build time `src/content/index.js` treats a snippet as checked only if its
    record exists **and** the key still matches. Edit the code or the example and
-   the snippet goes back to "Not tested yet" until it is re-run.
+   the run details disappear until it is re-run.
 5. `npm test` fails when a snippet has an example but no current record, so a
    content change cannot ship without re-running verification.
 
@@ -80,11 +82,11 @@ failures, never silently passed.
 The 30 tested snippets were last run on SQLite 3.53.1, DuckDB 2.0.1,
 Python 3.13 with pandas 3.1, and PySpark 3.5.10 in local mode.
 
-## What "Tested" does and does not mean
+## What a passing run does and does not mean
 
 - It means the code ran on the listed engines and versions with the sample data
   shown, and produced the output shown.
-- It does not mean the code works on every engine in "Expected to work with";
-  those are listed from documentation and experience and are labelled
-  "not tested".
+- It does not mean the code works on every engine in `expectedCompatibility`;
+  those are listed from documentation and experience, and the run details
+  say they were not tested.
 - PySpark snippets are run in local mode, not on a cluster or Databricks.

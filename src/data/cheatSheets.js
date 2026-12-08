@@ -125,7 +125,7 @@ coalesce(col("phone"), col("email"), lit("N/A"))
     slug: "sql-window-functions-visual-guide",
     title: "SQL Window Functions Visual Guide",
     category: "sql",
-    description: "Master SQL window functions with visual examples and common patterns",
+    description: "SQL window functions with visual examples and common patterns",
     emoji: "🪟",
     color: "#4ECDC4",
     content: `# SQL Window Functions Cheat Sheet
@@ -1593,7 +1593,7 @@ tail -n +2 data.csv | \\       # Skip header
     slug: "sql-joins-visual-guide",
     title: "SQL Joins Visual Guide",
     category: "sql",
-    description: "Master SQL joins with visual examples and common patterns",
+    description: "SQL joins with visual examples and common patterns",
     color: "#4ECDC4",
     content: `# SQL Joins Cheat Sheet
 
@@ -2940,7 +2940,7 @@ Cmd/Ctrl + Shift + \`   New terminal
     slug: "python-list-dict-comprehensions",
     title: "Python List/Dict Comprehensions",
     category: "python",
-    description: "Master Python comprehensions for clean, efficient code",
+    description: "List, dict and set comprehensions in Python",
     color: "#FFE66D",
     content: `# Python Comprehensions Cheat Sheet
 

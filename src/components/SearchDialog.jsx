@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Command } from 'cmdk';
-import { ArrowRight, Bookmark, Code2, FileText, Search, ShieldCheck, User } from 'lucide-react';
+import { ArrowRight, Bookmark, Code2, FileText, Search, User } from 'lucide-react';
 import { createIndex, runSearch, SUGGESTED_QUERIES } from '../lib/search';
 import { languageLabel } from '../content/languages';
 import { useUserData } from '../state/UserData';
@@ -115,14 +115,8 @@ function Dialog({ onClose }) {
                   <Command.Item key={`${r.kind}:${r.id}`} value={`${r.kind}:${r.id}`} onSelect={() => go(r.path)} className="sb-cmd-item">
                     <Icon size={16} className="shrink-0 text-subtle" />
                     <span className="min-w-0 flex-1">
-                      <span className="flex items-center gap-1.5">
-                        <span className="truncate">{r.title}</span>
-                        {r.tested && <ShieldCheck size={13} className="shrink-0 text-accent" aria-label="Tested" />}
-                      </span>
+                      <span className="block truncate">{r.title}</span>
                       {r.description && <span className="block truncate text-xs text-subtle">{r.description}</span>}
-                      {r.matchedIn?.length > 0 && (
-                        <span className="block truncate text-[11px] text-subtle/80">Matched in {r.matchedIn.join(', ')}</span>
-                      )}
                     </span>
                     <span className="shrink-0 rounded bg-raised px-1.5 py-0.5 text-[11px] text-muted">{languageLabel(r.language)}</span>
                   </Command.Item>

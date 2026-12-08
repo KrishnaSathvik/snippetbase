@@ -20,7 +20,6 @@ export default function SnippetsIndex() {
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState('default');
-  const [testedOnly, setTestedOnly] = useState(false);
 
   // Read ?q= only after hydration so the pre-rendered list always matches.
   useEffect(() => {
@@ -30,8 +29,6 @@ export default function SnippetsIndex() {
 
   const base = useMemo(() => (language ? snippetsByLanguage(language) : snippets), [language]);
 
-  const testedCount = useMemo(() => base.filter((s) => s.status === 'verified').length, [base]);
-
   const list = useMemo(() => {
     let out;
     if (query.trim()) {
@@ -39,8 +36,8 @@ export default function SnippetsIndex() {
     } else if (sort === 'az') out = [...base].sort((a, b) => a.title.localeCompare(b.title));
     else if (sort === 'updated') out = [...base].sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
     else out = base;
-    return testedOnly ? out.filter((s) => s.status === 'verified') : out;
-  }, [base, query, sort, language, testedOnly]);
+    return out;
+  }, [base, query, sort, language]);
 
   if (language && !meta) return <NotFound />;
 
@@ -70,7 +67,7 @@ export default function SnippetsIndex() {
       />
       <Breadcrumbs items={crumbs} />
       <PageHeader title={title} eyebrow={`${base.length} snippets`}>
-        {meta ? meta.blurb : 'Copy-ready code for everyday data and backend work. Snippets marked Tested were run with sample data and their output checked.'}
+        {meta ? meta.blurb : 'Copy-ready code for everyday data and backend work.'}
       </PageHeader>
 
       <div className="mb-6 space-y-4">
@@ -99,12 +96,6 @@ export default function SnippetsIndex() {
               </FilterLink>
             ))}
           </nav>
-          {testedCount > 0 && (
-            <label className="flex cursor-pointer items-center gap-2 text-sm text-muted">
-              <input type="checkbox" checked={testedOnly} onChange={(e) => setTestedOnly(e.target.checked)} className="h-4 w-4 accent-[rgb(var(--accent))]" />
-              Tested only <span className="font-mono text-[11px] text-subtle">{testedCount}</span>
-            </label>
-          )}
           <label className="flex items-center gap-2 text-sm text-subtle">
             <span className="sr-only sm:not-sr-only">Sort</span>
             <select value={sort} onChange={(e) => setSort(e.target.value)} disabled={!!query} className="input h-8 w-auto py-0 pr-8">
@@ -129,7 +120,7 @@ export default function SnippetsIndex() {
         <div className="card px-6 py-14 text-center">
           <p className="font-medium">{query ? <>No snippets match “{query}”.</> : 'No snippets to show.'}</p>
           <p className="mt-1 text-sm text-muted">Try a shorter search, or look in another technology.</p>
-          <button type="button" className="btn-secondary mt-4" onClick={() => { updateQuery(''); setTestedOnly(false); }}>Clear filters</button>
+          <button type="button" className="btn-secondary mt-4" onClick={() => updateQuery('')}>Clear filter</button>
         </div>
       )}
     </Container>

@@ -46,8 +46,6 @@ export const snippets = seedSnippets.map((s) => {
   };
 });
 
-export const verifiedCount = snippets.filter((s) => s.status === 'verified').length;
-
 export const cheatSheets = seedCheatSheets.map((c) => ({
   id: c.id,
   slug: c.slug,

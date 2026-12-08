@@ -69,15 +69,15 @@ Optional fields that make a richer page:
   prerequisites: ['PostgreSQL 9.5+, SQLite 3.24+ or DuckDB', '…'],
   example: { … },                 // see docs/VERIFICATION.md for the format per language
   gotchas: ['…'],
-  expectedCompatibility: ['PostgreSQL', 'Snowflake'],   // shown as "expected to work with (not tested)"
+  expectedCompatibility: ['PostgreSQL', 'Snowflake'],   // listed as untested in the example's run details
 }
 ```
 
 ### Tested snippets
 
-A snippet is shown as **Tested** only when `npm run verify` has executed its example and the output matched. The result is stored in `src/data/verification.json` together with a fingerprint of the code and example; change either and the snippet stops showing as tested until it is re-run. `npm test` fails if a snippet has an example without a current record. Engines that ran the example ("Tested on SQLite 3.53.1 and DuckDB 2.0.1") are shown separately from engines it is only expected to work with. Details: [docs/VERIFICATION.md](docs/VERIFICATION.md).
+Testing is an internal quality check, not a feature of the page. `npm run verify` executes every snippet example and stores the result in `src/data/verification.json`, together with a fingerprint of the code and example. `npm test` fails if a snippet has an example without a current record, so a change to code or example can't ship without being re-run. Details: [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
-Snippets without a runnable example are labelled "Not tested yet".
+On the page, readers see the code, sample input, output, explanation and gotchas. The engines and date of the last run sit in a collapsed "How this example was checked" line under the example. There are no badges, counts or "untested" warnings. Requirements are shown only when a snippet needs a specific version, library or setup.
 
 ### Search
 

@@ -22,7 +22,7 @@ ORDER BY customer_id, order_date, order_id;`,
 PARTITION BY customer_id restarts the total for each customer. ORDER BY decides which rows count as "before" the current one, and ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW says "from the first row of the partition up to this one".
 
 Drop the PARTITION BY clause for a single running total across the whole table.`,
-    prerequisites: ['A database with window functions (SQLite 3.25+, MySQL 8+, PostgreSQL, SQL Server, Snowflake, BigQuery, DuckDB)'],
+    prerequisites: ['Window function support: SQLite 3.25+ or MySQL 8+ (current PostgreSQL, SQL Server, Snowflake, BigQuery and DuckDB all have it)'],
     example: {
       setup: `CREATE TABLE orders (order_id INTEGER, customer_id INTEGER, order_date TEXT, amount INTEGER);
 INSERT INTO orders VALUES
@@ -66,8 +66,7 @@ GROUP BY product
 ORDER BY product;`,
     explanation: `Each CASE expression keeps the revenue for one month and turns everything else into 0. Summing it per product gives one column per month.
 
-This pattern, conditional aggregation, works in every SQL database. It is also the easiest pivot to extend with extra columns such as a total or an average.`,
-    prerequisites: ['Any SQL database'],
+This pattern is called conditional aggregation. It works in most major SQL databases, although syntax details such as boolean handling can vary, and it is the easiest pivot to extend with extra columns such as a total or an average.`,
     example: {
       setup: `CREATE TABLE sales (product TEXT, month TEXT, revenue INTEGER);
 INSERT INTO sales VALUES
@@ -168,7 +167,7 @@ ORDER BY day;`,
     explanation: `LAG(col) returns the value of col from the previous row and LEAD(col) from the next row, in the order given by OVER (ORDER BY ...).
 
 The first row has no previous row, so LAG returns NULL there, and so does any arithmetic that uses it. The same happens with LEAD on the last row.`,
-    prerequisites: ['A database with window functions (SQLite 3.25+, MySQL 8+, PostgreSQL, SQL Server, Snowflake, BigQuery, DuckDB)'],
+    prerequisites: ['Window function support: SQLite 3.25+ or MySQL 8+ (current PostgreSQL, SQL Server, Snowflake, BigQuery and DuckDB all have it)'],
     example: {
       setup: `CREATE TABLE daily_revenue (day TEXT, revenue INTEGER);
 INSERT INTO daily_revenue VALUES
@@ -256,7 +255,7 @@ ORDER BY revenue, customer_id;`,
 CUME_DIST() is the share of rows with a value less than or equal to the current one, so the highest value always gets 1.
 
 NTILE(4) deals the rows, in order, into 4 buckets of as equal a size as possible. Bucket 1 holds the lowest values.`,
-    prerequisites: ['A database with window functions (SQLite 3.25+, MySQL 8+, PostgreSQL, SQL Server, Snowflake, BigQuery, DuckDB)'],
+    prerequisites: ['Window function support: SQLite 3.25+ or MySQL 8+ (current PostgreSQL, SQL Server, Snowflake, BigQuery and DuckDB all have it)'],
     example: {
       setup: `CREATE TABLE customer_revenue (customer_id INTEGER, revenue INTEGER);
 INSERT INTO customer_revenue VALUES
@@ -299,7 +298,7 @@ ORDER BY gap_start;`,
     explanation: `LEAD(id) puts the next id next to each id. Wherever the next id is more than one higher, the numbers in between are missing.
 
 The window function has to be computed in a CTE first: window functions are evaluated after WHERE, so they can't be used in the WHERE clause of the same query.`,
-    prerequisites: ['A database with window functions (SQLite 3.25+, MySQL 8+, PostgreSQL, SQL Server, Snowflake, BigQuery, DuckDB)'],
+    prerequisites: ['Window function support: SQLite 3.25+ or MySQL 8+ (current PostgreSQL, SQL Server, Snowflake, BigQuery and DuckDB all have it)'],
     example: {
       setup: `CREATE TABLE invoices (id INTEGER);
 INSERT INTO invoices VALUES (1), (2), (3), (6), (7), (11), (12);`,
@@ -337,7 +336,6 @@ ORDER BY product_id, month_num;`,
     explanation: `Each SELECT in the UNION ALL picks one of the month columns and labels it, so every product produces one row per month. This is often called "melting" a wide table into a long one.
 
 month_num exists only to sort months in calendar order; sorting by the name would put Feb before Jan.`,
-    prerequisites: ['Any SQL database'],
     example: {
       setup: `CREATE TABLE sales (product_id INTEGER, jan_sales INTEGER, feb_sales INTEGER, mar_sales INTEGER);
 INSERT INTO sales VALUES (1, 10, 12, 9), (2, 5, NULL, 8);`,
@@ -379,7 +377,6 @@ Keyset pagination remembers where the previous page ended (the sort values of it
 
 The id is part of the sort to make the order unique, so rows with the same timestamp are never skipped or shown twice.`,
     prerequisites: [
-      'Any SQL database',
       'An index matching the sort order, e.g. CREATE INDEX ON posts (created_at DESC, id DESC)',
     ],
     example: {

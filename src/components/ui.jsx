@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
-import { ChevronRight, ShieldCheck, Star } from 'lucide-react';
+import { ChevronRight, Star } from 'lucide-react';
 import { languageColor, languageLabel } from '../content/languages';
 import { useUserData } from '../state/UserData';
 
 export function Breadcrumbs({ items }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-4 text-sm">
+    <nav aria-label="Breadcrumb" className="mb-3 text-sm sm:mb-4">
       <ol className="flex flex-wrap items-center gap-1 text-subtle">
         {items.map((it, i) => (
-          <li key={it.path} className="flex items-center gap-1">
+          <li key={it.path} className={`items-center gap-1 ${i === items.length - 1 && i > 1 ? 'hidden sm:flex' : 'flex'}`}>
             {i > 0 && <ChevronRight size={14} aria-hidden="true" />}
             {i < items.length - 1 ? (
               <Link to={it.path} className="hover:text-fg">{it.name}</Link>
@@ -27,17 +27,6 @@ export function LanguageBadge({ language }) {
     <span className="chip">
       <span className="h-1.5 w-1.5 rounded-full" style={{ background: languageColor(language) }} aria-hidden="true" />
       {languageLabel(language)}
-    </span>
-  );
-}
-
-export function VerifiedBadge({ verified }) {
-  return (
-    <span
-      className="inline-flex items-center gap-1 rounded-md bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent-strong dark:text-accent"
-      title={verified ? `Tested on ${verified.engines.join(', ')} (${verified.date})` : 'Tested'}
-    >
-      <ShieldCheck size={13} aria-hidden="true" /> Tested
     </span>
   );
 }

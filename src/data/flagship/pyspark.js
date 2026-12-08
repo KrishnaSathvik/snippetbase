@@ -3,7 +3,7 @@
 // SparkSession (`spark`) and compares the printed output.
 const updatedAt = '2026-12-08T00:00:00.000Z';
 
-const sparkPrereq = ['PySpark 3.3+ (or Databricks Runtime 11+)', 'An active SparkSession named spark'];
+const sparkPrereq = ['PySpark 3.3+ or Databricks Runtime 11+'];
 
 export const flagshipPyspark = {
   'pyspark-window-function-running-total': {

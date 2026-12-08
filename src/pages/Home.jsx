@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileText, Search } from 'lucide-react';
-import { cheatSheets, cheatSheetPath, getSnippetById, languageList, snippets, snippetPath, verifiedCount } from '../content';
+import { cheatSheets, cheatSheetPath, getSnippetById, languageList, snippets, snippetPath } from '../content';
 import { Seo } from '../lib/seo';
 import { useSearchDialog } from '../components/SearchDialog';
 import CodeBlock from '../components/CodeBlock';
-import { LanguageBadge, VerifiedBadge } from '../components/ui';
+import { LanguageBadge } from '../components/ui';
 import { languageLabel } from '../content/languages';
 
 const FEATURED_SHEETS = ['sql-window-functions-visual-guide', 'pyspark-functions-cheat-sheet', 'git-commands-for-data-engineers', 'regex-patterns-for-data-cleaning'];
@@ -43,10 +43,9 @@ export default function Home() {
               <span className="flex-1 truncate">Search snippets, commands, and examples…</span>
               <span className="hidden gap-0.5 sm:flex"><kbd className="kbd">⌘</kbd><kbd className="kbd">K</kbd></span>
             </button>
-            <dl className="mt-6 flex gap-8 text-sm">
+            <dl className="mt-6 hidden gap-8 text-sm sm:flex">
               <div><dt className="text-subtle">Snippets</dt><dd className="font-mono text-lg font-semibold">{snippets.length}</dd></div>
               <div><dt className="text-subtle">Cheat sheets</dt><dd className="font-mono text-lg font-semibold">{cheatSheets.length}</dd></div>
-              <div><dt className="text-subtle">Tested</dt><dd className="font-mono text-lg font-semibold">{verifiedCount}</dd></div>
               <div><dt className="text-subtle">Technologies</dt><dd className="font-mono text-lg font-semibold">{languageList.length}</dd></div>
             </dl>
           </div>
@@ -54,8 +53,7 @@ export default function Home() {
             <Link to={snippetPath(featured)} className="group block min-w-0 rounded-2xl border border-line bg-surface p-4 shadow-sm transition hover:border-accent/40 sm:p-5">
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <LanguageBadge language={featured.language} />
-                {featured.verified && <VerifiedBadge verified={featured.verified} />}
-              </div>
+                              </div>
               <h2 className="text-lg font-semibold">Remove duplicate rows with ROW_NUMBER()</h2>
               <p className="mb-4 mt-1 text-sm text-muted">{featured.description}, with sample input and output.</p>
               <CodeBlock code={featured.code} language="sql" preview maxLines={8} />

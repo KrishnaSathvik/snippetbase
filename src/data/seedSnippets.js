@@ -875,7 +875,7 @@ if missing:
 # Use pathlib for file paths
 DATA_DIR = Path(os.getenv("DATA_DIR", "/data"))
 DATA_DIR.mkdir(parents=True, exist_ok=True)`,
-    description: "Manage environment variables and secrets securely",
+    description: "Read settings and secrets from environment variables",
     tags: ["config", "security", "environment"],
     createdAt: new Date("2025-01-18").toISOString(),
     updatedAt: new Date("2025-01-28").toISOString(),
@@ -1643,7 +1643,7 @@ qa_chain = RetrievalQA.from_chain_type(
 # 5. Query
 response = qa_chain.run("What is the main topic?")
 print(response)`,
-    description: "Complete RAG pipeline with LangChain for question answering",
+    description: "A basic retrieval-augmented generation (RAG) pipeline with LangChain",
     tags: ["langchain", "rag", "retrieval"],
     createdAt: new Date("2025-02-15").toISOString(),
     updatedAt: new Date("2025-02-25").toISOString(),
@@ -2360,7 +2360,7 @@ def call_with_backoff(messages, max_retries=3):
             wait_time = 2 ** attempt
             print(f"Retry {attempt + 1} after {wait_time}s")
             time.sleep(wait_time)`,
-    description: "Implement robust retry logic for OpenAI API calls",
+    description: "Retry OpenAI API calls on rate limits and timeouts",
     tags: ["openai", "retry", "error-handling"],
     createdAt: new Date("2025-03-03").toISOString(),
     updatedAt: new Date("2025-03-13").toISOString(),
@@ -2406,7 +2406,7 @@ print(json.dumps(result, indent=2))
 #   "occupation": "data engineer",
 #   "skills": ["Python", "SQL", "PySpark"]
 # }`,
-    description: "Use OpenAI JSON mode for guaranteed structured outputs",
+    description: "Ask OpenAI models to reply with valid JSON using JSON mode",
     tags: ["openai", "json", "structured-output"],
     createdAt: new Date("2025-03-04").toISOString(),
     updatedAt: new Date("2025-03-14").toISOString(),
@@ -2789,7 +2789,7 @@ def data_quality_report(df):
 df = pd.read_csv("data.csv")
 quality_report = data_quality_report(df)
 print(quality_report)`,
-    description: "Generate comprehensive data quality report with pandas",
+    description: "Generate a data quality report with pandas",
     tags: ["pandas", "data-quality", "validation"],
     createdAt: new Date("2025-03-12").toISOString(),
     updatedAt: new Date("2025-03-22").toISOString(),
@@ -3145,7 +3145,7 @@ def create_time_features(df, date_column):
 
 # Usage
 df = create_time_features(df, 'transaction_date')`,
-    description: "Extract comprehensive time-based features including cyclical encodings",
+    description: "Extract time-based features, including cyclical encodings",
     tags: ["feature-engineering", "time-series", "datetime"],
     createdAt: new Date("2025-03-24").toISOString(),
     updatedAt: new Date("2025-04-03").toISOString(),
@@ -4151,7 +4151,7 @@ def data_quality_report(df, required_columns):
 # Usage
 report = data_quality_report(df, ["id", "name", "email"])
 print(report)`,
-    description: "Implement comprehensive data quality checks in PySpark",
+    description: "Data quality checks in PySpark",
     tags: ["pyspark", "data-quality", "validation"],
     createdAt: new Date("2025-04-06").toISOString(),
     updatedAt: new Date("2025-04-15").toISOString(),
@@ -4272,7 +4272,7 @@ pandas_limited = spark_df.limit(10000).toPandas()
 
 # Convert back to Spark
 spark_df_new = spark.createDataFrame(pandas_df)`,
-    description: "Efficiently convert between PySpark and Pandas DataFrames",
+    description: "Convert between PySpark and pandas DataFrames with Arrow",
     tags: ["pyspark", "pandas", "conversion"],
     createdAt: new Date("2025-04-09").toISOString(),
     updatedAt: new Date("2025-04-18").toISOString(),
@@ -5310,7 +5310,7 @@ except Exception as e:
     
 finally:
     producer.close()`,
-    description: "Implement exactly-once semantics for guaranteed message delivery",
+    description: "Idempotent, transactional Kafka producer for exactly-once writes",
     tags: ["kafka", "exactly-once", "transactions"],
     createdAt: new Date("2025-04-29").toISOString(),
     updatedAt: new Date("2025-05-08").toISOString(),
@@ -5836,7 +5836,7 @@ events = w.clusters.list_events(cluster_id=cluster_id)
 
 # Resize cluster based on workload
 w.clusters.resize(cluster_id=cluster_id, num_workers=8)`,
-    description: "Configure Databricks clusters for optimal performance",
+    description: "Databricks cluster settings for common workloads",
     tags: ["databricks", "cluster", "configuration"],
     createdAt: new Date("2025-05-08").toISOString(),
     updatedAt: new Date("2025-05-17").toISOString(),
@@ -6414,7 +6414,7 @@ volumes:
 #   - Spark UI: localhost:8080
 #   - Airflow: localhost:8081
 #   - Jupyter: localhost:8888`,
-    description: "Complete local data stack with Docker Compose",
+    description: "A local data stack with Docker Compose",
     tags: ["docker", "compose", "local-development"],
     createdAt: new Date("2025-05-15").toISOString(),
     updatedAt: new Date("2025-05-24").toISOString(),

@@ -39,7 +39,6 @@ def retry(attempts=4, base_delay=0.5, max_delay=10.0, jitter=0.1,
 The wait doubles every time (exponential backoff), which gives a struggling service room to recover, and max_delay keeps it from growing without limit. functools.wraps keeps the original function's name and docstring.
 
 sleep is a parameter so tests can pass a fake one instead of actually waiting, as the example does.`,
-    prerequisites: ['Python 3.8+', 'No third-party packages'],
     example: {
       usage: `calls = {"n": 0}
 
@@ -103,7 +102,6 @@ class Order:
 frozen=True makes instances read-only (and hashable), so an Order can't be changed into an invalid state after it passes validation.
 
 from_dict converts loose input (strings from JSON or CSV) into the right types before validation runs.`,
-    prerequisites: ['Python 3.8+', 'No third-party packages'],
     example: {
       usage: `order = Order.from_dict({"order_id": 42, "amount": "19.90", "currency": "eur",
                          "order_date": "2025-02-01"})
@@ -178,7 +176,6 @@ class Settings:
 Loading everything into one frozen Settings object at startup means a missing or malformed value stops the program immediately, not halfway through a job.
 
 The custom __repr__ keeps the connection string, which often contains a password, out of logs.`,
-    prerequisites: ['Python 3.8+', 'No third-party packages'],
     example: {
       usage: `print(Settings.load({"DATABASE_URL": "postgresql://app:s3cret@db/prod",
                      "BATCH_SIZE": "1000", "DEBUG": "yes"}))
@@ -229,7 +226,6 @@ def run_parallel(func, items, max_workers=8):
 submit() schedules each call and returns a Future. as_completed() yields futures as they finish, so one slow item doesn't hold up handling the rest. The futures dict remembers each item's position, which puts the results back in input order.
 
 An exception inside a task is stored on its future and raised again by future.result(), so one bad item is recorded instead of stopping the whole batch.`,
-    prerequisites: ['Python 3.8+', 'No third-party packages'],
     example: {
       usage: `import time
 
@@ -363,7 +359,6 @@ def read_jsonl(fh):
 indent=2 with sort_keys=True gives stable, diff-friendly output. ensure_ascii=False writes characters like é as-is instead of \\u00e9.
 
 JSON Lines stores one JSON document per line, so large files can be streamed record by record instead of loaded whole.`,
-    prerequisites: ['Python 3.8+', 'No third-party packages'],
     example: {
       usage: `import io
 
@@ -441,7 +436,7 @@ def check_quality(df: pd.DataFrame, rules: dict) -> pd.DataFrame:
     explanation: `Each rule produces a boolean Series that is True for rows that break it. Summing that Series counts the failures, and indexing with it shows a few example values to make the problem easy to find.
 
 Keeping rules as data (a dict) means you can store them next to the table definition, reuse the function across datasets and fail a pipeline when report["failed"].sum() > 0.`,
-    prerequisites: ['Python 3.9+', 'pandas 1.5+'],
+    prerequisites: ['pandas 1.5+'],
     example: {
       usage: `df = pd.DataFrame({
     "order_id": [1, 2, 2, 4, 5],
@@ -498,7 +493,7 @@ def add_time_features(df: pd.DataFrame, col: str) -> pd.DataFrame:
     explanation: `The .dt accessor exposes the parts of a timestamp as columns. Models can't see that hour 23 and hour 0 are neighbours, so the hour is also mapped onto a circle with sine and cosine.
 
 groupby(...).shift() moves each user's timestamps down by one row within that user only, giving the time of their previous event. The first event per user has no previous one and gets NaN.`,
-    prerequisites: ['Python 3.9+', 'pandas 1.5+', 'numpy'],
+    prerequisites: ['pandas 1.5+'],
     example: {
       usage: `events = pd.DataFrame({
     "user_id": [1, 1, 2, 1],
@@ -550,7 +545,7 @@ def customer_features(customers: pd.DataFrame, orders: pd.DataFrame,
 The cutoff date matters: only orders before it are used, so a model trained on these features never sees information from the future it is supposed to predict.
 
 A left merge keeps customers without orders; their counts become 0 while avg_order and days_since_last stay NaN, because "no orders" is not the same as an average of 0.`,
-    prerequisites: ['Python 3.9+', 'pandas 1.5+'],
+    prerequisites: ['pandas 1.5+'],
     example: {
       usage: `customers = pd.DataFrame({"customer_id": [1, 2, 3], "segment": ["retail", "retail", "b2b"]})
 orders = pd.DataFrame({
@@ -600,7 +595,7 @@ def flag_outliers(s: pd.Series, iqr_k: float = 1.5, z_threshold: float = 3.5) ->
 The robust z-score does the same with the median and the median absolute deviation (MAD) in place of the mean and standard deviation. The constant 0.6745 scales it to be comparable to an ordinary z-score, and 3.5 is the commonly used cut-off.
 
 An ordinary z-score works poorly on small samples: one huge value inflates the standard deviation enough to hide itself.`,
-    prerequisites: ['Python 3.9+', 'pandas 1.5+'],
+    prerequisites: ['pandas 1.5+'],
     example: {
       usage: `daily_orders = pd.Series([102, 98, 105, 99, 101, 97, 340, 100, 12, 103],
                          index=pd.date_range("2025-07-01", periods=10).strftime("%m-%d"))

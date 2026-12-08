@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { ShieldCheck } from 'lucide-react';
 import { snippetPath, shortTitle } from '../content';
 import { FavoriteButton, LanguageBadge } from './ui';
 
@@ -14,9 +13,6 @@ export default function SnippetRow({ snippet, showLanguage = true, headingLevel 
               {showLanguage ? snippet.title : shortTitle(snippet)}
             </Link>
           </Heading>
-          {snippet.status === 'verified' && (
-            <ShieldCheck size={14} className="text-accent" aria-label="Tested" />
-          )}
         </div>
         {snippet.description && <p className="mt-0.5 line-clamp-2 text-sm text-muted">{snippet.description}</p>}
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
