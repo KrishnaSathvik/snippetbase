@@ -1,0 +1,311 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Download, FileText, Pencil, Plus, Star, Trash2, Upload } from 'lucide-react';
+import toast from 'react-hot-toast';
+import { cheatSheetPath, getCheatSheetById, getSnippetById, snippetPath } from '../content';
+import { languageLabel } from '../content/languages';
+import { LIMITS } from '../lib/userData';
+import { Seo } from '../lib/seo';
+import { useUserData } from '../state/UserData';
+import CodeBlock from '../components/CodeBlock';
+import SnippetRow from '../components/SnippetRow';
+import { Container, PageHeader } from '../components/ui';
+
+const TABS = [
+  { id: 'saved', label: 'Saved' },
+  { id: 'mine', label: 'My snippets' },
+  { id: 'backup', label: 'Backup' },
+];
+
+function SnippetForm({ initial, onSave, onCancel }) {
+  const [form, setForm] = useState({
+    title: initial?.title || '',
+    language: initial?.language || 'sql',
+    description: initial?.description || '',
+    tags: (initial?.tags || []).join(', '),
+    code: initial?.code || '',
+  });
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const submit = (e) => {
+    e.preventDefault();
+    onSave({ ...form, tags: form.tags.split(',').map((t) => t.trim()).filter(Boolean) });
+  };
+  return (
+    <form onSubmit={submit} className="card space-y-4 p-5">
+      <div className="grid gap-4 sm:grid-cols-[1fr_180px]">
+        <label className="block text-sm">
+          <span className="mb-1 block font-medium">Title</span>
+          <input required maxLength={LIMITS.title} value={form.title} onChange={set('title')} className="input" placeholder="e.g. Latest row per customer" />
+        </label>
+        <label className="block text-sm">
+          <span className="mb-1 block font-medium">Language</span>
+          <input required maxLength={30} value={form.language} onChange={set('language')} className="input font-mono" list="sb-langs" />
+          <datalist id="sb-langs">
+            {['sql', 'python', 'pyspark', 'bash', 'javascript', 'yaml', 'json', 'dockerfile', 'dbt'].map((l) => <option key={l} value={l} />)}
+          </datalist>
+        </label>
+      </div>
+      <label className="block text-sm">
+        <span className="mb-1 block font-medium">Description <span className="font-normal text-subtle">(optional)</span></span>
+        <input maxLength={LIMITS.description} value={form.description} onChange={set('description')} className="input" />
+      </label>
+      <label className="block text-sm">
+        <span className="mb-1 block font-medium">Tags <span className="font-normal text-subtle">(comma separated)</span></span>
+        <input value={form.tags} onChange={set('tags')} className="input" placeholder="window, dedup" />
+      </label>
+      <label className="block text-sm">
+        <span className="mb-1 block font-medium">Code</span>
+        <textarea required rows={10} maxLength={LIMITS.code} value={form.code} onChange={set('code')} spellCheck={false} className="input font-mono text-[13px] leading-6" />
+      </label>
+      <div className="flex justify-end gap-2">
+        <button type="button" onClick={onCancel} className="btn-ghost">Cancel</button>
+        <button type="submit" className="btn-primary">{initial ? 'Save changes' : 'Add snippet'}</button>
+      </div>
+    </form>
+  );
+}
+
+function PersonalSnippet({ snippet, open, onToggle, onEdit, onDelete }) {
+  const { recordCopy, isFavorite, toggleFavorite } = useUserData();
+  const fav = isFavorite(snippet.id);
+  return (
+    <li id={snippet.id} className="card scroll-mt-24 overflow-hidden">
+      <div className="flex items-start gap-3 p-4">
+        <button type="button" onClick={onToggle} aria-expanded={open} className="min-w-0 flex-1 text-left">
+          <span className="block font-medium">{snippet.title}</span>
+          {snippet.description && <span className="mt-0.5 block text-sm text-muted">{snippet.description}</span>}
+          <span className="mt-2 flex flex-wrap items-center gap-2 text-xs text-subtle">
+            <span className="chip">{languageLabel(snippet.language)}</span>
+            {snippet.tags.map((t) => <span key={t} className="font-mono">#{t}</span>)}
+          </span>
+        </button>
+        <div className="flex shrink-0 gap-0.5">
+          <button type="button" onClick={() => toggleFavorite(snippet.id)} className={`grid h-8 w-8 place-items-center rounded-md hover:bg-raised ${fav ? 'text-amber' : 'text-subtle'}`} aria-label={fav ? 'Unstar' : 'Star'} aria-pressed={fav}>
+            <Star size={16} fill={fav ? 'currentColor' : 'none'} />
+          </button>
+          <button type="button" onClick={onEdit} className="grid h-8 w-8 place-items-center rounded-md text-subtle hover:bg-raised hover:text-fg" aria-label={`Edit ${snippet.title}`}>
+            <Pencil size={15} />
+          </button>
+          <button type="button" onClick={onDelete} className="grid h-8 w-8 place-items-center rounded-md text-subtle hover:bg-raised hover:text-coral" aria-label={`Delete ${snippet.title}`}>
+            <Trash2 size={15} />
+          </button>
+        </div>
+      </div>
+      {open && (
+        <div className="border-t border-line p-4">
+          <CodeBlock code={snippet.code} language={snippet.language} onCopy={() => { recordCopy(snippet.id); toast.success('Copied to clipboard'); }} />
+        </div>
+      )}
+    </li>
+  );
+}
+
+function Saved({ state }) {
+  const items = Object.entries(state.favorites)
+    .sort(([, a], [, b]) => b.localeCompare(a))
+    .map(([id]) => ({ id, snippet: getSnippetById(id), sheet: getCheatSheetById(id), mine: state.personal.find((p) => p.id === id) }))
+    .filter((x) => x.snippet || x.sheet || x.mine);
+  if (!items.length) {
+    return (
+      <Empty icon={Star} title="Nothing saved yet">
+        Press <strong className="font-medium text-fg">Save</strong> on any snippet or cheat sheet to keep it here. Saved items stay in this browser.
+      </Empty>
+    );
+  }
+  return (
+    <ul className="-mx-4 space-y-0.5">
+      {items.map(({ id, snippet, sheet, mine }) =>
+        snippet ? (
+          <SnippetRow key={id} snippet={snippet} />
+        ) : (
+          <li key={id} className="flex items-start gap-3 rounded-xl px-4 py-3.5 hover:bg-surface">
+            <FileText size={16} className="mt-1 shrink-0 text-subtle" />
+            <div>
+              <Link to={sheet ? cheatSheetPath(sheet) : `/library?tab=mine&snippet=${id}`} className="font-medium hover:underline">
+                {(sheet || mine).title}
+              </Link>
+              <p className="text-sm text-muted">{sheet ? `${languageLabel(sheet.category)} cheat sheet` : 'My snippet'}</p>
+            </div>
+          </li>
+        ),
+      )}
+    </ul>
+  );
+}
+
+function Empty({ icon: Icon, title, children, action }) {
+  return (
+    <div className="card px-6 py-14 text-center">
+      <Icon size={22} className="mx-auto text-subtle" />
+      <p className="mt-3 font-medium">{title}</p>
+      <p className="mx-auto mt-1 max-w-sm text-sm text-muted">{children}</p>
+      {action && <div className="mt-5">{action}</div>}
+    </div>
+  );
+}
+
+function Backup() {
+  const { state, exportLibrary, importLibrary } = useUserData();
+  const fileRef = useRef(null);
+  const [mode, setMode] = useState('merge');
+
+  const doExport = () => {
+    const blob = new Blob([JSON.stringify(exportLibrary(), null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement('a'), { href: url, download: `snippetbase-library-${new Date().toISOString().slice(0, 10)}.json` });
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const onFile = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (file.size > LIMITS.importBytes) return toast.error('File is too large (10 MB maximum).');
+    if (mode === 'replace' && !window.confirm('Replace your saved items and snippets with the contents of this file?')) return;
+    const result = importLibrary(await file.text(), mode);
+    if (!result.ok) return toast.error(result.error);
+    toast.success(`Imported ${result.personal.length} snippet${result.personal.length === 1 ? '' : 's'} and ${result.favorites.length} saved item${result.favorites.length === 1 ? '' : 's'}`);
+  };
+
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      <div className="card p-5">
+        <Download size={18} className="text-subtle" />
+        <h2 className="mt-3 font-medium">Export</h2>
+        <p className="mt-1 text-sm text-muted">
+          Download your {state.personal.length} snippet{state.personal.length === 1 ? '' : 's'} and {Object.keys(state.favorites).length} saved item
+          {Object.keys(state.favorites).length === 1 ? '' : 's'} as a JSON file.
+        </p>
+        <button type="button" onClick={doExport} className="btn-secondary mt-4"><Download size={15} /> Export library</button>
+      </div>
+      <div className="card p-5">
+        <Upload size={18} className="text-subtle" />
+        <h2 className="mt-3 font-medium">Import</h2>
+        <p className="mt-1 text-sm text-muted">Restore a SnippetBase export. Files from the previous version of SnippetBase work too.</p>
+        <fieldset className="mt-3 flex gap-4 text-sm">
+          <legend className="sr-only">Import mode</legend>
+          {['merge', 'replace'].map((m) => (
+            <label key={m} className="flex items-center gap-1.5">
+              <input type="radio" name="mode" value={m} checked={mode === m} onChange={() => setMode(m)} className="accent-[rgb(var(--accent))]" />
+              {m === 'merge' ? 'Merge with my library' : 'Replace my library'}
+            </label>
+          ))}
+        </fieldset>
+        <input ref={fileRef} type="file" accept="application/json,.json" onChange={onFile} className="hidden" />
+        <button type="button" onClick={() => fileRef.current?.click()} className="btn-secondary mt-4"><Upload size={15} /> Choose file…</button>
+      </div>
+      <p className="text-sm text-subtle md:col-span-2">
+        Your library is stored only in this browser. There is no account and nothing is uploaded. Export it to move it to another browser or device.
+      </p>
+    </div>
+  );
+}
+
+export default function Library() {
+  const { ready, state, addPersonal, updatePersonal, deletePersonal } = useUserData();
+  const [params, setParams] = useSearchParams();
+  const [tab, setTab] = useState('saved');
+  const [editing, setEditing] = useState(null); // null | 'new' | snippet
+  const [openId, setOpenId] = useState(null);
+
+  useEffect(() => {
+    const focus = params.get('snippet');
+    const t = params.get('tab');
+    if (focus) {
+      setTab('mine');
+      setOpenId(focus);
+      requestAnimationFrame(() => document.getElementById(focus)?.scrollIntoView({ block: 'start' }));
+    } else if (TABS.some((x) => x.id === t)) setTab(t);
+  }, [params, ready]);
+
+  const selectTab = (id) => {
+    setTab(id);
+    setParams(id === 'saved' ? {} : { tab: id }, { replace: true });
+  };
+
+  const counts = useMemo(() => ({ saved: Object.keys(state.favorites).length, mine: state.personal.length }), [state]);
+
+  return (
+    <Container>
+      <Seo title="My Library" description="Your saved snippets and personal code library, stored in your browser." path="/library" noindex />
+      <PageHeader
+        title="My Library"
+        actions={
+          <button type="button" className="btn-primary" onClick={() => { selectTab('mine'); setEditing('new'); }}>
+            <Plus size={15} /> New snippet
+          </button>
+        }
+      >
+        Saved references and your own snippets. Stored privately in this browser.
+      </PageHeader>
+
+      <div role="tablist" aria-label="Library sections" className="mb-6 flex gap-1 border-b border-line">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            role="tab"
+            type="button"
+            aria-selected={tab === t.id}
+            onClick={() => selectTab(t.id)}
+            className={`-mb-px border-b-2 px-3 py-2 text-sm transition-colors ${tab === t.id ? 'border-accent font-medium text-fg' : 'border-transparent text-muted hover:text-fg'}`}
+          >
+            {t.label}
+            {ready && counts[t.id] !== undefined && <span className="ml-1.5 font-mono text-xs text-subtle">{counts[t.id]}</span>}
+          </button>
+        ))}
+      </div>
+
+      <div role="tabpanel">
+        {!ready ? (
+          <div className="space-y-2" aria-busy="true" aria-label="Loading your library">
+            {[0, 1, 2].map((i) => <div key={i} className="h-16 animate-pulse rounded-xl bg-raised" />)}
+          </div>
+        ) : tab === 'saved' ? (
+          <Saved state={state} />
+        ) : tab === 'backup' ? (
+          <Backup />
+        ) : (
+          <div className="space-y-4">
+            {editing && (
+              <SnippetForm
+                initial={editing === 'new' ? null : editing}
+                onCancel={() => setEditing(null)}
+                onSave={(fields) => {
+                  if (editing === 'new') {
+                    const s = addPersonal(fields);
+                    if (s) { setOpenId(s.id); toast.success('Snippet added'); }
+                  } else {
+                    updatePersonal(editing.id, fields);
+                    toast.success('Snippet updated');
+                  }
+                  setEditing(null);
+                }}
+              />
+            )}
+            {state.personal.length ? (
+              <ul className="space-y-3">
+                {state.personal.map((p) => (
+                  <PersonalSnippet
+                    key={p.id}
+                    snippet={p}
+                    open={openId === p.id}
+                    onToggle={() => setOpenId(openId === p.id ? null : p.id)}
+                    onEdit={() => setEditing(p)}
+                    onDelete={() => window.confirm(`Delete “${p.title}”?`) && deletePersonal(p.id)}
+                  />
+                ))}
+              </ul>
+            ) : (
+              !editing && (
+                <Empty icon={Plus} title="No snippets of your own yet" action={<button type="button" className="btn-primary" onClick={() => setEditing('new')}><Plus size={15} /> New snippet</button>}>
+                  Keep the queries and commands you reuse alongside the public reference. They are searchable with ⌘K.
+                </Empty>
+              )
+            )}
+          </div>
+        )}
+      </div>
+    </Container>
+  );
+}

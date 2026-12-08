@@ -1,9 +1,8 @@
-import { v4 as uuidv4 } from 'uuid';
-
 export const seedSnippets = [
   // ===== PYSPARK SNIPPETS (15) =====
   {
-    id: uuidv4(),
+    id: "pyspark-window-function-running-total",
+    slug: "window-function-running-total",
     title: "PySpark Window Function - Running Total",
     language: "pyspark",
     code: `from pyspark.sql import Window
@@ -20,15 +19,14 @@ df = df.withColumn(
     description: "Calculate running total partitioned by customer, ordered by date",
     tags: ["window", "aggregation", "analytics"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 247,
     createdAt: new Date("2025-01-10").toISOString(),
     updatedAt: new Date("2025-01-20").toISOString(),
     source: ""
   },
   
   {
-    id: uuidv4(),
+    id: "pyspark-broadcast-join-for-performance",
+    slug: "broadcast-join-for-performance",
     title: "PySpark Broadcast Join for Performance",
     language: "pyspark",
     code: `from pyspark.sql.functions import broadcast
@@ -42,18 +40,17 @@ result = large_df.join(
     "customer_id",
     "left"
 )`,
-    description: "Use broadcast join when one table is small (<200MB) for significant performance gains",
+    description: "Hint Spark to broadcast a small lookup table so the large table is joined without a shuffle. Spark broadcasts automatically below spark.sql.autoBroadcastJoinThreshold (10MB by default); use the explicit hint only when the small side comfortably fits in executor memory",
     tags: ["performance", "join", "optimization"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 189,
     createdAt: new Date("2025-01-12").toISOString(),
     updatedAt: new Date("2025-01-22").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "pyspark-read-delta-table-with-time-travel",
+    slug: "read-delta-table-with-time-travel",
     title: "PySpark Read Delta Table with Time Travel",
     language: "pyspark",
     code: `# Read specific version
@@ -68,18 +65,17 @@ df = spark.read.format("delta")\\
     description: "Access historical versions of Delta tables",
     tags: ["delta", "time-travel", "versioning"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 156,
     createdAt: new Date("2025-01-14").toISOString(),
     updatedAt: new Date("2025-01-24").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "pyspark-handle-null-values",
+    slug: "handle-null-values",
     title: "PySpark Handle Null Values",
     language: "pyspark",
-    code: `from pyspark.sql.functions import col, when, coalesce
+    code: `from pyspark.sql.functions import col, when, coalesce, lit
 
 # Replace nulls with default value
 df = df.withColumn("age", coalesce(col("age"), lit(0)))
@@ -96,15 +92,14 @@ df = df.dropna(subset=["customer_id", "order_date"])`,
     description: "Common patterns for handling null values in PySpark",
     tags: ["data-quality", "nulls", "cleaning"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 142,
     createdAt: new Date("2025-01-15").toISOString(),
     updatedAt: new Date("2025-01-25").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "pyspark-write-to-delta-with-partitioning",
+    slug: "write-to-delta-with-partitioning",
     title: "PySpark Write to Delta with Partitioning",
     language: "pyspark",
     code: `# Write with partition and optimize
@@ -122,15 +117,14 @@ df.write.format("delta")\\
     description: "Write Delta tables with efficient partitioning strategy",
     tags: ["delta", "performance", "partitioning"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 198,
     createdAt: new Date("2025-01-16").toISOString(),
     updatedAt: new Date("2025-01-26").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "pyspark-explode-array-column",
+    slug: "explode-array-column",
     title: "PySpark Explode Array Column",
     language: "pyspark",
     code: `from pyspark.sql.functions import explode, col
@@ -151,15 +145,14 @@ df_with_pos = df.select(
     description: "Transform array columns into individual rows",
     tags: ["transformation", "array", "explode"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 134,
     createdAt: new Date("2025-01-17").toISOString(),
     updatedAt: new Date("2025-01-27").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "pyspark-cache-and-persist-strategies",
+    slug: "cache-and-persist-strategies",
     title: "PySpark Cache and Persist Strategies",
     language: "pyspark",
     code: `from pyspark import StorageLevel
@@ -182,15 +175,14 @@ df.unpersist()
     description: "Optimize performance with caching and persistence strategies",
     tags: ["performance", "caching", "optimization"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 167,
     createdAt: new Date("2025-01-18").toISOString(),
     updatedAt: new Date("2025-01-28").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "pyspark-repartition-for-performance",
+    slug: "repartition-for-performance",
     title: "PySpark Repartition for Performance",
     language: "pyspark",
     code: `# Increase partitions for parallelism
@@ -207,18 +199,17 @@ print(f"Partitions: {df.rdd.getNumPartitions()}")`,
     description: "Optimize data distribution across partitions",
     tags: ["performance", "partitioning", "tuning"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 178,
     createdAt: new Date("2025-01-19").toISOString(),
     updatedAt: new Date("2025-01-29").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "pyspark-udf-with-type-hints",
+    slug: "udf-with-type-hints",
     title: "PySpark UDF with Type Hints",
     language: "pyspark",
-    code: `from pyspark.sql.functions import udf
+    code: `from pyspark.sql.functions import udf, col
 from pyspark.sql.types import StringType, IntegerType
 
 # Define UDF with decorator
@@ -236,15 +227,14 @@ df = df.withColumn("age_category", categorize_age(col("age")))`,
     description: "Create user-defined functions with proper type hints",
     tags: ["udf", "function", "transformation"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 145,
     createdAt: new Date("2025-01-20").toISOString(),
     updatedAt: new Date("2025-01-30").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "pyspark-json-parsing",
+    slug: "json-parsing",
     title: "PySpark JSON Parsing",
     language: "pyspark",
     code: `from pyspark.sql.functions import from_json, col
@@ -265,8 +255,6 @@ df = df.select("id", "parsed.*")`,
     description: "Parse and extract data from JSON columns",
     tags: ["json", "parsing", "schema"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 129,
     createdAt: new Date("2025-01-21").toISOString(),
     updatedAt: new Date("2025-01-31").toISOString(),
     source: ""
@@ -274,32 +262,67 @@ df = df.select("id", "parsed.*")`,
 
   // ===== SQL SNIPPETS (12) =====
   {
-    id: uuidv4(),
+    id: "sql-deduplication-with-row-number",
+    slug: "deduplication-with-row-number",
     title: "SQL Deduplication with ROW_NUMBER",
     language: "sql",
     code: `WITH ranked_data AS (
   SELECT *,
     ROW_NUMBER() OVER (
-      PARTITION BY customer_id, order_date 
-      ORDER BY created_at DESC
-    ) as rn
+      PARTITION BY customer_id, order_date
+      ORDER BY created_at DESC, order_id DESC
+    ) AS rn
   FROM orders
 )
-SELECT * 
-FROM ranked_data 
-WHERE rn = 1;`,
+SELECT order_id, customer_id, order_date, amount, created_at
+FROM ranked_data
+WHERE rn = 1
+ORDER BY customer_id, order_date;`,
     description: "Remove duplicates keeping the most recent record per group",
+    explanation: `ROW_NUMBER() numbers the rows inside each group defined by PARTITION BY, in the order given by ORDER BY. Every group starts again at 1, so filtering on rn = 1 keeps exactly one row per group.
+
+Here a group is one customer on one day. Ordering by created_at DESC puts the newest record first, so it is the one that survives.
+
+The filter has to happen in an outer query (or a CTE like this one) because window functions are evaluated after WHERE.`,
+    example: {
+      setup: `CREATE TABLE orders (
+  order_id INTEGER, customer_id INTEGER, order_date TEXT,
+  amount REAL, created_at TEXT
+);
+INSERT INTO orders VALUES
+  (1, 101, '2025-01-05', 40.00, '2025-01-05 09:00'),
+  (2, 101, '2025-01-05', 45.00, '2025-01-05 11:30'),
+  (3, 102, '2025-01-05', 12.50, '2025-01-05 10:15'),
+  (4, 101, '2025-01-06', 18.00, '2025-01-06 08:45'),
+  (5, 102, '2025-01-05', 12.50, '2025-01-05 10:15');`,
+      output: {
+        columns: ["order_id", "customer_id", "order_date", "amount", "created_at"],
+        rows: [
+          [2, 101, "2025-01-05", 45, "2025-01-05 11:30"],
+          [4, 101, "2025-01-06", 18, "2025-01-06 08:45"],
+          [5, 102, "2025-01-05", 12.5, "2025-01-05 10:15"]
+        ]
+      }
+    },
+    gotchas: [
+      "Add a unique tie-breaker (order_id DESC here) to ORDER BY. Without it, rows with the same created_at can swap places between runs and the query stops being deterministic.",
+      "Use RANK() or DENSE_RANK() instead if you want to keep every row tied for first place.",
+      "SELECT * in the CTE also returns the helper column rn; list the columns you need in the outer SELECT.",
+      "To delete the duplicates rather than just read past them, select the rows where rn > 1 and delete them by primary key."
+    ],
+    compatibility: ["PostgreSQL", "MySQL 8+", "SQLite 3.25+", "SQL Server", "Snowflake", "BigQuery", "DuckDB", "Spark SQL"],
     tags: ["deduplication", "window", "data-quality"],
+    status: "verified",
+    verified: { engine: "SQLite 3.53", date: "2026-12-08" },
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 312,
     createdAt: new Date("2025-01-11").toISOString(),
-    updatedAt: new Date("2025-01-21").toISOString(),
+    updatedAt: new Date("2026-12-08").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "sql-running-total-with-window-function",
+    slug: "running-total-with-window-function",
     title: "SQL Running Total with Window Function",
     language: "sql",
     code: `SELECT 
@@ -314,15 +337,14 @@ ORDER BY order_date;`,
     description: "Calculate cumulative sum ordered by date",
     tags: ["window", "aggregation", "analytics"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 267,
     createdAt: new Date("2025-01-13").toISOString(),
     updatedAt: new Date("2025-01-23").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "sql-pivot-table",
+    slug: "pivot-table",
     title: "SQL Pivot Table",
     language: "sql",
     code: `SELECT 
@@ -346,15 +368,14 @@ PIVOT (
     description: "Transform rows into columns for reporting",
     tags: ["pivot", "transformation", "reporting"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 198,
     createdAt: new Date("2025-01-15").toISOString(),
     updatedAt: new Date("2025-01-25").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "sql-recursive-cte-for-hierarchies",
+    slug: "recursive-cte-for-hierarchies",
     title: "SQL Recursive CTE for Hierarchies",
     language: "sql",
     code: `WITH RECURSIVE employee_hierarchy AS (
@@ -384,15 +405,14 @@ ORDER BY level, name;`,
     description: "Query hierarchical data like org charts or category trees",
     tags: ["cte", "recursive", "hierarchy"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 145,
     createdAt: new Date("2025-01-17").toISOString(),
     updatedAt: new Date("2025-01-27").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "sql-window-functions-lag-and-lead",
+    slug: "window-functions-lag-and-lead",
     title: "SQL Window Functions - LAG and LEAD",
     language: "sql",
     code: `SELECT 
@@ -406,15 +426,14 @@ ORDER BY order_date;`,
     description: "Access previous and next rows for comparisons",
     tags: ["window", "lag", "lead", "analytics"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 234,
     createdAt: new Date("2025-01-19").toISOString(),
     updatedAt: new Date("2025-01-29").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "pyspark-optimize-delta-table-with-z-order",
+    slug: "optimize-delta-table-with-z-order",
     title: "PySpark Optimize Delta Table with Z-Order",
     language: "pyspark",
     code: `from delta.tables import DeltaTable
@@ -433,15 +452,14 @@ delta_table.vacuum(168)  # 7 days in hours`,
     description: "Optimize Delta Lake tables for better query performance",
     tags: ["delta", "optimization", "z-order"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 201,
     createdAt: new Date("2025-01-21").toISOString(),
     updatedAt: new Date("2025-01-31").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "pyspark-read-multiple-file-formats",
+    slug: "read-multiple-file-formats",
     title: "PySpark Read Multiple File Formats",
     language: "pyspark",
     code: `# CSV with schema inference
@@ -467,15 +485,14 @@ df_excel = spark.read.format("excel")\\
     description: "Common patterns for reading different file formats",
     tags: ["read", "io", "formats"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 167,
     createdAt: new Date("2025-01-22").toISOString(),
     updatedAt: new Date("2025-02-01").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "pyspark-dynamic-column-renaming",
+    slug: "dynamic-column-renaming",
     title: "PySpark Dynamic Column Renaming",
     language: "pyspark",
     code: `from pyspark.sql.functions import col
@@ -496,15 +513,14 @@ for old, new in rename_dict.items():
     description: "Dynamically rename columns in PySpark DataFrames",
     tags: ["transformation", "columns", "rename"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 143,
     createdAt: new Date("2025-01-23").toISOString(),
     updatedAt: new Date("2025-02-02").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "pyspark-sampling-and-statistical-functions",
+    slug: "sampling-and-statistical-functions",
     title: "PySpark Sampling and Statistical Functions",
     language: "pyspark",
     code: `# Random sampling (10%)
@@ -527,15 +543,14 @@ df.stat.approxQuantile("age", [0.25, 0.5, 0.75], 0.01)`,
     description: "Sampling and statistical analysis in PySpark",
     tags: ["statistics", "sampling", "analytics"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 112,
     createdAt: new Date("2025-01-24").toISOString(),
     updatedAt: new Date("2025-02-03").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "pyspark-conditional-aggregation",
+    slug: "conditional-aggregation",
     title: "PySpark Conditional Aggregation",
     language: "pyspark",
     code: `from pyspark.sql.functions import sum, col, when
@@ -549,8 +564,6 @@ df.groupBy("category").agg(
     description: "Perform conditional aggregations in group by operations",
     tags: ["aggregation", "conditional", "groupby"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 156,
     createdAt: new Date("2025-01-25").toISOString(),
     updatedAt: new Date("2025-02-04").toISOString(),
     source: ""
@@ -558,7 +571,8 @@ df.groupBy("category").agg(
 
   // ===== MORE SQL SNIPPETS =====
   {
-    id: uuidv4(),
+    id: "sql-generate-date-series",
+    slug: "generate-date-series",
     title: "SQL Generate Date Series",
     language: "sql",
     code: `-- PostgreSQL
@@ -578,15 +592,14 @@ FROM UNNEST(GENERATE_ARRAY(0, 364)) as day_offset;`,
     description: "Generate a series of dates for calendar tables",
     tags: ["date", "calendar", "series"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 178,
     createdAt: new Date("2025-01-26").toISOString(),
     updatedAt: new Date("2025-02-05").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "sql-cumulative-distribution-and-percentiles",
+    slug: "cumulative-distribution-and-percentiles",
     title: "SQL Cumulative Distribution and Percentiles",
     language: "sql",
     code: `SELECT 
@@ -601,15 +614,14 @@ ORDER BY revenue DESC;`,
     description: "Calculate percentiles and distribution metrics",
     tags: ["window", "percentile", "analytics"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 134,
     createdAt: new Date("2025-01-27").toISOString(),
     updatedAt: new Date("2025-02-06").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "sql-find-gaps-in-sequences",
+    slug: "find-gaps-in-sequences",
     title: "SQL Find Gaps in Sequences",
     language: "sql",
     code: `WITH numbered AS (
@@ -630,15 +642,14 @@ WHERE gap_end IS NOT NULL;`,
     description: "Identify missing values in sequential data",
     tags: ["data-quality", "gaps", "sequence"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 98,
     createdAt: new Date("2025-01-28").toISOString(),
     updatedAt: new Date("2025-02-07").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "sql-slowly-changing-dimension-type-2",
+    slug: "slowly-changing-dimension-type-2",
     title: "SQL Slowly Changing Dimension Type 2",
     language: "sql",
     code: `-- Update existing record (close it)
@@ -669,15 +680,14 @@ VALUES (
     description: "Implement SCD Type 2 for dimension tables",
     tags: ["scd", "dimension", "data-warehouse"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 189,
     createdAt: new Date("2025-01-29").toISOString(),
     updatedAt: new Date("2025-02-08").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "sql-unpivot-melt-data",
+    slug: "unpivot-melt-data",
     title: "SQL Unpivot/Melt Data",
     language: "sql",
     code: `-- PostgreSQL / BigQuery
@@ -700,8 +710,6 @@ UNPIVOT (
     description: "Transform columns into rows (unpivot/melt operation)",
     tags: ["transformation", "unpivot", "reshape"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 145,
     createdAt: new Date("2025-01-30").toISOString(),
     updatedAt: new Date("2025-02-09").toISOString(),
     source: ""
@@ -709,7 +717,8 @@ UNPIVOT (
 
   // ===== PYTHON SNIPPETS (10) =====
   {
-    id: uuidv4(),
+    id: "python-retry-decorator-with-exponential-backoff",
+    slug: "retry-decorator-with-exponential-backoff",
     title: "Python Retry Decorator with Exponential Backoff",
     language: "python",
     code: `import time
@@ -743,15 +752,14 @@ def api_call():
     description: "Automatically retry failed operations with exponential backoff",
     tags: ["decorator", "retry", "error-handling"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 289,
     createdAt: new Date("2025-01-12").toISOString(),
     updatedAt: new Date("2025-01-22").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-dataclass-for-data-validation",
+    slug: "dataclass-for-data-validation",
     title: "Python Dataclass for Data Validation",
     language: "python",
     code: `from dataclasses import dataclass
@@ -784,8 +792,6 @@ order = Order(
     description: "Use dataclasses for clean data structures with validation",
     tags: ["dataclass", "validation", "typing"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 176,
     createdAt: new Date("2025-01-14").toISOString(),
     updatedAt: new Date("2025-01-24").toISOString(),
     source: ""
@@ -793,7 +799,8 @@ order = Order(
 
   // ===== DBT SNIPPETS (8) =====
   {
-    id: uuidv4(),
+    id: "dbt-incremental-model-template",
+    slug: "incremental-model-template",
     title: "dbt Incremental Model Template",
     language: "dbt",
     code: `{{
@@ -813,15 +820,14 @@ SELECT * FROM {{ ref('staging_orders') }}
     description: "Efficient incremental model that only processes new data",
     tags: ["incremental", "performance", "materialization"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 312,
     createdAt: new Date("2025-01-13").toISOString(),
     updatedAt: new Date("2025-01-23").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "dbt-data-quality-tests",
+    slug: "data-quality-tests",
     title: "dbt Data Quality Tests",
     language: "dbt",
     code: `# schema.yml
@@ -857,8 +863,6 @@ models:
     description: "Common data quality tests for validating models",
     tags: ["testing", "data-quality", "validation"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 267,
     createdAt: new Date("2025-01-16").toISOString(),
     updatedAt: new Date("2025-01-26").toISOString(),
     source: ""
@@ -866,86 +870,8 @@ models:
 
   // ===== KAFKA SNIPPETS (5) =====
   {
-    id: uuidv4(),
-    title: "Kafka Producer with Error Handling",
-    language: "python",
-    code: `from kafka import KafkaProducer
-import json
-
-def create_producer():
-    return KafkaProducer(
-        bootstrap_servers=['localhost:9092'],
-        value_serializer=lambda v: json.dumps(v).encode('utf-8'),
-        acks='all',
-        retries=3,
-        max_in_flight_requests_per_connection=1
-    )
-
-def send_message(producer, topic, message):
-    try:
-        future = producer.send(topic, message)
-        record_metadata = future.get(timeout=10)
-        print(f"Message sent to {record_metadata.topic} partition {record_metadata.partition}")
-    except Exception as e:
-        print(f"Failed to send message: {e}")
-    finally:
-        producer.flush()
-
-# Usage
-producer = create_producer()
-send_message(producer, 'orders', {'order_id': '123', 'amount': 99.99})`,
-    description: "Robust Kafka producer with error handling and serialization",
-    tags: ["kafka", "producer", "error-handling"],
-    author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 198,
-    createdAt: new Date("2025-01-18").toISOString(),
-    updatedAt: new Date("2025-01-28").toISOString(),
-    source: ""
-  },
-
-  {
-    id: uuidv4(),
-    title: "Kafka Consumer with Commit Strategy",
-    language: "python",
-    code: `from kafka import KafkaConsumer
-import json
-
-consumer = KafkaConsumer(
-    'orders',
-    bootstrap_servers=['localhost:9092'],
-    auto_offset_reset='earliest',
-    enable_auto_commit=False,
-    group_id='my-group',
-    value_deserializer=lambda x: json.loads(x.decode('utf-8'))
-)
-
-for message in consumer:
-    try:
-        # Process message
-        data = message.value
-        print(f"Processing: {data}")
-        
-        # Your processing logic here
-        process_order(data)
-        
-        # Manual commit after successful processing
-        consumer.commit()
-        
-    except Exception as e:
-        print(f"Error processing message: {e}")
-        # Don't commit on error - message will be reprocessed`,
-    description: "Kafka consumer with manual offset management",
-    tags: ["kafka", "consumer", "offset"],
-    author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 187,
-    createdAt: new Date("2025-01-20").toISOString(),
-    updatedAt: new Date("2025-01-30").toISOString(),
-    source: ""
-  },
-  {
-    id: uuidv4(),
+    id: "python-logging-configuration-for-data-pipelines",
+    slug: "logging-configuration-for-data-pipelines",
     title: "Python Logging Configuration for Data Pipelines",
     language: "python",
     code: `import logging
@@ -981,15 +907,14 @@ logger.info("Pipeline started")`,
     description: "Production-ready logging setup for data pipelines",
     tags: ["logging", "monitoring", "best-practices"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 167,
     createdAt: new Date("2025-01-17").toISOString(),
     updatedAt: new Date("2025-01-27").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-environment-variables-and-secrets",
+    slug: "environment-variables-and-secrets",
     title: "Python Environment Variables and Secrets",
     language: "python",
     code: `import os
@@ -1015,15 +940,14 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)`,
     description: "Manage environment variables and secrets securely",
     tags: ["config", "security", "environment"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 189,
     createdAt: new Date("2025-01-18").toISOString(),
     updatedAt: new Date("2025-01-28").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-parallel-processing-with-threadpoolexecutor",
+    slug: "parallel-processing-with-threadpoolexecutor",
     title: "Python Parallel Processing with ThreadPoolExecutor",
     language: "python",
     code: `from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -1052,15 +976,14 @@ with ThreadPoolExecutor(max_workers=5) as executor:
     description: "Process multiple files in parallel for faster pipelines",
     tags: ["parallel", "performance", "threading"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 201,
     createdAt: new Date("2025-01-19").toISOString(),
     updatedAt: new Date("2025-01-29").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-data-validation-with-pydantic",
+    slug: "data-validation-with-pydantic",
     title: "Python Data Validation with Pydantic",
     language: "python",
     code: `from pydantic import BaseModel, validator, Field
@@ -1103,15 +1026,14 @@ except ValueError as e:
     description: "Validate data schemas with automatic type checking",
     tags: ["validation", "pydantic", "data-quality"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 223,
     createdAt: new Date("2025-01-20").toISOString(),
     updatedAt: new Date("2025-01-30").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-date-and-time-utilities",
+    slug: "date-and-time-utilities",
     title: "Python Date and Time Utilities",
     language: "python",
     code: `from datetime import datetime, timedelta
@@ -1143,15 +1065,14 @@ dt_eastern = utc_now.astimezone(eastern)`,
     description: "Common date and time operations for data engineering",
     tags: ["datetime", "timezone", "utilities"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 178,
     createdAt: new Date("2025-01-21").toISOString(),
     updatedAt: new Date("2025-01-31").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-context-manager-for-database-connections",
+    slug: "context-manager-for-database-connections",
     title: "Python Context Manager for Database Connections",
     language: "python",
     code: `from contextlib import contextmanager
@@ -1185,15 +1106,14 @@ with get_db_connection('localhost', 'mydb', 'user', 'pass') as conn:
     description: "Safe database connection handling with context managers",
     tags: ["database", "context-manager", "best-practices"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 145,
     createdAt: new Date("2025-01-22").toISOString(),
     updatedAt: new Date("2025-02-01").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-json-handling-and-pretty-printing",
+    slug: "json-handling-and-pretty-printing",
     title: "Python JSON Handling and Pretty Printing",
     language: "python",
     code: `import json
@@ -1226,15 +1146,14 @@ parsed = json.loads(json_str)`,
     description: "Handle JSON data with custom encoders and formatting",
     tags: ["json", "serialization", "io"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 134,
     createdAt: new Date("2025-01-23").toISOString(),
     updatedAt: new Date("2025-02-02").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-pandas-data-profiling",
+    slug: "pandas-data-profiling",
     title: "Python pandas Data Profiling",
     language: "python",
     code: `import pandas as pd
@@ -1264,8 +1183,6 @@ print(json.dumps(report, indent=2))`,
     description: "Generate data quality profile for pandas DataFrames",
     tags: ["pandas", "data-quality", "profiling"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 156,
     createdAt: new Date("2025-01-24").toISOString(),
     updatedAt: new Date("2025-02-03").toISOString(),
     source: ""
@@ -1273,7 +1190,8 @@ print(json.dumps(report, indent=2))`,
 
   // ===== MORE DBT SNIPPETS =====
   {
-    id: uuidv4(),
+    id: "dbt-macro-for-safe-column-selection",
+    slug: "macro-for-safe-column-selection",
     title: "dbt Macro for Safe Column Selection",
     language: "dbt",
     code: `{# macros/get_column_values.sql #}
@@ -1293,15 +1211,14 @@ FROM {{ ref('source_table') }}`,
     description: "Dynamically select columns excluding sensitive fields",
     tags: ["macro", "security", "dynamic"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 123,
     createdAt: new Date("2025-01-25").toISOString(),
     updatedAt: new Date("2025-02-04").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "dbt-surrogate-key-generation",
+    slug: "surrogate-key-generation",
     title: "dbt Surrogate Key Generation",
     language: "dbt",
     code: `{{
@@ -1328,15 +1245,14 @@ FROM {{ ref('staging_orders') }}
     description: "Generate deterministic surrogate keys from multiple columns",
     tags: ["surrogate-key", "incremental", "dbt-utils"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 167,
     createdAt: new Date("2025-01-26").toISOString(),
     updatedAt: new Date("2025-02-05").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "dbt-custom-schema-tests",
+    slug: "custom-schema-tests",
     title: "dbt Custom Schema Tests",
     language: "dbt",
     code: `{# tests/generic/test_valid_email.sql #}
@@ -1360,15 +1276,14 @@ models:
     description: "Create custom reusable test for email validation",
     tags: ["testing", "custom", "validation"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 98,
     createdAt: new Date("2025-01-27").toISOString(),
     updatedAt: new Date("2025-02-06").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "dbt-snapshot-for-scd-type-2",
+    slug: "snapshot-for-scd-type-2",
     title: "dbt Snapshot for SCD Type 2",
     language: "dbt",
     code: `{% snapshot customers_snapshot %}
@@ -1391,15 +1306,14 @@ SELECT * FROM {{ source('staging', 'customers') }}
     description: "Track slowly changing dimensions with dbt snapshots",
     tags: ["snapshot", "scd", "history"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 189,
     createdAt: new Date("2025-01-28").toISOString(),
     updatedAt: new Date("2025-02-07").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "dbt-union-multiple-sources",
+    slug: "union-multiple-sources",
     title: "dbt Union Multiple Sources",
     language: "dbt",
     code: `{{
@@ -1427,273 +1341,17 @@ SELECT * FROM {{ source('staging', 'customers') }}
     description: "Dynamically union multiple source tables",
     tags: ["union", "dynamic", "multi-source"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 145,
     createdAt: new Date("2025-01-29").toISOString(),
     updatedAt: new Date("2025-02-08").toISOString(),
     source: ""
   },
 
   // ===== AIRFLOW DAG SNIPPETS =====
-  {
-    id: uuidv4(),
-    title: "Airflow DAG with TaskGroups",
-    language: "python",
-    code: `from airflow import DAG
-from airflow.operators.python import PythonOperator
-from airflow.utils.task_group import TaskGroup
-from datetime import datetime, timedelta
-
-default_args = {
-    'owner': 'data-eng',
-    'depends_on_past': False,
-    'email_on_failure': True,
-    'email': ['alerts@example.com'],
-    'retries': 2,
-    'retry_delay': timedelta(minutes=5)
-}
-
-with DAG(
-    'data_pipeline',
-    default_args=default_args,
-    description='Daily data processing pipeline',
-    schedule_interval='0 2 * * *',  # 2 AM daily
-    start_date=datetime(2024, 1, 1),
-    catchup=False,
-    tags=['production', 'daily']
-) as dag:
-    
-    start = PythonOperator(
-        task_id='start',
-        python_callable=lambda: print("Pipeline started")
-    )
-    
-    with TaskGroup('extract_data') as extract:
-        extract_orders = PythonOperator(
-            task_id='extract_orders',
-            python_callable=extract_orders_func
-        )
-        extract_customers = PythonOperator(
-            task_id='extract_customers',
-            python_callable=extract_customers_func
-        )
-    
-    with TaskGroup('transform') as transform:
-        transform_orders = PythonOperator(
-            task_id='transform_orders',
-            python_callable=transform_orders_func
-        )
-    
-    load = PythonOperator(
-        task_id='load',
-        python_callable=load_func
-    )
-    
-    start >> extract >> transform >> load`,
-    description: "Organize complex DAGs with TaskGroups for better readability",
-    tags: ["airflow", "dag", "orchestration"],
-    author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 212,
-    createdAt: new Date("2025-01-30").toISOString(),
-    updatedAt: new Date("2025-02-09").toISOString(),
-    source: ""
-  },
-
-  {
-    id: uuidv4(),
-    title: "Airflow Sensor for File Arrival",
-    language: "python",
-    code: `from airflow import DAG
-from airflow.sensors.filesystem import FileSensor
-from airflow.operators.python import PythonOperator
-from datetime import datetime, timedelta
-
-with DAG(
-    'file_processing_dag',
-    schedule_interval='*/15 * * * *',  # Every 15 minutes
-    start_date=datetime(2024, 1, 1),
-    catchup=False
-) as dag:
-    
-    # Wait for file to arrive
-    wait_for_file = FileSensor(
-        task_id='wait_for_file',
-        filepath='/data/incoming/orders_*.csv',
-        fs_conn_id='file_system',
-        poke_interval=60,  # Check every 60 seconds
-        timeout=3600,  # Timeout after 1 hour
-        mode='poke'
-    )
-    
-    process_file = PythonOperator(
-        task_id='process_file',
-        python_callable=process_orders_file
-    )
-    
-    wait_for_file >> process_file`,
-    description: "Wait for files before processing with sensors",
-    tags: ["airflow", "sensor", "file"],
-    author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 167,
-    createdAt: new Date("2025-01-31").toISOString(),
-    updatedAt: new Date("2025-02-10").toISOString(),
-    source: ""
-  },
-
-  {
-    id: uuidv4(),
-    title: "Airflow XCom for Task Communication",
-    language: "python",
-    code: `from airflow import DAG
-from airflow.operators.python import PythonOperator
-from datetime import datetime
-
-def extract_data(**context):
-    # Extract data
-    data = {"records": 1000, "status": "success"}
-    # Push to XCom
-    context['ti'].xcom_push(key='extract_results', value=data)
-    return data
-
-def transform_data(**context):
-    # Pull from XCom
-    ti = context['ti']
-    extract_results = ti.xcom_pull(
-        task_ids='extract', 
-        key='extract_results'
-    )
-    print(f"Processing {extract_results['records']} records")
-    
-    transformed = {"transformed_records": extract_results['records']}
-    return transformed
-
-with DAG(
-    'xcom_example',
-    start_date=datetime(2024, 1, 1)
-) as dag:
-    
-    extract = PythonOperator(
-        task_id='extract',
-        python_callable=extract_data
-    )
-    
-    transform = PythonOperator(
-        task_id='transform',
-        python_callable=transform_data
-    )
-    
-    extract >> transform`,
-    description: "Pass data between Airflow tasks using XCom",
-    tags: ["airflow", "xcom", "communication"],
-    author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 178,
-    createdAt: new Date("2025-02-01").toISOString(),
-    updatedAt: new Date("2025-02-11").toISOString(),
-    source: ""
-  },
-
   // ===== DATABRICKS SNIPPETS =====
-  {
-    id: uuidv4(),
-    title: "Databricks Autoloader (CloudFiles)",
-    language: "python",
-    code: `# Stream files from cloud storage
-df = (spark.readStream
-  .format("cloudFiles")
-  .option("cloudFiles.format", "json")
-  .option("cloudFiles.schemaLocation", "/schema/location")
-  .option("cloudFiles.inferColumnTypes", "true")
-  .load("s3://bucket/path/"))
-
-# Write stream with checkpointing
-(df.writeStream
-  .format("delta")
-  .option("checkpointLocation", "/checkpoint/location")
-  .trigger(availableNow=True)  # Process all available files
-  .start("/delta/output/path"))`,
-    description: "Incrementally ingest files from cloud storage with Auto Loader",
-    tags: ["databricks", "streaming", "autoloader"],
-    author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 234,
-    createdAt: new Date("2025-02-02").toISOString(),
-    updatedAt: new Date("2025-02-12").toISOString(),
-    source: ""
-  },
-
-  {
-    id: uuidv4(),
-    title: "Databricks Widgets for Parameterized Notebooks",
-    language: "python",
-    code: `# Create widgets
-dbutils.widgets.text("start_date", "2024-01-01", "Start Date")
-dbutils.widgets.dropdown("environment", "dev", ["dev", "prod"], "Environment")
-dbutils.widgets.multiselect("regions", "us-east", ["us-east", "us-west", "eu"], "Regions")
-
-# Get widget values
-start_date = dbutils.widgets.get("start_date")
-environment = dbutils.widgets.get("environment")
-regions = dbutils.widgets.get("regions").split(",")
-
-# Use in your code
-print(f"Running for {environment} environment")
-print(f"Start date: {start_date}")
-print(f"Regions: {regions}")
-
-# Remove widgets when done
-dbutils.widgets.removeAll()`,
-    description: "Create interactive parameters for Databricks notebooks",
-    tags: ["databricks", "widgets", "parameters"],
-    author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 189,
-    createdAt: new Date("2025-02-03").toISOString(),
-    updatedAt: new Date("2025-02-13").toISOString(),
-    source: ""
-  },
-
-  {
-    id: uuidv4(),
-    title: "Databricks Secrets Management",
-    language: "python",
-    code: `# Access secrets from Azure Key Vault or Databricks Secrets
-# No hardcoded credentials!
-
-# Database connection
-jdbc_url = dbutils.secrets.get(scope="prod-scope", key="db-url")
-username = dbutils.secrets.get(scope="prod-scope", key="db-username")
-password = dbutils.secrets.get(scope="prod-scope", key="db-password")
-
-# Connect to database
-df = (spark.read
-  .format("jdbc")
-  .option("url", jdbc_url)
-  .option("dbtable", "orders")
-  .option("user", username)
-  .option("password", password)
-  .load())
-
-# API key
-api_key = dbutils.secrets.get(scope="prod-scope", key="api-key")
-
-# AWS credentials
-aws_access_key = dbutils.secrets.get(scope="aws-scope", key="access-key")
-aws_secret_key = dbutils.secrets.get(scope="aws-scope", key="secret-key")`,
-    description: "Securely access secrets and credentials in Databricks",
-    tags: ["databricks", "security", "secrets"],
-    author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 198,
-    createdAt: new Date("2025-02-04").toISOString(),
-    updatedAt: new Date("2025-02-14").toISOString(),
-    source: ""
-  },
   // ===== MACHINE LEARNING SNIPPETS (10) =====
   {
-    id: uuidv4(),
+    id: "python-ml-train-test-split-with-stratification",
+    slug: "ml-train-test-split-with-stratification",
     title: "ML Train-Test Split with Stratification",
     language: "python",
     code: `from sklearn.model_selection import train_test_split
@@ -1719,15 +1377,14 @@ print(f"Train: {len(X_train)}, Val: {len(X_val)}, Test: {len(X_test)}")`,
     description: "Split data into train/validation/test sets with proper stratification",
     tags: ["sklearn", "ml", "preprocessing"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 287,
     createdAt: new Date("2025-02-05").toISOString(),
     updatedAt: new Date("2025-02-15").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-ml-pipeline-with-preprocessing",
+    slug: "ml-pipeline-with-preprocessing",
     title: "ML Pipeline with Preprocessing",
     language: "python",
     code: `from sklearn.pipeline import Pipeline
@@ -1752,15 +1409,14 @@ print(f"Accuracy: {score:.3f}")`,
     description: "Create ML pipeline with preprocessing steps and model",
     tags: ["sklearn", "pipeline", "preprocessing"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 312,
     createdAt: new Date("2025-02-06").toISOString(),
     updatedAt: new Date("2025-02-16").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-cross-validation-for-model-evaluation",
+    slug: "cross-validation-for-model-evaluation",
     title: "Cross-Validation for Model Evaluation",
     language: "python",
     code: `from sklearn.model_selection import cross_val_score, cross_validate
@@ -1783,15 +1439,14 @@ for metric in scoring:
     description: "Evaluate model performance using k-fold cross-validation",
     tags: ["sklearn", "evaluation", "cross-validation"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 234,
     createdAt: new Date("2025-02-07").toISOString(),
     updatedAt: new Date("2025-02-17").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-feature-engineering-with-pandas",
+    slug: "feature-engineering-with-pandas",
     title: "Feature Engineering with pandas",
     language: "python",
     code: `import pandas as pd
@@ -1818,15 +1473,14 @@ df = pd.get_dummies(df, columns=['category'], prefix='cat')`,
     description: "Common feature engineering patterns for ML",
     tags: ["pandas", "feature-engineering", "preprocessing"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 198,
     createdAt: new Date("2025-02-08").toISOString(),
     updatedAt: new Date("2025-02-18").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-handle-imbalanced-classification",
+    slug: "handle-imbalanced-classification",
     title: "Handle Imbalanced Classification",
     language: "python",
     code: `from imblearn.over_sampling import SMOTE
@@ -1855,15 +1509,14 @@ model = RandomForestClassifier(class_weight='balanced')`,
     description: "Handle imbalanced datasets with SMOTE and sampling strategies",
     tags: ["imbalanced", "smote", "classification"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 176,
     createdAt: new Date("2025-02-09").toISOString(),
     updatedAt: new Date("2025-02-19").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-hyperparameter-tuning-with-gridsearch",
+    slug: "hyperparameter-tuning-with-gridsearch",
     title: "Hyperparameter Tuning with GridSearch",
     language: "python",
     code: `from sklearn.model_selection import GridSearchCV, RandomizedSearchCV
@@ -1897,15 +1550,14 @@ random_search.fit(X_train, y_train)`,
     description: "Find optimal hyperparameters using grid or random search",
     tags: ["sklearn", "hyperparameter", "tuning"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 221,
     createdAt: new Date("2025-02-10").toISOString(),
     updatedAt: new Date("2025-02-20").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-save-and-load-ml-models",
+    slug: "save-and-load-ml-models",
     title: "Save and Load ML Models",
     language: "python",
     code: `import joblib
@@ -1937,15 +1589,14 @@ predictions = loaded_model.predict(X_test)`,
     description: "Save and load trained ML models with metadata",
     tags: ["model-persistence", "joblib", "mlops"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 267,
     createdAt: new Date("2025-02-11").toISOString(),
     updatedAt: new Date("2025-02-21").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-confusion-matrix-and-classification-report",
+    slug: "confusion-matrix-and-classification-report",
     title: "Confusion Matrix and Classification Report",
     language: "python",
     code: `from sklearn.metrics import confusion_matrix, classification_report, ConfusionMatrixDisplay
@@ -1976,15 +1627,14 @@ print(f"F1: {f1_score(y_test, y_pred, average='weighted'):.3f}")`,
     description: "Evaluate classification models with confusion matrix and metrics",
     tags: ["evaluation", "metrics", "classification"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 189,
     createdAt: new Date("2025-02-12").toISOString(),
     updatedAt: new Date("2025-02-22").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-feature-importance-analysis",
+    slug: "feature-importance-analysis",
     title: "Feature Importance Analysis",
     language: "python",
     code: `import pandas as pd
@@ -2015,15 +1665,14 @@ plt.show()`,
     description: "Analyze and visualize feature importance from tree-based models",
     tags: ["feature-importance", "interpretation", "visualization"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 203,
     createdAt: new Date("2025-02-13").toISOString(),
     updatedAt: new Date("2025-02-23").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-pandas-profiling-for-eda",
+    slug: "pandas-profiling-for-eda",
     title: "pandas Profiling for EDA",
     language: "python",
     code: `import pandas as pd
@@ -2058,8 +1707,6 @@ print(f"Memory: {df.memory_usage(deep=True).sum() / 1024**2:.2f} MB")`,
     description: "Automated exploratory data analysis with pandas profiling",
     tags: ["eda", "profiling", "pandas"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 156,
     createdAt: new Date("2025-02-14").toISOString(),
     updatedAt: new Date("2025-02-24").toISOString(),
     source: ""
@@ -2067,7 +1714,8 @@ print(f"Memory: {df.memory_usage(deep=True).sum() / 1024**2:.2f} MB")`,
 
   // ===== LANGCHAIN / RAG SNIPPETS (10) =====
   {
-    id: uuidv4(),
+    id: "python-langchain-basic-rag-pipeline",
+    slug: "langchain-basic-rag-pipeline",
     title: "LangChain Basic RAG Pipeline",
     language: "python",
     code: `from langchain.document_loaders import TextLoader
@@ -2104,15 +1752,14 @@ print(response)`,
     description: "Complete RAG pipeline with LangChain for question answering",
     tags: ["langchain", "rag", "retrieval"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 423,
     createdAt: new Date("2025-02-15").toISOString(),
     updatedAt: new Date("2025-02-25").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-langchain-document-loading-from-multiple-sources",
+    slug: "langchain-document-loading-from-multiple-sources",
     title: "LangChain Document Loading from Multiple Sources",
     language: "python",
     code: `from langchain.document_loaders import (
@@ -2146,15 +1793,14 @@ print(f"Loaded {len(all_docs)} documents")`,
     description: "Load documents from various sources (PDF, CSV, web, markdown)",
     tags: ["langchain", "document-loading", "rag"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 312,
     createdAt: new Date("2025-02-16").toISOString(),
     updatedAt: new Date("2025-02-26").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-langchain-advanced-text-splitting",
+    slug: "langchain-advanced-text-splitting",
     title: "LangChain Advanced Text Splitting",
     language: "python",
     code: `from langchain.text_splitter import (
@@ -2194,15 +1840,14 @@ print(f"Created {len(chunks)} chunks")`,
     description: "Advanced text splitting strategies for RAG",
     tags: ["langchain", "text-splitting", "chunking"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 267,
     createdAt: new Date("2025-02-17").toISOString(),
     updatedAt: new Date("2025-02-27").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-langchain-conversational-rag-with-memory",
+    slug: "langchain-conversational-rag-with-memory",
     title: "LangChain Conversational RAG with Memory",
     language: "python",
     code: `from langchain.chains import ConversationalRetrievalChain
@@ -2239,15 +1884,14 @@ for doc in response2['source_documents']:
     description: "Build conversational RAG system with memory",
     tags: ["langchain", "conversational", "memory"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 389,
     createdAt: new Date("2025-02-18").toISOString(),
     updatedAt: new Date("2025-02-28").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-langchain-custom-prompt-templates",
+    slug: "langchain-custom-prompt-templates",
     title: "LangChain Custom Prompt Templates",
     language: "python",
     code: `from langchain.prompts import PromptTemplate, ChatPromptTemplate
@@ -2293,15 +1937,14 @@ A:"""`,
     description: "Create reusable prompt templates for LLM applications",
     tags: ["langchain", "prompts", "templates"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 234,
     createdAt: new Date("2025-02-19").toISOString(),
     updatedAt: new Date("2025-03-01").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-langchain-agents-with-tools",
+    slug: "langchain-agents-with-tools",
     title: "LangChain Agents with Tools",
     language: "python",
     code: `from langchain.agents import initialize_agent, Tool, AgentType
@@ -2339,15 +1982,14 @@ print(result)`,
     description: "Create LangChain agents that can use multiple tools",
     tags: ["langchain", "agents", "tools"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 198,
     createdAt: new Date("2025-02-20").toISOString(),
     updatedAt: new Date("2025-03-02").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-langchain-embeddings-comparison",
+    slug: "langchain-embeddings-comparison",
     title: "LangChain Embeddings Comparison",
     language: "python",
     code: `from langchain.embeddings import (
@@ -2381,15 +2023,14 @@ batch_vectors = openai_embeddings.embed_documents(texts)`,
     description: "Compare different embedding providers for RAG",
     tags: ["embeddings", "langchain", "rag"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 176,
     createdAt: new Date("2025-02-21").toISOString(),
     updatedAt: new Date("2025-03-03").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-langchain-retrieval-with-metadata-filtering",
+    slug: "langchain-retrieval-with-metadata-filtering",
     title: "LangChain Retrieval with Metadata Filtering",
     language: "python",
     code: `from langchain.vectorstores import Chroma
@@ -2431,15 +2072,14 @@ results = vectorstore.similarity_search(
     description: "Advanced retrieval with metadata filtering in vector stores",
     tags: ["retrieval", "metadata", "filtering"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 212,
     createdAt: new Date("2025-02-22").toISOString(),
     updatedAt: new Date("2025-03-04").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-langchain-output-parsers",
+    slug: "langchain-output-parsers",
     title: "LangChain Output Parsers",
     language: "python",
     code: `from langchain.output_parsers import (
@@ -2478,15 +2118,14 @@ print(parsed.name, parsed.age, parsed.occupation)`,
     description: "Parse LLM outputs into structured data formats",
     tags: ["langchain", "parsing", "structured-output"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 189,
     createdAt: new Date("2025-02-23").toISOString(),
     updatedAt: new Date("2025-03-05").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-langchain-streaming-responses",
+    slug: "langchain-streaming-responses",
     title: "LangChain Streaming Responses",
     language: "python",
     code: `from langchain.llms import OpenAI
@@ -2520,8 +2159,6 @@ chain.run(topic="machine learning", callbacks=[ChunkCollector()])`,
     description: "Stream LLM responses for better user experience",
     tags: ["langchain", "streaming", "callbacks"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 167,
     createdAt: new Date("2025-02-24").toISOString(),
     updatedAt: new Date("2025-03-06").toISOString(),
     source: ""
@@ -2529,7 +2166,8 @@ chain.run(topic="machine learning", callbacks=[ChunkCollector()])`,
 
   // ===== OPENAI / GENAI SNIPPETS (8) =====
   {
-    id: uuidv4(),
+    id: "python-openai-gpt-4-api-with-function-calling",
+    slug: "openai-gpt-4-api-with-function-calling",
     title: "OpenAI GPT-4 API with Function Calling",
     language: "python",
     code: `import openai
@@ -2569,15 +2207,14 @@ if response.choices[0].message.get("function_call"):
     description: "Use OpenAI GPT-4 with function calling for structured outputs",
     tags: ["openai", "gpt4", "function-calling"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 456,
     createdAt: new Date("2025-02-25").toISOString(),
     updatedAt: new Date("2025-03-07").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-openai-embeddings-for-semantic-search",
+    slug: "openai-embeddings-for-semantic-search",
     title: "OpenAI Embeddings for Semantic Search",
     language: "python",
     code: `import openai
@@ -2616,15 +2253,14 @@ for doc, score in ranked:
     description: "Generate and use OpenAI embeddings for semantic search",
     tags: ["openai", "embeddings", "semantic-search"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 378,
     createdAt: new Date("2025-02-26").toISOString(),
     updatedAt: new Date("2025-03-08").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-openai-chat-with-system-prompts",
+    slug: "openai-chat-with-system-prompts",
     title: "OpenAI Chat with System Prompts",
     language: "python",
     code: `import openai
@@ -2670,15 +2306,14 @@ response = openai.ChatCompletion.create(
     description: "Use OpenAI Chat API with system prompts and conversation history",
     tags: ["openai", "chat", "system-prompt"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 334,
     createdAt: new Date("2025-02-27").toISOString(),
     updatedAt: new Date("2025-03-09").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-openai-streaming-responses",
+    slug: "openai-streaming-responses",
     title: "OpenAI Streaming Responses",
     language: "python",
     code: `import openai
@@ -2714,15 +2349,14 @@ except Exception as e:
     description: "Stream OpenAI responses for real-time user experience",
     tags: ["openai", "streaming", "real-time"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 289,
     createdAt: new Date("2025-02-28").toISOString(),
     updatedAt: new Date("2025-03-10").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-prompt-engineering-best-practices",
+    slug: "prompt-engineering-best-practices",
     title: "Prompt Engineering Best Practices",
     language: "python",
     code: `import openai
@@ -2772,15 +2406,14 @@ Provide a detailed critique focusing on scalability and reliability.
     description: "Effective prompt engineering techniques for better LLM outputs",
     tags: ["prompt-engineering", "best-practices", "llm"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 412,
     createdAt: new Date("2025-03-01").toISOString(),
     updatedAt: new Date("2025-03-11").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-openai-token-counting-and-cost-estimation",
+    slug: "openai-token-counting-and-cost-estimation",
     title: "OpenAI Token Counting and Cost Estimation",
     language: "python",
     code: `import tiktoken
@@ -2818,15 +2451,14 @@ print(f"Estimated cost: \${cost['total_cost']:.4f}")`,
     description: "Count tokens and estimate OpenAI API costs before making requests",
     tags: ["openai", "tokens", "cost-estimation"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 256,
     createdAt: new Date("2025-03-02").toISOString(),
     updatedAt: new Date("2025-03-12").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-openai-retry-logic-with-exponential-backoff",
+    slug: "openai-retry-logic-with-exponential-backoff",
     title: "OpenAI Retry Logic with Exponential Backoff",
     language: "python",
     code: `import openai
@@ -2869,15 +2501,14 @@ def call_with_backoff(messages, max_retries=3):
     description: "Implement robust retry logic for OpenAI API calls",
     tags: ["openai", "retry", "error-handling"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 223,
     createdAt: new Date("2025-03-03").toISOString(),
     updatedAt: new Date("2025-03-13").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-openai-json-mode-for-structured-output",
+    slug: "openai-json-mode-for-structured-output",
     title: "OpenAI JSON Mode for Structured Output",
     language: "python",
     code: `import openai
@@ -2918,8 +2549,6 @@ print(json.dumps(result, indent=2))
     description: "Use OpenAI JSON mode for guaranteed structured outputs",
     tags: ["openai", "json", "structured-output"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 301,
     createdAt: new Date("2025-03-04").toISOString(),
     updatedAt: new Date("2025-03-14").toISOString(),
     source: ""
@@ -2927,7 +2556,8 @@ print(json.dumps(result, indent=2))
 
   // ===== VECTOR DATABASE SNIPPETS (6) =====
   {
-    id: uuidv4(),
+    id: "python-pinecone-vector-database-setup",
+    slug: "pinecone-vector-database-setup",
     title: "Pinecone Vector Database Setup",
     language: "python",
     code: `import pinecone
@@ -2971,15 +2601,14 @@ for match in results.matches:
     description: "Set up and use Pinecone vector database for embeddings",
     tags: ["pinecone", "vector-db", "embeddings"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 367,
     createdAt: new Date("2025-03-05").toISOString(),
     updatedAt: new Date("2025-03-15").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-chromadb-local-vector-store",
+    slug: "chromadb-local-vector-store",
     title: "ChromaDB Local Vector Store",
     language: "python",
     code: `import chromadb
@@ -3023,15 +2652,14 @@ collection.delete(ids=["id2"])`,
     description: "Use ChromaDB for local vector storage with persistence",
     tags: ["chromadb", "vector-db", "local"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 289,
     createdAt: new Date("2025-03-06").toISOString(),
     updatedAt: new Date("2025-03-16").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-faiss-vector-search",
+    slug: "faiss-vector-search",
     title: "FAISS Vector Search",
     language: "python",
     code: `import faiss
@@ -3070,15 +2698,14 @@ distances, indices = index_ivf.search(query, k)`,
     description: "Fast similarity search with FAISS vector index",
     tags: ["faiss", "vector-search", "similarity"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 245,
     createdAt: new Date("2025-03-07").toISOString(),
     updatedAt: new Date("2025-03-17").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-weaviate-vector-database",
+    slug: "weaviate-vector-database",
     title: "Weaviate Vector Database",
     language: "python",
     code: `import weaviate
@@ -3126,15 +2753,14 @@ result = client.query.get(
     description: "Use Weaviate vector database with semantic search",
     tags: ["weaviate", "vector-db", "semantic-search"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 212,
     createdAt: new Date("2025-03-08").toISOString(),
     updatedAt: new Date("2025-03-18").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-qdrant-vector-search-engine",
+    slug: "qdrant-vector-search-engine",
     title: "Qdrant Vector Search Engine",
     language: "python",
     code: `from qdrant_client import QdrantClient
@@ -3179,15 +2805,14 @@ for point in search_result:
     description: "Use Qdrant for fast vector similarity search",
     tags: ["qdrant", "vector-search", "similarity"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 198,
     createdAt: new Date("2025-03-09").toISOString(),
     updatedAt: new Date("2025-03-19").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-vector-similarity-metrics-comparison",
+    slug: "vector-similarity-metrics-comparison",
     title: "Vector Similarity Metrics Comparison",
     language: "python",
     code: `import numpy as np
@@ -3222,8 +2847,6 @@ print(f"Manhattan Distance: {manhattan:.4f}")
     description: "Compare different vector similarity metrics for search",
     tags: ["similarity", "metrics", "vector-search"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 178,
     createdAt: new Date("2025-03-10").toISOString(),
     updatedAt: new Date("2025-03-20").toISOString(),
     source: ""
@@ -3231,7 +2854,8 @@ print(f"Manhattan Distance: {manhattan:.4f}")
 
   // ===== DATA QUALITY SNIPPETS (6) =====
   {
-    id: uuidv4(),
+    id: "python-great-expectations-data-validation",
+    slug: "great-expectations-data-validation",
     title: "Great Expectations Data Validation",
     language: "python",
     code: `import great_expectations as gx
@@ -3267,15 +2891,14 @@ print(f"Failed expectations: {len([r for r in results.results if not r.success])
     description: "Validate data quality with Great Expectations framework",
     tags: ["great-expectations", "data-quality", "validation"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 334,
     createdAt: new Date("2025-03-11").toISOString(),
     updatedAt: new Date("2025-03-21").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-pandas-data-quality-checks",
+    slug: "pandas-data-quality-checks",
     title: "pandas Data Quality Checks",
     language: "python",
     code: `import pandas as pd
@@ -3325,15 +2948,14 @@ print(quality_report)`,
     description: "Generate comprehensive data quality report with pandas",
     tags: ["pandas", "data-quality", "validation"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 298,
     createdAt: new Date("2025-03-12").toISOString(),
     updatedAt: new Date("2025-03-22").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-data-profiling-with-pandas-profiling",
+    slug: "data-profiling-with-pandas-profiling",
     title: "Data Profiling with pandas-profiling",
     language: "python",
     code: `from ydata_profiling import ProfileReport
@@ -3375,15 +2997,14 @@ print(f"Duplicate rows: {profile.description_set['table']['n_duplicates']}")`,
     description: "Generate automated data profiling reports",
     tags: ["profiling", "eda", "data-quality"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 267,
     createdAt: new Date("2025-03-13").toISOString(),
     updatedAt: new Date("2025-03-23").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-schema-validation-with-pandera",
+    slug: "schema-validation-with-pandera",
     title: "Schema Validation with Pandera",
     language: "python",
     code: `import pandas as pd
@@ -3423,15 +3044,14 @@ except pa.errors.SchemaErrors as err:
     description: "Enforce data schemas and validate DataFrames with Pandera",
     tags: ["pandera", "schema", "validation"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 234,
     createdAt: new Date("2025-03-14").toISOString(),
     updatedAt: new Date("2025-03-24").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-data-quality-monitoring-dashboard",
+    slug: "data-quality-monitoring-dashboard",
     title: "Data Quality Monitoring Dashboard",
     language: "python",
     code: `import pandas as pd
@@ -3483,15 +3103,14 @@ print(json.dumps(report, indent=2))`,
     description: "Monitor data quality metrics over time",
     tags: ["monitoring", "data-quality", "metrics"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 201,
     createdAt: new Date("2025-03-15").toISOString(),
     updatedAt: new Date("2025-03-25").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-detect-data-anomalies",
+    slug: "detect-data-anomalies",
     title: "Detect Data Anomalies",
     language: "python",
     code: `import pandas as pd
@@ -3541,8 +3160,6 @@ plt.show()`,
     description: "Detect anomalies and outliers in data using multiple methods",
     tags: ["anomaly-detection", "outliers", "data-quality"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 223,
     createdAt: new Date("2025-03-16").toISOString(),
     updatedAt: new Date("2025-03-26").toISOString(),
     source: ""
@@ -3550,7 +3167,8 @@ plt.show()`,
 
   // ===== FEATURE ENGINEERING SNIPPETS (5) =====
   {
-    id: uuidv4(),
+    id: "python-sklearn-feature-engineering-pipeline",
+    slug: "sklearn-feature-engineering-pipeline",
     title: "sklearn Feature Engineering Pipeline",
     language: "python",
     code: `from sklearn.pipeline import Pipeline
@@ -3594,15 +3212,14 @@ predictions = full_pipeline.predict(X_test)`,
     description: "Create feature engineering pipeline with sklearn transformers",
     tags: ["sklearn", "pipeline", "feature-engineering"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 289,
     createdAt: new Date("2025-03-22").toISOString(),
     updatedAt: new Date("2025-04-01").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-target-encoding-for-categorical-features",
+    slug: "target-encoding-for-categorical-features",
     title: "Target Encoding for Categorical Features",
     language: "python",
     code: `import pandas as pd
@@ -3651,15 +3268,14 @@ test_df['city_encoded'] = test_encoded`,
     description: "Implement target encoding with cross-validation for high-cardinality features",
     tags: ["feature-engineering", "encoding", "categorical"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 256,
     createdAt: new Date("2025-03-23").toISOString(),
     updatedAt: new Date("2025-04-02").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-time-based-feature-engineering",
+    slug: "time-based-feature-engineering",
     title: "Time-based Feature Engineering",
     language: "python",
     code: `import pandas as pd
@@ -3702,15 +3318,14 @@ df = create_time_features(df, 'transaction_date')`,
     description: "Extract comprehensive time-based features including cyclical encodings",
     tags: ["feature-engineering", "time-series", "datetime"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 334,
     createdAt: new Date("2025-03-24").toISOString(),
     updatedAt: new Date("2025-04-03").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-aggregate-features-from-related-tables",
+    slug: "aggregate-features-from-related-tables",
     title: "Aggregate Features from Related Tables",
     language: "python",
     code: `import pandas as pd
@@ -3765,15 +3380,14 @@ customer_df = create_aggregate_features(
     description: "Create aggregate features from related tables for entity-level predictions",
     tags: ["feature-engineering", "aggregation", "joins"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 278,
     createdAt: new Date("2025-03-25").toISOString(),
     updatedAt: new Date("2025-04-04").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-feature-selection-methods",
+    slug: "feature-selection-methods",
     title: "Feature Selection Methods",
     language: "python",
     code: `from sklearn.feature_selection import (
@@ -3817,8 +3431,6 @@ print(feature_scores.head(10))`,
     description: "Compare multiple feature selection methods (statistical, MI, RFE, model-based)",
     tags: ["feature-selection", "sklearn", "dimensionality-reduction"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 267,
     createdAt: new Date("2025-03-26").toISOString(),
     updatedAt: new Date("2025-04-05").toISOString(),
     source: ""
@@ -3826,7 +3438,8 @@ print(feature_scores.head(10))`,
 
   // ===== MLOPS SNIPPETS (5) =====
   {
-    id: uuidv4(),
+    id: "python-mlflow-experiment-tracking",
+    slug: "mlflow-experiment-tracking",
     title: "MLflow Experiment Tracking",
     language: "python",
     code: `import mlflow
@@ -3870,15 +3483,14 @@ print(f"Run ID: {mlflow.active_run().info.run_id}")`,
     description: "Track ML experiments with MLflow for reproducibility",
     tags: ["mlflow", "mlops", "experiment-tracking"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 389,
     createdAt: new Date("2025-03-17").toISOString(),
     updatedAt: new Date("2025-03-27").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-model-deployment-with-fastapi",
+    slug: "model-deployment-with-fastapi",
     title: "Model Deployment with FastAPI",
     language: "python",
     code: `from fastapi import FastAPI
@@ -3924,15 +3536,14 @@ async def health():
     description: "Deploy ML model as REST API with FastAPI",
     tags: ["fastapi", "deployment", "mlops"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 412,
     createdAt: new Date("2025-03-18").toISOString(),
     updatedAt: new Date("2025-03-28").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-model-versioning-and-registry",
+    slug: "model-versioning-and-registry",
     title: "Model Versioning and Registry",
     language: "python",
     code: `import mlflow
@@ -3979,15 +3590,14 @@ predictions = production_model.predict(X_test)`,
     description: "Manage model versions and lifecycle with MLflow Model Registry",
     tags: ["mlflow", "model-registry", "versioning"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 278,
     createdAt: new Date("2025-03-19").toISOString(),
     updatedAt: new Date("2025-03-29").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "python-model-performance-monitoring",
+    slug: "model-performance-monitoring",
     title: "Model Performance Monitoring",
     language: "python",
     code: `import pandas as pd
@@ -4047,15 +3657,14 @@ drift_report = monitor.check_drift()`,
     description: "Monitor deployed model performance and detect drift",
     tags: ["monitoring", "drift-detection", "mlops"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 245,
     createdAt: new Date("2025-03-20").toISOString(),
     updatedAt: new Date("2025-03-30").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "dockerfile-docker-container-for-ml-model",
+    slug: "docker-container-for-ml-model",
     title: "Docker Container for ML Model",
     language: "dockerfile",
     code: `# Dockerfile for ML model deployment
@@ -4096,8 +3705,6 @@ CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
     description: "Containerize ML model with Docker for deployment",
     tags: ["docker", "containerization", "deployment"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 312,
     createdAt: new Date("2025-03-21").toISOString(),
     updatedAt: new Date("2025-03-31").toISOString(),
     source: ""
@@ -4105,7 +3712,8 @@ CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
 
   // ===== KAFKA SNIPPETS (2) =====
   {
-    id: uuidv4(),
+    id: "kafka-producer-with-error-handling",
+    slug: "producer-with-error-handling",
     title: "Kafka Producer with Error Handling",
     language: "kafka",
     code: `from kafka import KafkaProducer
@@ -4148,15 +3756,14 @@ producer.close()`,
     description: "Kafka producer with proper error handling and acknowledgments",
     tags: ["kafka", "producer", "streaming"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 145,
     createdAt: new Date("2024-11-15").toISOString(),
     updatedAt: new Date("2024-11-20").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "kafka-consumer-with-commit-strategy",
+    slug: "consumer-with-commit-strategy",
     title: "Kafka Consumer with Commit Strategy",
     language: "kafka",
     code: `from kafka import KafkaConsumer
@@ -4200,8 +3807,6 @@ finally:
     description: "Kafka consumer with manual offset commit for reliable processing",
     tags: ["kafka", "consumer", "streaming"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 132,
     createdAt: new Date("2024-11-16").toISOString(),
     updatedAt: new Date("2024-11-21").toISOString(),
     source: ""
@@ -4209,7 +3814,8 @@ finally:
 
   // ===== AIRFLOW SNIPPETS (3) =====
   {
-    id: uuidv4(),
+    id: "airflow-dag-with-taskgroups",
+    slug: "dag-with-taskgroups",
     title: "Airflow DAG with TaskGroups",
     language: "airflow",
     code: `from airflow import DAG
@@ -4266,15 +3872,14 @@ with DAG(
     description: "Organize complex DAGs using TaskGroups for better readability",
     tags: ["airflow", "dag", "taskgroups"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 178,
     createdAt: new Date("2024-11-17").toISOString(),
     updatedAt: new Date("2024-11-22").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "airflow-sensor-for-file-arrival",
+    slug: "sensor-for-file-arrival",
     title: "Airflow Sensor for File Arrival",
     language: "airflow",
     code: `from airflow import DAG
@@ -4316,15 +3921,14 @@ with DAG(
     description: "Use FileSensor to wait for files before processing",
     tags: ["airflow", "sensor", "file-processing"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 156,
     createdAt: new Date("2024-11-18").toISOString(),
     updatedAt: new Date("2024-11-23").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "airflow-xcom-for-task-communication",
+    slug: "xcom-for-task-communication",
     title: "Airflow XCom for Task Communication",
     language: "airflow",
     code: `from airflow import DAG
@@ -4385,8 +3989,6 @@ with DAG(
     description: "Share data between Airflow tasks using XCom",
     tags: ["airflow", "xcom", "data-passing"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 167,
     createdAt: new Date("2024-11-19").toISOString(),
     updatedAt: new Date("2024-11-24").toISOString(),
     source: ""
@@ -4394,7 +3996,8 @@ with DAG(
 
   // ===== DATABRICKS SNIPPETS (3) =====
   {
-    id: uuidv4(),
+    id: "databricks-autoloader-cloudfiles",
+    slug: "autoloader-cloudfiles",
     title: "Databricks Autoloader (CloudFiles)",
     language: "databricks",
     code: `from pyspark.sql import SparkSession
@@ -4427,15 +4030,14 @@ df_with_metadata = df.withColumn("ingestion_time", current_timestamp())
     description: "Use Databricks Autoloader for scalable incremental file ingestion",
     tags: ["databricks", "autoloader", "streaming"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 234,
     createdAt: new Date("2024-11-20").toISOString(),
     updatedAt: new Date("2024-11-25").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "databricks-widgets-for-parameterized-notebooks",
+    slug: "widgets-for-parameterized-notebooks",
     title: "Databricks Widgets for Parameterized Notebooks",
     language: "databricks",
     code: `# Create widgets
@@ -4468,15 +4070,14 @@ df = spark.sql(f"""
     description: "Create interactive parameterized notebooks with Databricks widgets",
     tags: ["databricks", "widgets", "parameters"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 189,
     createdAt: new Date("2024-11-21").toISOString(),
     updatedAt: new Date("2024-11-26").toISOString(),
     source: ""
   },
 
   {
-    id: uuidv4(),
+    id: "databricks-secrets-management",
+    slug: "secrets-management",
     title: "Databricks Secrets Management",
     language: "databricks",
     code: `# Create secret scope (via Databricks CLI or UI)
@@ -4520,14 +4121,13 @@ for secret in secrets:
     description: "Securely manage credentials using Databricks Secrets",
     tags: ["databricks", "secrets", "security"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 201,
     createdAt: new Date("2024-11-22").toISOString(),
     updatedAt: new Date("2024-11-27").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "pyspark-schema-enforcement-and-evolution",
+    slug: "schema-enforcement-and-evolution",
     title: "PySpark Schema Enforcement and Evolution",
     language: "pyspark",
     code: `from pyspark.sql.types import StructType, StructField, StringType, IntegerType, TimestampType
@@ -4557,14 +4157,13 @@ if actual_schema != expected_schema:
     description: "Enforce schemas and handle schema evolution in PySpark",
     tags: ["pyspark", "schema", "data-quality"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 178,
     createdAt: new Date("2025-04-01").toISOString(),
     updatedAt: new Date("2025-04-10").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "pyspark-dynamic-partitioning-strategy",
+    slug: "dynamic-partitioning-strategy",
     title: "PySpark Dynamic Partitioning Strategy",
     language: "pyspark",
     code: `from pyspark.sql.functions import col, year, month, dayofmonth
@@ -4592,14 +4191,13 @@ df.repartition(100, "customer_id").write.partitionBy("date").parquet("output")`,
     description: "Implement dynamic partitioning strategies for optimized queries",
     tags: ["pyspark", "partitioning", "performance"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 234,
     createdAt: new Date("2025-04-02").toISOString(),
     updatedAt: new Date("2025-04-11").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "pyspark-memory-management",
+    slug: "memory-management",
     title: "PySpark Memory Management",
     language: "pyspark",
     code: `from pyspark import StorageLevel
@@ -4631,14 +4229,13 @@ df.checkpoint()`,
     description: "Manage memory and optimize resource usage in PySpark",
     tags: ["pyspark", "memory", "performance"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 189,
     createdAt: new Date("2025-04-03").toISOString(),
     updatedAt: new Date("2025-04-12").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "pyspark-complex-nested-json-parsing",
+    slug: "complex-nested-json-parsing",
     title: "PySpark Complex Nested JSON Parsing",
     language: "pyspark",
     code: `from pyspark.sql.functions import from_json, col, explode, get_json_object
@@ -4676,14 +4273,13 @@ df.withColumn("user_id", get_json_object(col("json_string"), "$.user.id"))`,
     description: "Parse complex nested JSON structures in PySpark",
     tags: ["pyspark", "json", "parsing"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 201,
     createdAt: new Date("2025-04-04").toISOString(),
     updatedAt: new Date("2025-04-13").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "pyspark-salting-for-data-skew",
+    slug: "salting-for-data-skew",
     title: "PySpark Salting for Data Skew",
     language: "pyspark",
     code: `from pyspark.sql.functions import col, rand, concat, lit, floor
@@ -4719,14 +4315,13 @@ df_result = df_joined.drop("salt", "salted_key")`,
     description: "Handle data skew with salting technique for better performance",
     tags: ["pyspark", "performance", "skew"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 156,
     createdAt: new Date("2025-04-05").toISOString(),
     updatedAt: new Date("2025-04-14").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "pyspark-data-quality-checks",
+    slug: "data-quality-checks",
     title: "PySpark Data Quality Checks",
     language: "pyspark",
     code: `from pyspark.sql.functions import col, count, when, isnan, isnull, sum as _sum
@@ -4771,14 +4366,13 @@ print(report)`,
     description: "Implement comprehensive data quality checks in PySpark",
     tags: ["pyspark", "data-quality", "validation"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 223,
     createdAt: new Date("2025-04-06").toISOString(),
     updatedAt: new Date("2025-04-15").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "pyspark-incremental-processing-pattern",
+    slug: "incremental-processing-pattern",
     title: "PySpark Incremental Processing Pattern",
     language: "pyspark",
     code: `from pyspark.sql.functions import col, max as _max, current_timestamp
@@ -4817,14 +4411,13 @@ spark.sql(f"""
     description: "Implement incremental data processing pattern for efficiency",
     tags: ["pyspark", "incremental", "delta"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 267,
     createdAt: new Date("2025-04-07").toISOString(),
     updatedAt: new Date("2025-04-16").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "pyspark-custom-aggregation-functions",
+    slug: "custom-aggregation-functions",
     title: "PySpark Custom Aggregation Functions",
     language: "pyspark",
     code: `from pyspark.sql.functions import pandas_udf, PandasUDFType, col, percentile_approx
@@ -4860,14 +4453,13 @@ df.groupBy("user_id").agg(
     description: "Create and use custom aggregation functions in PySpark",
     tags: ["pyspark", "aggregation", "udf"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 145,
     createdAt: new Date("2025-04-08").toISOString(),
     updatedAt: new Date("2025-04-17").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "pyspark-dataframe-to-pandas-conversion",
+    slug: "dataframe-to-pandas-conversion",
     title: "PySpark DataFrame to Pandas Conversion",
     language: "pyspark",
     code: `# Strategy 1: Simple conversion (small data only!)
@@ -4901,17 +4493,23 @@ spark_df_new = spark.createDataFrame(pandas_df)`,
     description: "Efficiently convert between PySpark and Pandas DataFrames",
     tags: ["pyspark", "pandas", "conversion"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 198,
     createdAt: new Date("2025-04-09").toISOString(),
     updatedAt: new Date("2025-04-18").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "pyspark-structured-streaming-watermarks",
+    slug: "structured-streaming-watermarks",
     title: "PySpark Structured Streaming Watermarks",
     language: "pyspark",
-    code: `from pyspark.sql.functions import window, col, current_timestamp
+    code: `from pyspark.sql.functions import window, col, from_json
+from pyspark.sql.types import StructType, StructField, StringType, TimestampType
+
+# Schema of the JSON payload in each Kafka message
+schema = StructType([
+    StructField("user_id", StringType()),
+    StructField("event_time", TimestampType()),
+])
 
 # Read stream with watermark for late data
 df_stream = spark.readStream \\
@@ -4949,14 +4547,13 @@ query.awaitTermination()`,
     description: "Handle late data with watermarks in Structured Streaming",
     tags: ["pyspark", "streaming", "watermark"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 167,
     createdAt: new Date("2025-04-10").toISOString(),
     updatedAt: new Date("2025-04-19").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "sql-advanced-window-functions",
+    slug: "advanced-window-functions",
     title: "SQL Advanced Window Functions",
     language: "sql",
     code: `-- Multiple window functions in one query
@@ -4989,14 +4586,13 @@ FROM orders;`,
     description: "Advanced window function patterns for analytics",
     tags: ["sql", "window-functions", "analytics"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 289,
     createdAt: new Date("2025-04-11").toISOString(),
     updatedAt: new Date("2025-04-20").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "sql-efficient-pagination-keyset-method",
+    slug: "efficient-pagination-keyset-method",
     title: "SQL Efficient Pagination (Keyset Method)",
     language: "sql",
     code: `-- ❌ BAD: OFFSET is slow for large offsets
@@ -5032,14 +4628,13 @@ WHERE rn <= 20;`,
     description: "Implement efficient pagination for large datasets",
     tags: ["sql", "pagination", "performance"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 267,
     createdAt: new Date("2025-04-12").toISOString(),
     updatedAt: new Date("2025-04-21").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "sql-complex-json-queries-postgresql",
+    slug: "complex-json-queries-postgresql",
     title: "SQL Complex JSON Queries (PostgreSQL)",
     language: "sql",
     code: `-- PostgreSQL JSON operations
@@ -5082,14 +4677,13 @@ CROSS JOIN LATERAL jsonb_array_elements(u.data->'orders') as o;`,
     description: "Query and manipulate JSON data in SQL",
     tags: ["sql", "json", "postgresql"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 234,
     createdAt: new Date("2025-04-13").toISOString(),
     updatedAt: new Date("2025-04-22").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "sql-index-optimization-strategies",
+    slug: "index-optimization-strategies",
     title: "SQL Index Optimization Strategies",
     language: "sql",
     code: `-- Create indexes for common queries
@@ -5135,14 +4729,13 @@ ORDER BY order_date DESC;`,
     description: "Create and optimize indexes for better query performance",
     tags: ["sql", "indexes", "performance"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 312,
     createdAt: new Date("2025-04-14").toISOString(),
     updatedAt: new Date("2025-04-23").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "sql-upsert-patterns-merge-on-conflict",
+    slug: "upsert-patterns-merge-on-conflict",
     title: "SQL Upsert Patterns (MERGE/ON CONFLICT)",
     language: "sql",
     code: `-- PostgreSQL: ON CONFLICT (upsert)
@@ -5187,14 +4780,13 @@ DO UPDATE SET
     description: "Implement upsert operations (insert or update) efficiently",
     tags: ["sql", "upsert", "merge"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 298,
     createdAt: new Date("2025-04-15").toISOString(),
     updatedAt: new Date("2025-04-24").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "sql-data-sampling-techniques",
+    slug: "data-sampling-techniques",
     title: "SQL Data Sampling Techniques",
     language: "sql",
     code: `-- Random sample (different methods)
@@ -5237,14 +4829,13 @@ SELECT * FROM sample;`,
     description: "Various sampling techniques for large datasets",
     tags: ["sql", "sampling", "performance"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 178,
     createdAt: new Date("2025-04-16").toISOString(),
     updatedAt: new Date("2025-04-25").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "sql-time-series-analytics",
+    slug: "time-series-analytics",
     title: "SQL Time-Series Analytics",
     language: "sql",
     code: `-- Time-series aggregations and analytics
@@ -5306,14 +4897,13 @@ FROM daily_metrics d, stats s;`,
     description: "Time-series analytics patterns for trend analysis",
     tags: ["sql", "time-series", "analytics"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 256,
     createdAt: new Date("2025-04-17").toISOString(),
     updatedAt: new Date("2025-04-26").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "sql-query-optimization-best-practices",
+    slug: "query-optimization-best-practices",
     title: "SQL Query Optimization Best Practices",
     language: "sql",
     code: `-- ❌ BAD: SELECT *
@@ -5356,14 +4946,13 @@ SELECT * FROM orders WHERE customer_id = 123;`,
     description: "Common SQL optimization patterns and anti-patterns",
     tags: ["sql", "optimization", "performance"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 345,
     createdAt: new Date("2025-04-18").toISOString(),
     updatedAt: new Date("2025-04-27").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "sql-cohort-retention-analysis",
+    slug: "cohort-retention-analysis",
     title: "SQL Cohort Retention Analysis",
     language: "sql",
     code: `-- Cohort retention analysis
@@ -5401,14 +4990,13 @@ ORDER BY m.cohort_month, months_since_first;`,
     description: "Analyze user cohorts and retention over time",
     tags: ["sql", "cohort", "analytics"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 201,
     createdAt: new Date("2025-04-19").toISOString(),
     updatedAt: new Date("2025-04-28").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "sql-data-masking-for-privacy",
+    slug: "data-masking-for-privacy",
     title: "SQL Data Masking for Privacy",
     language: "sql",
     code: `-- Create view with masked sensitive data
@@ -5455,14 +5043,13 @@ $$ LANGUAGE plpgsql;`,
     description: "Implement data masking strategies for sensitive information",
     tags: ["sql", "privacy", "security"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 167,
     createdAt: new Date("2025-04-20").toISOString(),
     updatedAt: new Date("2025-04-29").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "dbt-incremental-model-with-delete-logic",
+    slug: "incremental-model-with-delete-logic",
     title: "dbt Incremental Model with Delete Logic",
     language: "dbt",
     code: `{{
@@ -5511,14 +5098,13 @@ INNER JOIN deleted_records d ON t.id = d.id
     description: "Incremental model that handles soft deletes properly",
     tags: ["dbt", "incremental", "delete"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 198,
     createdAt: new Date("2025-04-21").toISOString(),
     updatedAt: new Date("2025-04-30").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "dbt-dynamic-schema-based-on-environment",
+    slug: "dynamic-schema-based-on-environment",
     title: "dbt Dynamic Schema Based on Environment",
     language: "dbt",
     code: `-- In dbt_project.yml
@@ -5552,14 +5138,13 @@ SELECT * FROM {{ source('raw', 'data') }}`,
     description: "Dynamically set schemas and databases based on environment",
     tags: ["dbt", "schema", "environment"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 245,
     createdAt: new Date("2025-04-22").toISOString(),
     updatedAt: new Date("2025-05-01").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "dbt-generic-test-for-business-logic",
+    slug: "generic-test-for-business-logic",
     title: "dbt Generic Test for Business Logic",
     language: "dbt",
     code: `-- In tests/generic/test_valid_business_hours.sql
@@ -5618,14 +5203,13 @@ models:
     description: "Create reusable custom tests for business logic validation",
     tags: ["dbt", "testing", "generic-test"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 267,
     createdAt: new Date("2025-04-23").toISOString(),
     updatedAt: new Date("2025-05-02").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "dbt-macro-for-dynamic-column-pivoting",
+    slug: "macro-for-dynamic-column-pivoting",
     title: "dbt Macro for Dynamic Column Pivoting",
     language: "dbt",
     code: `-- In macros/pivot_column.sql
@@ -5682,14 +5266,13 @@ GROUP BY customer_id, order_date`,
     description: "Create dynamic pivot tables with macro",
     tags: ["dbt", "macro", "pivot"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 189,
     createdAt: new Date("2025-04-24").toISOString(),
     updatedAt: new Date("2025-05-03").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "dbt-slowly-changing-dimension-type-3",
+    slug: "slowly-changing-dimension-type-3",
     title: "dbt Slowly Changing Dimension Type 3",
     language: "dbt",
     code: `-- SCD Type 3: Keep current and previous values
@@ -5761,14 +5344,13 @@ FROM source_data
     description: "Implement SCD Type 3 to track current and previous values",
     tags: ["dbt", "scd", "dimension"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 178,
     createdAt: new Date("2025-04-25").toISOString(),
     updatedAt: new Date("2025-05-04").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "dbt-audit-columns-macro",
+    slug: "audit-columns-macro",
     title: "dbt Audit Columns Macro",
     language: "dbt",
     code: `-- In macros/add_audit_columns.sql
@@ -5814,14 +5396,13 @@ WHERE updated_at > (SELECT MAX(dbt_updated_at) FROM {{ this }})
     description: "Add standardized audit columns to all models",
     tags: ["dbt", "macro", "audit"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 223,
     createdAt: new Date("2025-04-26").toISOString(),
     updatedAt: new Date("2025-05-05").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "dbt-pre-post-hooks-for-data-quality",
+    slug: "pre-post-hooks-for-data-quality",
     title: "dbt Pre/Post Hooks for Data Quality",
     language: "dbt",
     code: `-- In dbt_project.yml
@@ -5872,14 +5453,13 @@ models:
     description: "Use pre/post hooks for data quality checks and operations",
     tags: ["dbt", "hooks", "data-quality"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 256,
     createdAt: new Date("2025-04-27").toISOString(),
     updatedAt: new Date("2025-05-06").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "dbt-source-freshness-monitoring",
+    slug: "source-freshness-monitoring",
     title: "dbt Source Freshness Monitoring",
     language: "dbt",
     code: `-- In models/staging/sources.yml
@@ -5942,14 +5522,13 @@ sources:
     description: "Monitor source data freshness and alert on stale data",
     tags: ["dbt", "freshness", "monitoring"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 212,
     createdAt: new Date("2025-04-28").toISOString(),
     updatedAt: new Date("2025-05-07").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "kafka-exactly-once-semantics-producer",
+    slug: "exactly-once-semantics-producer",
     title: "Kafka Exactly-Once Semantics Producer",
     language: "kafka",
     code: `from kafka import KafkaProducer
@@ -5992,14 +5571,13 @@ finally:
     description: "Implement exactly-once semantics for guaranteed message delivery",
     tags: ["kafka", "exactly-once", "transactions"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 189,
     createdAt: new Date("2025-04-29").toISOString(),
     updatedAt: new Date("2025-05-08").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "kafka-consumer-with-manual-partition-assignment",
+    slug: "consumer-with-manual-partition-assignment",
     title: "Kafka Consumer with Manual Partition Assignment",
     language: "kafka",
     code: `from kafka import KafkaConsumer, TopicPartition
@@ -6053,14 +5631,13 @@ finally:
     description: "Manually assign partitions and control offset positioning",
     tags: ["kafka", "consumer", "partitions"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 167,
     createdAt: new Date("2025-04-30").toISOString(),
     updatedAt: new Date("2025-05-09").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "kafka-schema-registry-integration-avro",
+    slug: "schema-registry-integration-avro",
     title: "Kafka Schema Registry Integration (Avro)",
     language: "kafka",
     code: `from confluent_kafka import Producer, Consumer
@@ -6125,14 +5702,13 @@ finally:
     description: "Use Schema Registry with Avro for schema evolution",
     tags: ["kafka", "avro", "schema-registry"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 234,
     createdAt: new Date("2025-05-01").toISOString(),
     updatedAt: new Date("2025-05-10").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "kafka-streams-stateful-processing",
+    slug: "streams-stateful-processing",
     title: "Kafka Streams Stateful Processing",
     language: "kafka",
     code: `from kafka import KafkaConsumer, KafkaProducer
@@ -6188,14 +5764,13 @@ for message in consumer:
     description: "Implement stateful stream processing with state stores",
     tags: ["kafka", "streams", "stateful"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 178,
     createdAt: new Date("2025-05-02").toISOString(),
     updatedAt: new Date("2025-05-11").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "kafka-dead-letter-queue-pattern",
+    slug: "dead-letter-queue-pattern",
     title: "Kafka Dead Letter Queue Pattern",
     language: "kafka",
     code: `from kafka import KafkaConsumer, KafkaProducer
@@ -6267,14 +5842,13 @@ for dlq_message in dlq_consumer:
     description: "Implement dead letter queue pattern for failed messages",
     tags: ["kafka", "dlq", "error-handling"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 201,
     createdAt: new Date("2025-05-03").toISOString(),
     updatedAt: new Date("2025-05-12").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "databricks-unity-catalog-table-management",
+    slug: "unity-catalog-table-management",
     title: "Databricks Unity Catalog Table Management",
     language: "databricks",
     code: `# Create catalog and schema
@@ -6315,14 +5889,13 @@ spark.sql("ALTER TABLE prod_catalog.sales.orders SET TBLPROPERTIES ('delta.logRe
     description: "Manage tables in Unity Catalog with proper governance",
     tags: ["databricks", "unity-catalog", "governance"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 256,
     createdAt: new Date("2025-05-04").toISOString(),
     updatedAt: new Date("2025-05-13").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "databricks-optimize-and-vacuum-automation",
+    slug: "optimize-and-vacuum-automation",
     title: "Databricks Optimize and Vacuum Automation",
     language: "databricks",
     code: `from delta.tables import DeltaTable
@@ -6369,14 +5942,13 @@ spark.sql("""
     description: "Automate Delta table optimization and maintenance",
     tags: ["databricks", "optimize", "delta"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 289,
     createdAt: new Date("2025-05-05").toISOString(),
     updatedAt: new Date("2025-05-14").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "databricks-delta-live-tables-pipeline",
+    slug: "delta-live-tables-pipeline",
     title: "Databricks Delta Live Tables Pipeline",
     language: "databricks",
     code: `# Bronze table - raw ingestion
@@ -6432,14 +6004,13 @@ def daily_order_summary():
     description: "Build medallion architecture with Delta Live Tables",
     tags: ["databricks", "dlt", "medallion"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 312,
     createdAt: new Date("2025-05-06").toISOString(),
     updatedAt: new Date("2025-05-15").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "databricks-photon-acceleration-tips",
+    slug: "photon-acceleration-tips",
     title: "Databricks Photon Acceleration Tips",
     language: "databricks",
     code: `# Enable Photon in cluster config
@@ -6486,14 +6057,13 @@ spark.sql("EXPLAIN COST SELECT * FROM table").show(truncate=False)
     description: "Optimize queries to take advantage of Photon acceleration",
     tags: ["databricks", "photon", "performance"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 223,
     createdAt: new Date("2025-05-07").toISOString(),
     updatedAt: new Date("2025-05-16").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "databricks-cluster-configuration-best-practices",
+    slug: "cluster-configuration-best-practices",
     title: "Databricks Cluster Configuration Best Practices",
     language: "databricks",
     code: `# Optimal cluster configuration (JSON format for CLI/API)
@@ -6545,14 +6115,13 @@ w.clusters.resize(cluster_id=cluster_id, num_workers=8)`,
     description: "Configure Databricks clusters for optimal performance",
     tags: ["databricks", "cluster", "configuration"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 198,
     createdAt: new Date("2025-05-08").toISOString(),
     updatedAt: new Date("2025-05-17").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "airflow-dynamic-dag-generation",
+    slug: "dynamic-dag-generation",
     title: "Airflow Dynamic DAG Generation",
     language: "airflow",
     code: `from airflow import DAG
@@ -6613,14 +6182,13 @@ for config in CONFIGS:
     description: "Generate multiple similar DAGs dynamically from configuration",
     tags: ["airflow", "dynamic", "dag-generation"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 278,
     createdAt: new Date("2025-05-09").toISOString(),
     updatedAt: new Date("2025-05-18").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "airflow-custom-operator-for-api-calls",
+    slug: "custom-operator-for-api-calls",
     title: "Airflow Custom Operator for API Calls",
     language: "airflow",
     code: `from airflow.models import BaseOperator
@@ -6704,14 +6272,13 @@ with DAG(
     description: "Create reusable custom operator for API integrations",
     tags: ["airflow", "custom-operator", "api"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 234,
     createdAt: new Date("2025-05-10").toISOString(),
     updatedAt: new Date("2025-05-19").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "airflow-sla-monitoring-and-alerts",
+    slug: "sla-monitoring-and-alerts",
     title: "Airflow SLA Monitoring and Alerts",
     language: "airflow",
     code: `from airflow import DAG
@@ -6797,14 +6364,13 @@ def check_sla_misses(session=None):
     description: "Implement SLA monitoring with custom alerts",
     tags: ["airflow", "sla", "monitoring"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 267,
     createdAt: new Date("2025-05-11").toISOString(),
     updatedAt: new Date("2025-05-20").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "airflow-backfill-strategy-pattern",
+    slug: "backfill-strategy-pattern",
     title: "Airflow Backfill Strategy Pattern",
     language: "airflow",
     code: `from airflow import DAG
@@ -6884,14 +6450,13 @@ def trigger_backfill(dag_id, start_date, end_date):
     description: "Implement smart backfill strategy for historical data processing",
     tags: ["airflow", "backfill", "strategy"],
     author: "Chris M.",
-    isFavorite: false,
-    timesUsed: 212,
     createdAt: new Date("2025-05-12").toISOString(),
     updatedAt: new Date("2025-05-21").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "airflow-taskflow-api-modern-pattern",
+    slug: "taskflow-api-modern-pattern",
     title: "Airflow TaskFlow API (Modern Pattern)",
     language: "airflow",
     code: `from airflow.decorators import dag, task
@@ -6964,14 +6529,13 @@ dag_instance = modern_etl_pipeline()
     description: "Use modern TaskFlow API for cleaner DAG definitions",
     tags: ["airflow", "taskflow", "modern"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 301,
     createdAt: new Date("2025-05-13").toISOString(),
     updatedAt: new Date("2025-05-22").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "dockerfile-docker-multi-stage-build-for-pyspark",
+    slug: "docker-multi-stage-build-for-pyspark",
     title: "Docker Multi-stage Build for PySpark",
     language: "dockerfile",
     code: `# Multi-stage Dockerfile for PySpark application
@@ -7031,14 +6595,13 @@ CMD ["spark-submit", "--master", "local[*]", "src/main.py"]
     description: "Efficient multi-stage Docker build for PySpark applications",
     tags: ["docker", "pyspark", "multi-stage"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 267,
     createdAt: new Date("2025-05-14").toISOString(),
     updatedAt: new Date("2025-05-23").toISOString(),
     source: ""
   },
   {
-    id: uuidv4(),
+    id: "dockerfile-docker-compose-for-local-data-stack",
+    slug: "docker-compose-for-local-data-stack",
     title: "Docker Compose for Local Data Stack",
     language: "dockerfile",
     code: `# docker-compose.yml for local data engineering stack
@@ -7144,28 +6707,9 @@ volumes:
     description: "Complete local data stack with Docker Compose",
     tags: ["docker", "compose", "local-development"],
     author: "Chris M.",
-    isFavorite: true,
-    timesUsed: 345,
     createdAt: new Date("2025-05-15").toISOString(),
     updatedAt: new Date("2025-05-24").toISOString(),
     source: ""
   },
 
 ];
-
-// Helper to get snippets by language
-export const getSnippetsByLanguage = (language) => {
-  return seedSnippets.filter(s => s.language === language);
-};
-
-// Helper to get favorite snippets
-export const getFavoriteSnippets = () => {
-  return seedSnippets.filter(s => s.isFavorite);
-};
-
-// Helper to get most used snippets
-export const getMostUsedSnippets = (limit = 10) => {
-  return [...seedSnippets]
-    .sort((a, b) => b.timesUsed - a.timesUsed)
-    .slice(0, limit);
-};

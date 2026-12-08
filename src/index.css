@@ -1,283 +1,115 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Reset and base styles for mobile scrolling */
-html {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  -webkit-text-size-adjust: 100%;
-}
-
-* {
-  font-family: 'Inter', sans-serif;
-  -webkit-tap-highlight-color: transparent;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  min-height: 100vh;
-  background: #FAFAF5;
-  overflow-x: hidden;
-  overflow-y: scroll !important;
-  -webkit-overflow-scrolling: touch;
-  position: relative;
-  /* Critical for mobile scrolling */
-  touch-action: pan-y !important;
-  overscroll-behavior-y: auto;
-  /* Force scrolling to work */
-  height: auto;
-  max-height: none;
-}
-
-/* Ensure scrolling works in mobile viewport */
-@media (max-width: 768px) {
-  html, body {
-    overflow-y: scroll !important;
-    -webkit-overflow-scrolling: touch !important;
-    touch-action: pan-y !important;
-    height: auto !important;
-    max-height: none !important;
+/* Design tokens. Light is the default; .dark on <html> switches. */
+@layer base {
+  :root {
+    --bg: 248 250 252;        /* #F8FAFC */
+    --surface: 255 255 255;
+    --raised: 241 245 249;
+    --line: 226 232 240;
+    --fg: 15 23 42;
+    --muted: 71 85 105;
+    --subtle: 100 116 139;
+    --accent: 13 128 116;      /* teal, darkened for 4.5:1 on white */
+    --accent-strong: 10 104 94;
+    --on-accent: 255 255 255;
+    --amber: 180 108 6;
+    --coral: 200 62 66;
+    color-scheme: light;
   }
-  
-  #root {
-    overflow-y: visible !important;
-    height: auto !important;
-    max-height: none !important;
+  .dark {
+    --bg: 12 16 23;            /* #0C1017 */
+    --surface: 23 29 40;       /* #171D28 */
+    --raised: 30 38 52;
+    --line: 41 50 66;
+    --fg: 226 232 240;
+    --muted: 160 172 191;
+    --subtle: 122 135 156;
+    --accent: 57 198 181;      /* #39C6B5 */
+    --accent-strong: 94 217 202;
+    --on-accent: 6 24 22;
+    --amber: 245 184 75;       /* #F5B84B */
+    --coral: 236 111 114;      /* #EC6F72 */
+    color-scheme: dark;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: rgb(var(--accent) / 0.25); }
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 4px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
   }
 }
 
-#root {
-  min-height: 100vh;
-  width: 100%;
-  position: relative;
-  overflow-x: hidden;
-  overflow-y: visible;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 900;
-}
-
-code, pre {
-  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', 'Consolas', 'Monaco', 'Menlo', monospace !important;
-  font-variant-ligatures: none !important;
-  font-feature-settings: normal !important;
-}
-
-/* Neobrutalist Components */
 @layer components {
-  .neo-box {
-    @apply border-2 md:border-4 border-black transition-all duration-200;
-    box-shadow: 3px 3px 0 #000;
-    position: relative;
+  .kbd {
+    @apply inline-flex h-5 min-w-[20px] items-center justify-center rounded border border-line bg-surface px-1 font-mono text-[11px] font-medium text-subtle;
   }
-  
-  @media (min-width: 768px) {
-    .neo-box {
-      box-shadow: 6px 6px 0 #000;
-    }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50;
   }
-  
-  .neo-box:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0 #000;
+  .btn-primary { @apply btn bg-accent text-on-accent hover:bg-accent-strong; }
+  .btn-secondary { @apply btn border border-line bg-surface text-fg hover:bg-raised; }
+  .btn-ghost { @apply btn text-muted hover:bg-raised hover:text-fg; }
+  .card { @apply rounded-xl border border-line bg-surface; }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-md border border-line bg-surface px-2 py-0.5 text-xs font-medium text-muted;
   }
-  
-  @media (min-width: 768px) {
-    .neo-box:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 8px 8px 0 #000;
-    }
+  .input {
+    @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-fg placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20;
   }
-  
-  .snippet-card {
-    overflow: visible;
-    margin-bottom: 8px;
+  .link { @apply font-medium text-accent underline decoration-accent/30 underline-offset-2 hover:decoration-accent; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-wider text-subtle; }
+  .inline-code {
+    @apply rounded border border-line bg-raised px-1 py-px font-mono text-[0.85em] text-fg;
   }
-  
-  .neo-button {
-    @apply border-2 md:border-4 border-black transition-all duration-200 cursor-pointer font-bold;
-    box-shadow: 2px 2px 0 #000;
-  }
-  
-  @media (min-width: 768px) {
-    .neo-button {
-      box-shadow: 4px 4px 0 #000;
-    }
-  }
-  
-  .neo-button:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 3px 3px 0 #000;
-  }
-  
-  @media (min-width: 768px) {
-    .neo-button:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 #000;
-    }
-  }
-  
-  .neo-button:active {
-    transform: translate(1px, 1px);
-    box-shadow: 1px 1px 0 #000;
-  }
-  
-  @media (min-width: 768px) {
-    .neo-button:active {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 #000;
-    }
-  }
-  
-  .tag {
-    @apply inline-block border-2 border-black px-2 py-0.5 md:px-3 md:py-1 font-bold text-xs md:text-sm;
-    color: #000;
-  }
+
+  /* Code surfaces are dark in both themes. */
+  .code-surface { @apply bg-code-bg text-[#D5DEEA]; }
+  .code-pre { @apply m-0 font-mono leading-6; tab-size: 4; white-space: pre; }
+  .code-fade { background: linear-gradient(to top, #0B1017, transparent); }
+
+  /* Long-form content (cheat sheets, explanations). */
+  .prose-sb { @apply text-[15px] leading-7 text-fg; }
+  .prose-sb > * + * { @apply mt-4; }
+  .prose-sb .md-h1, .prose-sb .md-h2 { @apply mt-12 border-b border-line pb-2 text-xl font-semibold tracking-tight; }
+  .prose-sb .md-h3 { @apply mt-8 text-base font-semibold; }
+  .prose-sb .md-h4 { @apply mt-6 text-sm font-semibold; }
+  .prose-sb p { @apply text-muted; }
+  .prose-sb strong { @apply font-semibold text-fg; }
+  .prose-sb ul { @apply list-disc space-y-1 pl-5 text-muted marker:text-subtle; }
+  .prose-sb ol { @apply list-decimal space-y-1 pl-5 text-muted marker:text-subtle; }
+  .prose-sb blockquote { @apply border-l-2 border-accent pl-4 italic text-muted; }
+  .prose-sb hr { @apply my-8 border-line; }
+  .prose-sb .table-wrap { @apply overflow-x-auto rounded-lg border border-line; }
+  .prose-sb table { @apply w-full border-collapse text-sm; }
+  .prose-sb th { @apply bg-raised px-3 py-2 text-left font-semibold text-fg; }
+  .prose-sb td { @apply border-t border-line px-3 py-2 align-top text-muted; }
 }
 
-/* Code Syntax Highlighting - Prism.js Overrides */
-pre[class*="language-"],
-code[class*="language-"] {
-  font-family: 'Fira Code', 'Courier New', 'Consolas', 'Monaco', 'Menlo', monospace !important;
-  text-shadow: none !important;
-  font-variant-ligatures: none !important;
-  font-feature-settings: normal !important;
-  -webkit-font-feature-settings: normal !important;
-  -moz-font-feature-settings: normal !important;
-  text-rendering: optimizeLegibility !important;
-  -webkit-font-smoothing: antialiased !important;
-  -moz-osx-font-smoothing: grayscale !important;
-}
+/* Prism tokens, tuned for the dark code surface. */
+.token.comment, .token.prolog, .token.doctype, .token.cdata { color: #6B7A90; font-style: italic; }
+.token.punctuation { color: #9AA7BA; }
+.token.keyword, .token.important, .token.atrule, .token.rule { color: #7DD3C8; }
+.token.builtin, .token.class-name, .token.function { color: #F5B84B; }
+.token.string, .token.char, .token.attr-value, .token.regex, .token.inserted { color: #A6D98F; }
+.token.number, .token.boolean, .token.constant, .token.symbol { color: #F59E8B; }
+.token.operator, .token.entity, .token.url { color: #C3CDDB; }
+.token.variable, .token.property, .token.tag, .token.selector { color: #93C5FD; }
+.token.decorator, .token.annotation { color: #C4B5FD; }
+.token.deleted { color: #EC6F72; }
+.token.bold { font-weight: 600; }
+.token.italic { font-style: italic; }
 
-code[class*="language-"] *,
-code[class*="language-"] span,
-code[class*="language-"] .token {
-  font-family: 'Fira Code', 'Courier New', 'Consolas', 'Monaco', 'Menlo', monospace !important;
-  font-variant-ligatures: none !important;
-  font-feature-settings: normal !important;
-  -webkit-font-feature-settings: normal !important;
-  -moz-font-feature-settings: normal !important;
-}
-
-pre[class*="language-"] {
-  background: #1e1e1e !important;
-  border: none !important;
-  border-radius: 0 !important;
-  overflow-x: auto;
-  margin: 0 !important;
-  line-height: 1.75rem !important;
-}
-
-code[class*="language-"] {
-  color: #e8e8e8 !important;
-  font-size: inherit !important;
-  line-height: 1.75rem !important;
-  background: transparent !important;
-  display: block;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-/* Default text color for code - tokens will override this */
-code[class*="language-"]:not(.token) {
-  color: #e8e8e8 !important;
-}
-
-code[class*="language-"] .token,
-code[class*="language-"] span {
-  line-height: 1.75rem !important;
-  display: inline-block;
-  vertical-align: baseline;
-  font-variant-ligatures: none !important;
-  font-feature-settings: normal !important;
-  -webkit-font-feature-settings: normal !important;
-  -moz-font-feature-settings: normal !important;
-  font-family: 'Fira Code', 'Courier New', 'Consolas', 'Monaco', 'Menlo', monospace !important;
-  /* Don't override token colors - let Prism.js colors show through */
-}
-
-/* Prism token colors - ensure they're visible on dark background */
-.token.comment,
-.token.prolog,
-.token.doctype,
-.token.cdata {
-  color: #6a9955 !important;
-}
-
-.token.punctuation,
-.token.punctuation *,
-.token.punctuation span {
-  color: #e8e8e8 !important;
-  font-variant-ligatures: none !important;
-  font-feature-settings: normal !important;
-  -webkit-font-feature-settings: normal !important;
-  -moz-font-feature-settings: normal !important;
-  font-family: 'Fira Code', 'Courier New', 'Consolas', 'Monaco', 'Menlo', monospace !important;
-  unicode-bidi: normal !important;
-  direction: ltr !important;
-  text-rendering: optimizeLegibility !important;
-}
-
-/* Force all code characters to use standard font */
-code[class*="language-"]::before,
-code[class*="language-"]::after,
-code[class*="language-"] *::before,
-code[class*="language-"] *::after {
-  font-family: 'Courier New', 'Consolas', 'Monaco', 'Menlo', monospace !important;
-  font-variant-ligatures: none !important;
-}
-
-.token.property,
-.token.tag,
-.token.boolean,
-.token.number,
-.token.constant,
-.token.symbol,
-.token.deleted {
-  color: #c8e6c9 !important;
-}
-
-.token.selector,
-.token.attr-name,
-.token.string,
-.token.char,
-.token.builtin,
-.token.inserted {
-  color: #d7ba7d !important;
-}
-
-.token.operator,
-.token.entity,
-.token.url,
-.language-css .token.string,
-.style .token.string {
-  color: #e8e8e8 !important;
-}
-
-.token.atrule,
-.token.attr-value,
-.token.keyword {
-  color: #4fc3f7 !important;
-}
-
-.token.function,
-.token.class-name {
-  color: #dcdcaa !important;
-}
-
-.token.regex,
-.token.important,
-.token.variable {
-  color: #d16969 !important;
-}
+/* Search dialog (cmdk) */
+.sb-cmd-group [cmdk-group-heading] { @apply px-2 pb-1 pt-3 text-xs font-medium text-subtle; }
+.sb-cmd-item { @apply flex cursor-pointer select-none items-center gap-3 rounded-lg px-2.5 py-2 text-sm text-fg; }
+.sb-cmd-item[data-selected='true'] { @apply bg-raised; }
