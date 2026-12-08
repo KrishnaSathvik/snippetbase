@@ -34,10 +34,10 @@ export function LanguageBadge({ language }) {
 export function VerifiedBadge({ verified }) {
   return (
     <span
-      className="inline-flex items-center gap-1 rounded-md bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent"
-      title={verified ? `Ran on ${verified.engine}, ${verified.date}` : 'Verified'}
+      className="inline-flex items-center gap-1 rounded-md bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent-strong dark:text-accent"
+      title={verified ? `Tested on ${verified.engines.join(', ')} (${verified.date})` : 'Tested'}
     >
-      <ShieldCheck size={13} aria-hidden="true" /> Verified
+      <ShieldCheck size={13} aria-hidden="true" /> Tested
     </span>
   );
 }

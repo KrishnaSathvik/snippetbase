@@ -9,9 +9,9 @@ const runningTotal = snippets.find((s) => s.id === 'pyspark-window-function-runn
 describe('v1 → v2 migration', () => {
   const legacy = [
     // seed record, favourite by default in v1 (not a user choice), copied 3 times by the user (312 seeded)
-    { id: 'uuid-a', title: dedup.title, language: 'sql', isFavorite: true, timesUsed: 315, viewCount: 4 },
+    { id: 'uuid-a', title: dedup.legacyTitle, language: 'sql', isFavorite: true, timesUsed: 315, viewCount: 4 },
     // seed record the user starred, never copied (247 seeded)
-    { id: 'uuid-b', title: runningTotal.title, language: 'pyspark', isFavorite: true, timesUsed: 247 },
+    { id: 'uuid-b', title: runningTotal.legacyTitle, language: 'pyspark', isFavorite: true, timesUsed: 247 },
     // a snippet the user wrote
     { id: 'uuid-c', title: 'My query', language: 'sql', code: 'select 1', isFavorite: true, tags: ['mine'] },
     // garbage
@@ -121,5 +121,24 @@ describe('normalizeState', () => {
     expect(s.copies).toEqual({ a: 3 });
     expect(s.personal).toHaveLength(1);
     expect(normalizeState(null)).toEqual(emptyState());
+  });
+});
+
+describe('legacy title mapping', () => {
+  it('every v1 seed title still resolves to a snippet', async () => {
+    const { LEGACY_SEED_DEFAULTS } = await import('../src/lib/legacySeedDefaults.js');
+    const { snippets } = await import('../src/content/index.js');
+    const known = new Set(snippets.map((s) => `${s.language}::${s.legacyTitle}`));
+    const titles = new Set(snippets.map((s) => s.legacyTitle));
+    const missing = Object.keys(LEGACY_SEED_DEFAULTS).filter((k) => !known.has(k) && !titles.has(k.split('::')[1]));
+    expect(missing).toEqual([]);
+  });
+});
+
+describe('backup reminder', () => {
+  it('keeps a valid lastExportAt and drops a malformed one', async () => {
+    const { normalizeState } = await import('../src/lib/userData.js');
+    expect(normalizeState({ lastExportAt: '2026-11-01T10:00:00.000Z' }).lastExportAt).toBe('2026-11-01T10:00:00.000Z');
+    expect(normalizeState({ lastExportAt: 'yesterday' }).lastExportAt).toBeUndefined();
   });
 });

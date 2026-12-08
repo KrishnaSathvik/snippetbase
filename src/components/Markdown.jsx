@@ -1,3 +1,4 @@
+import toast from 'react-hot-toast';
 import { Fragment } from 'react';
 import { Lexer } from 'marked';
 import CodeBlock from './CodeBlock';
@@ -50,11 +51,12 @@ function Inline({ tokens }) {
 function Block({ token: t, onCopy }) {
   switch (t.type) {
     case 'heading': {
-      const Tag = `h${Math.min(t.depth + 1, 6)}`; // the page title is the only h1
+      const Tag = `h${Math.min(Math.max(t.depth, 2), 6)}`; // the page title is the only h1
       const id = slugify(t.text);
       return (
-        <Tag id={id} className={`md-h${t.depth} scroll-mt-24`}>
+        <Tag id={id} className={`md-h${t.depth} group scroll-mt-24`}>
           <Inline tokens={t.tokens} />
+          {t.depth <= 3 && <SectionLink id={id} />}
         </Tag>
       );
     }
@@ -105,6 +107,33 @@ function Block({ token: t, onCopy }) {
 }
 
 export const lexMarkdown = (source) => Lexer.lex(String(source || ''));
+
+// "#" next to a heading: copies a link straight to that section.
+function SectionLink({ id }) {
+  const onClick = async (e) => {
+    e.preventDefault();
+    const url = `${window.location.origin}${window.location.pathname}#${id}`;
+    window.history.replaceState(null, '', `#${id}`);
+    try {
+      await navigator.clipboard.writeText(url);
+      toast.success('Link to section copied');
+    } catch {
+      document.getElementById(id)?.scrollIntoView();
+    }
+  };
+  return (
+    <a
+      href={`#${id}`}
+      onClick={onClick}
+      data-print="hide"
+      aria-label="Copy link to this section"
+      title="Copy link to this section"
+      className="ml-2 inline-block align-middle text-[0.8em] font-normal text-subtle no-underline opacity-0 transition-opacity hover:text-accent focus-visible:opacity-100 group-hover:opacity-100 max-sm:opacity-60"
+    >
+      #
+    </a>
+  );
+}
 
 export const headingsOf = (tokens, depth = 2) =>
   tokens.filter((t) => t.type === 'heading' && t.depth === depth).map((t) => ({ id: slugify(t.text), text: decode(t.text.replace(/`/g, '').replace(/\*\*|__/g, '')) }));

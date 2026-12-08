@@ -3,18 +3,19 @@ import { ShieldCheck } from 'lucide-react';
 import { snippetPath, shortTitle } from '../content';
 import { FavoriteButton, LanguageBadge } from './ui';
 
-export default function SnippetRow({ snippet, showLanguage = true }) {
+export default function SnippetRow({ snippet, showLanguage = true, headingLevel = 2 }) {
+  const Heading = `h${headingLevel}`;
   return (
-    <li className="group relative flex items-start gap-3 rounded-xl border border-transparent px-4 py-3.5 transition-colors hover:border-line hover:bg-surface">
+    <li className="group relative flex items-start gap-3 px-3 py-3.5 transition-colors hover:bg-surface sm:px-4">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-[15px] font-medium text-fg">
-            <Link to={snippetPath(snippet)} className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none group-focus-within:underline">
+          <Heading className="text-[15px] font-medium text-fg">
+            <Link to={snippetPath(snippet)} className="after:absolute after:inset-0 group-hover:text-accent focus-visible:outline-none group-focus-within:underline">
               {showLanguage ? snippet.title : shortTitle(snippet)}
             </Link>
-          </h3>
+          </Heading>
           {snippet.status === 'verified' && (
-            <ShieldCheck size={14} className="text-accent" aria-label="Verified" />
+            <ShieldCheck size={14} className="text-accent" aria-label="Tested" />
           )}
         </div>
         {snippet.description && <p className="mt-0.5 line-clamp-2 text-sm text-muted">{snippet.description}</p>}

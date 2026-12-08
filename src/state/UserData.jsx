@@ -89,7 +89,10 @@ export function UserDataProvider({ children }) {
     return parsed;
   }, []);
 
-  const exportLibrary = useCallback(() => buildExport(state), [state]);
+  const exportLibrary = useCallback(() => {
+    setState((s) => ({ ...s, lastExportAt: new Date().toISOString() }));
+    return buildExport(state);
+  }, [state]);
 
   const value = useMemo(
     () => ({

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { snippets, cheatSheets, snippetPath, cheatSheetPath, getSnippet } from '../src/content';
 import { LANGUAGES } from '../src/content/languages';
+import verification from '../src/data/verification.json';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -48,8 +49,30 @@ describe('content catalogue', () => {
 
   it('verified snippets carry their verification details', () => {
     for (const s of snippets.filter((x) => x.status === 'verified')) {
-      expect(s.verified?.engine, s.id).toBeTruthy();
+      expect(s.verified?.engines?.length, s.id).toBeGreaterThan(0);
       expect(s.verified?.date, s.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+
+  it('every runnable example has a current verification record (run `npm run verify`)', () => {
+    const stale = snippets.filter((s) => s.example && s.status !== 'verified').map((s) => s.id);
+    expect(stale).toEqual([]);
+  });
+
+  it('only snippets with an executed example are marked verified', () => {
+    for (const s of snippets.filter((x) => x.status === 'verified')) expect(s.example, s.id).toBeTruthy();
+    const ids = Object.keys(verification.results);
+    for (const id of ids) expect(snippets.some((s) => s.id === id), `stale record ${id}`).toBe(true);
+  });
+
+  it('flagship snippets are complete', () => {
+    for (const s of snippets.filter((x) => x.status === 'verified')) {
+      expect(s.explanation.length, s.id).toBeGreaterThan(80);
+      expect(s.gotchas.length, s.id).toBeGreaterThan(1);
+      expect(s.example.output, s.id).toBeTruthy();
+    }
+    for (const lang of ['sql', 'python', 'pyspark']) {
+      expect(snippets.filter((s) => s.language === lang && s.status === 'verified').length, lang).toBeGreaterThanOrEqual(10);
     }
   });
 
@@ -66,7 +89,8 @@ describe('verified SQL examples produce their documented output', () => {
     const { DatabaseSync } = await import('node:sqlite');
     const db = new DatabaseSync(':memory:');
     db.exec(s.example.setup);
-    const rows = db.prepare(s.code).all();
+    if (s.example.query) db.exec(s.code);
+    const rows = db.prepare(s.example.query || s.code).all();
     expect(rows.map((r) => s.example.output.columns.map((c) => r[c]))).toEqual(s.example.output.rows);
   });
 });

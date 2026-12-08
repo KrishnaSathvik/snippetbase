@@ -1,17 +1,19 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { AlertTriangle, Copy, Info } from 'lucide-react';
+import { AlertTriangle, CircleDashed, ShieldCheck } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { getSnippet, relatedSnippets, snippetPath, SITE_URL } from '../content';
 import { languageLabel } from '../content/languages';
 import { Seo, breadcrumbJsonLd } from '../lib/seo';
 import { useUserData } from '../state/UserData';
-import CodeBlock, { copyText } from '../components/CodeBlock';
+import CodeBlock from '../components/CodeBlock';
 import SnippetRow from '../components/SnippetRow';
-import { Breadcrumbs, FavoriteButton, LanguageBadge, VerifiedBadge } from '../components/ui';
+import { Breadcrumbs, FavoriteButton, LanguageBadge } from '../components/ui';
 import NotFound from './NotFound';
 
 const sentence = (s) => (/[.!?]$/.test(s) ? s : `${s}.`);
+const listJoin = (items) =>
+  items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
 
 const SECTIONS = [
   { id: 'code', label: 'Code', when: () => true },
@@ -41,6 +43,75 @@ function OutputTable({ output }) {
         </tbody>
       </table>
     </div>
+  );
+}
+
+function VerificationSummary({ snippet }) {
+  if (snippet.verified) {
+    return (
+      <div className="mt-4 rounded-xl border border-accent/30 bg-accent/5 px-4 py-3 text-sm">
+        <p className="flex items-start gap-2 text-fg">
+          <ShieldCheck size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+          <span>
+            <strong className="font-semibold">Tested</strong> on {listJoin(snippet.verified.engines)}:
+            the <a href="#example" className="text-accent-strong dark:text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">example below</a> was run and produced the output shown.
+            <span className="text-muted"> Last run <time dateTime={snippet.verified.date}>{snippet.verified.date}</time>.</span>
+          </span>
+        </p>
+        {snippet.expectedCompatibility.length > 0 && (
+          <p className="mt-1.5 pl-6 text-muted">
+            Expected to work with (not tested): {snippet.expectedCompatibility.join(', ')}.
+          </p>
+        )}
+      </div>
+    );
+  }
+  return (
+    <p className="mt-4 flex items-start gap-2 text-sm text-subtle">
+      <CircleDashed size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
+      <span>Not tested yet. SnippetBase has not run this code, so check it against your versions before using it in production.</span>
+    </p>
+  );
+}
+
+function Example({ snippet }) {
+  const { example, language } = snippet;
+  if (language === 'sql') {
+    return (
+      <>
+        <p className="mb-3 text-[15px] text-muted">Given this sample data:</p>
+        <CodeBlock code={example.setup} language="sql" title="Sample data" />
+        {example.query ? (
+          <>
+            <p className="mb-3 mt-5 text-[15px] text-muted">After running the snippet, this query:</p>
+            <CodeBlock code={example.query} language="sql" title="Check" lineNumbers={false} />
+            <p className="mb-3 mt-5 text-[15px] text-muted">returns:</p>
+          </>
+        ) : (
+          <p className="mb-3 mt-5 text-[15px] text-muted">The snippet returns:</p>
+        )}
+        <OutputTable output={example.output} />
+      </>
+    );
+  }
+  const prism = language === 'pyspark' ? 'pyspark' : 'python';
+  return (
+    <>
+      {example.setup && (
+        <>
+          <p className="mb-3 text-[15px] text-muted">Sample data{language === 'pyspark' ? ' (spark is an active SparkSession)' : ''}:</p>
+          <CodeBlock code={example.setup} language={prism} title="Sample data" />
+        </>
+      )}
+      {example.usage && (
+        <>
+          <p className={`mb-3 text-[15px] text-muted ${example.setup ? 'mt-5' : ''}`}>{example.setup ? 'Then run the snippet followed by:' : 'Run the snippet followed by:'}</p>
+          <CodeBlock code={example.usage} language={prism} title="Usage" />
+        </>
+      )}
+      <p className="mb-3 mt-5 text-[15px] text-muted">Output:</p>
+      <CodeBlock code={example.output} language="text" title="Output" lineNumbers={false} />
+    </>
   );
 }
 
@@ -104,49 +175,44 @@ export default function SnippetPage() {
       <article className="min-w-0 max-w-3xl flex-1">
         <Breadcrumbs items={crumbs} />
         <header>
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{snippet.title}</h1>
-          <p className="mt-2 text-[17px] leading-relaxed text-muted">{sentence(snippet.description)}</p>
+          <h1 className="text-[1.6rem] font-semibold leading-tight tracking-tight sm:text-3xl">{snippet.title}</h1>
+          <p className="mt-2 text-base leading-relaxed text-muted sm:text-[17px]">{sentence(snippet.description)}</p>
+          <VerificationSummary snippet={snippet} />
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <LanguageBadge language={snippet.language} />
-            {snippet.status === 'verified' && <VerifiedBadge verified={snippet.verified} />}
-            {snippet.tags.map((t) => (
+            {snippet.tags.slice(0, 5).map((t) => (
               <span key={t} className="font-mono text-xs text-subtle">#{t}</span>
             ))}
+            <span className="ml-auto"><FavoriteButton id={snippet.id} title={snippet.title} /></span>
           </div>
-          <div className="mt-5 flex flex-wrap gap-2">
-            <button
-              type="button"
-              className="btn-primary"
-              onClick={async () => (await copyText(snippet.code)) && onCopy()}
-            >
-              <Copy size={15} /> Copy code
-            </button>
-            <FavoriteButton id={snippet.id} title={snippet.title} />
-          </div>
+          {sections.length > 2 && (
+            <nav aria-label="On this page" className="-mx-4 mt-5 overflow-x-auto px-4 xl:hidden">
+              <ul className="flex gap-2 whitespace-nowrap">
+                {sections.map((s) => (
+                  <li key={s.id}>
+                    <a href={`#${s.id}`} className="chip px-3 py-1 hover:border-accent/50 hover:text-fg">{s.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
         </header>
 
         <Section id="code" title="Code">
-          <CodeBlock code={snippet.code} language={snippet.language} onCopy={onCopy} />
-          {snippet.status !== 'verified' && (
-            <p className="mt-3 flex items-start gap-2 text-sm text-subtle">
-              <Info size={15} className="mt-0.5 shrink-0" />
-              This snippet has not been through SnippetBase’s automated verification yet. Review it against your versions before running it in production.
-            </p>
+          {snippet.prerequisites.length > 0 && (
+            <div className="mb-4 rounded-xl border border-line bg-surface px-4 py-3 text-sm">
+              <p className="font-medium text-fg">Requirements</p>
+              <ul className="mt-1 list-disc space-y-0.5 pl-5 text-muted">
+                {snippet.prerequisites.map((p) => <li key={p}>{p}</li>)}
+              </ul>
+            </div>
           )}
+          <CodeBlock code={snippet.code} language={snippet.language} onCopy={onCopy} />
         </Section>
-
-        {snippet.compatibility.length > 0 && (
-          <p className="mt-4 text-sm text-subtle xl:hidden">
-            Works with: <span className="text-muted">{snippet.compatibility.join(' · ')}</span>
-          </p>
-        )}
 
         {snippet.example && (
           <Section id="example" title="Example">
-            <p className="mb-3 text-[15px] text-muted">Given this table:</p>
-            <CodeBlock code={snippet.example.setup} language={snippet.language} title="Sample data" />
-            <p className="mb-3 mt-5 text-[15px] text-muted">The query returns:</p>
-            <OutputTable output={snippet.example.output} />
+            <Example snippet={snippet} />
           </Section>
         )}
 
@@ -173,14 +239,14 @@ export default function SnippetPage() {
 
         {related.length > 0 && (
           <Section id="related" title="Related snippets">
-            <ul className="-mx-4 space-y-0.5">
-              {related.map((s) => <SnippetRow key={s.id} snippet={s} />)}
+            <ul className="divide-y divide-line border-y border-line">
+              {related.map((s) => <SnippetRow key={s.id} snippet={s} headingLevel={3} />)}
             </ul>
           </Section>
         )}
       </article>
 
-      <aside className="hidden w-56 shrink-0 xl:block">
+      <aside aria-label="About this snippet" className="hidden w-56 shrink-0 xl:block print:!hidden">
         <div className="sticky top-24 space-y-8 text-sm">
           <nav aria-label="On this page">
             <p className="eyebrow mb-3">On this page</p>
@@ -195,16 +261,20 @@ export default function SnippetPage() {
           <dl className="space-y-4">
             {snippet.verified && (
               <div>
-                <dt className="eyebrow mb-1">Verified on</dt>
-                <dd className="text-muted">{snippet.verified.engine}<br /><span className="text-subtle">{snippet.verified.date}</span></dd>
+                <dt className="eyebrow mb-1">Tested on</dt>
+                <dd className="text-muted">
+                  {snippet.verified.engines.map((e) => <span key={e} className="block">{e}</span>)}
+                  <span className="text-subtle">{snippet.verified.date}</span>
+                </dd>
               </div>
             )}
-            {snippet.compatibility.length > 0 && (
+            {snippet.expectedCompatibility.length > 0 && (
               <div>
-                <dt className="eyebrow mb-1">Works with</dt>
+                <dt className="eyebrow mb-1">Expected to work with</dt>
                 <dd className="flex flex-wrap gap-1">
-                  {snippet.compatibility.map((c) => <span key={c} className="chip">{c}</span>)}
+                  {snippet.expectedCompatibility.map((c) => <span key={c} className="chip">{c}</span>)}
                 </dd>
+                <dd className="mt-1 text-xs text-subtle">Not tested by SnippetBase</dd>
               </div>
             )}
             {snippet.updatedAt && (

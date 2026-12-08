@@ -40,9 +40,6 @@ const routes = [
   ...snippets.map((s) => [snippetPath(s), s.updatedAt]),
   ['/cheat-sheets', latest(cheatSheets)],
   ...cheatSheets.map((c) => [cheatSheetPath(c), c.updatedAt]),
-  ['/fixes'],
-  ['/comparisons'],
-  ['/playground'],
   ['/library'],
 ];
 

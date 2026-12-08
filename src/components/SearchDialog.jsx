@@ -1,8 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Command } from 'cmdk';
-import { ArrowRight, Bookmark, Code2, FileText, Search, User } from 'lucide-react';
-import { createIndex, runSearch } from '../lib/search';
+import { ArrowRight, Bookmark, Code2, FileText, Search, ShieldCheck, User } from 'lucide-react';
+import { createIndex, runSearch, SUGGESTED_QUERIES } from '../lib/search';
 import { languageLabel } from '../content/languages';
 import { useUserData } from '../state/UserData';
 import { NAV } from '../content/nav';
@@ -52,14 +52,32 @@ function Dialog({ onClose }) {
             autoFocus
             value={query}
             onValueChange={setQuery}
-            placeholder="Search snippets, cheat sheets, your library…"
+            placeholder="Search snippets, commands, and examples…"
             className="h-12 w-full bg-transparent text-[15px] text-fg placeholder:text-subtle focus:outline-none"
           />
           <kbd className="kbd">Esc</kbd>
         </div>
         <Command.List className="max-h-[min(60vh,440px)] overflow-y-auto p-2">
           {query.trim() && (
-            <Command.Empty className="px-3 py-10 text-center text-sm text-subtle">No results for “{query}”.</Command.Empty>
+            <Command.Empty className="px-3 py-8 text-center text-sm">
+              <p className="font-medium text-fg">No results for “{query}”</p>
+              <p className="mt-1 text-subtle">Check the spelling, use fewer words, or try one of these:</p>
+              <p className="mt-3 flex flex-wrap justify-center gap-1.5">
+                {SUGGESTED_QUERIES.slice(0, 4).map((s) => (
+                  <button key={s} type="button" onClick={() => setQuery(s)} className="chip hover:border-accent/50 hover:text-fg">{s}</button>
+                ))}
+              </p>
+            </Command.Empty>
+          )}
+          {!query.trim() && (
+            <Command.Group heading="Try searching for" className="sb-cmd-group">
+              {SUGGESTED_QUERIES.map((s) => (
+                <Command.Item key={s} value={`suggest:${s}`} onSelect={() => setQuery(s)} className="sb-cmd-item">
+                  <Search size={16} className="text-subtle" />
+                  <span className="flex-1">{s}</span>
+                </Command.Item>
+              ))}
+            </Command.Group>
           )}
           {!query.trim() && (
             <Command.Group heading="Go to" className="sb-cmd-group">
@@ -67,7 +85,6 @@ function Dialog({ onClose }) {
                 <Command.Item key={n.to} value={n.to} onSelect={() => go(n.to)} className="sb-cmd-item">
                   <n.icon size={16} className="text-subtle" />
                   <span className="flex-1">{n.label}</span>
-                  {n.soon && <span className="text-xs text-subtle">Soon</span>}
                 </Command.Item>
               ))}
             </Command.Group>
@@ -80,8 +97,14 @@ function Dialog({ onClose }) {
                   <Command.Item key={`${r.kind}:${r.id}`} value={`${r.kind}:${r.id}`} onSelect={() => go(r.path)} className="sb-cmd-item">
                     <Icon size={16} className="shrink-0 text-subtle" />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate">{r.title}</span>
+                      <span className="flex items-center gap-1.5">
+                        <span className="truncate">{r.title}</span>
+                        {r.tested && <ShieldCheck size={13} className="shrink-0 text-accent" aria-label="Tested" />}
+                      </span>
                       {r.description && <span className="block truncate text-xs text-subtle">{r.description}</span>}
+                      {r.matchedIn?.length > 0 && (
+                        <span className="block truncate text-[11px] text-subtle/80">Matched in {r.matchedIn.join(', ')}</span>
+                      )}
                     </span>
                     <span className="shrink-0 rounded bg-raised px-1.5 py-0.5 text-[11px] text-muted">{languageLabel(r.language)}</span>
                   </Command.Item>
@@ -92,7 +115,7 @@ function Dialog({ onClose }) {
           {query.trim() && results.length > 0 && (
             <Command.Item value="__all" onSelect={() => go(`/snippets?q=${encodeURIComponent(query)}`)} className="sb-cmd-item text-muted">
               <ArrowRight size={16} className="text-subtle" />
-              See all results for “{query}”
+              See all matching snippets
             </Command.Item>
           )}
         </Command.List>

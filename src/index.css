@@ -96,7 +96,7 @@
 }
 
 /* Prism tokens, tuned for the dark code surface. */
-.token.comment, .token.prolog, .token.doctype, .token.cdata { color: #6B7A90; font-style: italic; }
+.token.comment, .token.prolog, .token.doctype, .token.cdata { color: #8593A8; font-style: italic; }
 .token.punctuation { color: #9AA7BA; }
 .token.keyword, .token.important, .token.atrule, .token.rule { color: #7DD3C8; }
 .token.builtin, .token.class-name, .token.function { color: #F5B84B; }
@@ -113,3 +113,21 @@
 .sb-cmd-group [cmdk-group-heading] { @apply px-2 pb-1 pt-3 text-xs font-medium text-subtle; }
 .sb-cmd-item { @apply flex cursor-pointer select-none items-center gap-3 rounded-lg px-2.5 py-2 text-sm text-fg; }
 .sb-cmd-item[data-selected='true'] { @apply bg-raised; }
+
+/* Print: cheat sheets and snippets print as clean black-on-white reference pages. */
+@media print {
+  :root, .dark {
+    --bg: 255 255 255; --surface: 255 255 255; --raised: 245 245 245;
+    --fg: 0 0 0; --muted: 40 40 40; --subtle: 90 90 90; --line: 200 200 200;
+  }
+  html, body { background: #fff !important; color: #000 !important; }
+  [data-print='hide'], .toaster, #sb-mobile-nav { display: none !important; }
+  main, article { max-width: none !important; }
+  figure, pre, table, li { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  pre, pre code { white-space: pre-wrap !important; word-break: break-word; }
+  figure { border: 1px solid #ccc !important; background: #fafafa !important; }
+  figure *, pre * { color: #000 !important; background: transparent !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+  @page { margin: 14mm; }
+}

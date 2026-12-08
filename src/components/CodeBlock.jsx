@@ -41,6 +41,7 @@ export default function CodeBlock({ code, language, title, onCopy, lineNumbers =
       <figcaption className="flex items-center justify-between gap-3 border-b border-code-border px-4 py-2">
         <span className="font-mono text-xs text-code-muted">{title || languageLabel(language)}</span>
         <button
+          data-print="hide"
           type="button"
           onClick={handleCopy}
           className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-code-muted transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
@@ -50,9 +51,9 @@ export default function CodeBlock({ code, language, title, onCopy, lineNumbers =
           <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
         </button>
       </figcaption>
-      <div className="flex overflow-x-auto">
+      <div className="flex overflow-x-auto" tabIndex={0}>
         {lineNumbers && lines.length > 1 && (
-          <pre className="code-pre select-none py-4 pl-4 pr-3 text-right text-code-muted/60" aria-hidden="true">
+          <pre className="code-pre select-none py-4 pl-4 pr-3 text-right text-code-muted/80" aria-hidden="true">
             {lines.map((_, i) => i + 1).join('\n')}
           </pre>
         )}

@@ -18,10 +18,8 @@ df = df.withColumn(
 )`,
     description: "Calculate running total partitioned by customer, ordered by date",
     tags: ["window", "aggregation", "analytics"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-10").toISOString(),
     updatedAt: new Date("2025-01-20").toISOString(),
-    source: ""
   },
   
   {
@@ -42,10 +40,8 @@ result = large_df.join(
 )`,
     description: "Hint Spark to broadcast a small lookup table so the large table is joined without a shuffle. Spark broadcasts automatically below spark.sql.autoBroadcastJoinThreshold (10MB by default); use the explicit hint only when the small side comfortably fits in executor memory",
     tags: ["performance", "join", "optimization"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-12").toISOString(),
     updatedAt: new Date("2025-01-22").toISOString(),
-    source: ""
   },
 
   {
@@ -64,10 +60,8 @@ df = spark.read.format("delta")\\
     .load("/path/to/delta/table")`,
     description: "Access historical versions of Delta tables",
     tags: ["delta", "time-travel", "versioning"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-14").toISOString(),
     updatedAt: new Date("2025-01-24").toISOString(),
-    source: ""
   },
 
   {
@@ -91,10 +85,8 @@ df = df.withColumn(
 df = df.dropna(subset=["customer_id", "order_date"])`,
     description: "Common patterns for handling null values in PySpark",
     tags: ["data-quality", "nulls", "cleaning"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-15").toISOString(),
     updatedAt: new Date("2025-01-25").toISOString(),
-    source: ""
   },
 
   {
@@ -116,10 +108,8 @@ df.write.format("delta")\\
     .save("/path/to/delta/table")`,
     description: "Write Delta tables with efficient partitioning strategy",
     tags: ["delta", "performance", "partitioning"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-16").toISOString(),
     updatedAt: new Date("2025-01-26").toISOString(),
-    source: ""
   },
 
   {
@@ -144,10 +134,8 @@ df_with_pos = df.select(
 )`,
     description: "Transform array columns into individual rows",
     tags: ["transformation", "array", "explode"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-17").toISOString(),
     updatedAt: new Date("2025-01-27").toISOString(),
-    source: ""
   },
 
   {
@@ -174,10 +162,8 @@ df.unpersist()
 # MEMORY_ONLY_SER, MEMORY_AND_DISK_SER`,
     description: "Optimize performance with caching and persistence strategies",
     tags: ["performance", "caching", "optimization"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-18").toISOString(),
     updatedAt: new Date("2025-01-28").toISOString(),
-    source: ""
   },
 
   {
@@ -198,10 +184,8 @@ df = df.coalesce(10)
 print(f"Partitions: {df.rdd.getNumPartitions()}")`,
     description: "Optimize data distribution across partitions",
     tags: ["performance", "partitioning", "tuning"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-19").toISOString(),
     updatedAt: new Date("2025-01-29").toISOString(),
-    source: ""
   },
 
   {
@@ -226,10 +210,8 @@ def categorize_age(age: int) -> str:
 df = df.withColumn("age_category", categorize_age(col("age")))`,
     description: "Create user-defined functions with proper type hints",
     tags: ["udf", "function", "transformation"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-20").toISOString(),
     updatedAt: new Date("2025-01-30").toISOString(),
-    source: ""
   },
 
   {
@@ -254,10 +236,8 @@ df = df.withColumn("parsed", from_json(col("json_data"), schema))
 df = df.select("id", "parsed.*")`,
     description: "Parse and extract data from JSON columns",
     tags: ["json", "parsing", "schema"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-21").toISOString(),
     updatedAt: new Date("2025-01-31").toISOString(),
-    source: ""
   },
 
   // ===== SQL SNIPPETS (12) =====
@@ -310,14 +290,10 @@ INSERT INTO orders VALUES
       "SELECT * in the CTE also returns the helper column rn; list the columns you need in the outer SELECT.",
       "To delete the duplicates rather than just read past them, select the rows where rn > 1 and delete them by primary key."
     ],
-    compatibility: ["PostgreSQL", "MySQL 8+", "SQLite 3.25+", "SQL Server", "Snowflake", "BigQuery", "DuckDB", "Spark SQL"],
+    expectedCompatibility: ["PostgreSQL", "MySQL 8+", "SQLite 3.25+", "SQL Server", "Snowflake", "BigQuery", "DuckDB", "Spark SQL"],
     tags: ["deduplication", "window", "data-quality"],
-    status: "verified",
-    verified: { engine: "SQLite 3.53", date: "2026-12-08" },
-    author: "Chris M.",
     createdAt: new Date("2025-01-11").toISOString(),
     updatedAt: new Date("2026-12-08").toISOString(),
-    source: ""
   },
 
   {
@@ -336,10 +312,8 @@ FROM orders
 ORDER BY order_date;`,
     description: "Calculate cumulative sum ordered by date",
     tags: ["window", "aggregation", "analytics"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-13").toISOString(),
     updatedAt: new Date("2025-01-23").toISOString(),
-    source: ""
   },
 
   {
@@ -367,10 +341,8 @@ PIVOT (
 ) AS pivot_table;`,
     description: "Transform rows into columns for reporting",
     tags: ["pivot", "transformation", "reporting"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-15").toISOString(),
     updatedAt: new Date("2025-01-25").toISOString(),
-    source: ""
   },
 
   {
@@ -404,10 +376,8 @@ SELECT * FROM employee_hierarchy
 ORDER BY level, name;`,
     description: "Query hierarchical data like org charts or category trees",
     tags: ["cte", "recursive", "hierarchy"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-17").toISOString(),
     updatedAt: new Date("2025-01-27").toISOString(),
-    source: ""
   },
 
   {
@@ -425,10 +395,8 @@ FROM orders
 ORDER BY order_date;`,
     description: "Access previous and next rows for comparisons",
     tags: ["window", "lag", "lead", "analytics"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-19").toISOString(),
     updatedAt: new Date("2025-01-29").toISOString(),
-    source: ""
   },
 
   {
@@ -451,10 +419,8 @@ delta_table.optimize().executeZOrderBy("customer_id", "order_date")
 delta_table.vacuum(168)  # 7 days in hours`,
     description: "Optimize Delta Lake tables for better query performance",
     tags: ["delta", "optimization", "z-order"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-21").toISOString(),
     updatedAt: new Date("2025-01-31").toISOString(),
-    source: ""
   },
 
   {
@@ -484,10 +450,8 @@ df_excel = spark.read.format("excel")\\
     .load("path/to/file.xlsx")`,
     description: "Common patterns for reading different file formats",
     tags: ["read", "io", "formats"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-22").toISOString(),
     updatedAt: new Date("2025-02-01").toISOString(),
-    source: ""
   },
 
   {
@@ -512,10 +476,8 @@ for old, new in rename_dict.items():
     df = df.withColumnRenamed(old, new)`,
     description: "Dynamically rename columns in PySpark DataFrames",
     tags: ["transformation", "columns", "rename"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-23").toISOString(),
     updatedAt: new Date("2025-02-02").toISOString(),
-    source: ""
   },
 
   {
@@ -542,10 +504,8 @@ df.stat.cov("column1", "column2")
 df.stat.approxQuantile("age", [0.25, 0.5, 0.75], 0.01)`,
     description: "Sampling and statistical analysis in PySpark",
     tags: ["statistics", "sampling", "analytics"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-24").toISOString(),
     updatedAt: new Date("2025-02-03").toISOString(),
-    source: ""
   },
 
   {
@@ -563,10 +523,8 @@ df.groupBy("category").agg(
 )`,
     description: "Perform conditional aggregations in group by operations",
     tags: ["aggregation", "conditional", "groupby"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-25").toISOString(),
     updatedAt: new Date("2025-02-04").toISOString(),
-    source: ""
   },
 
   // ===== MORE SQL SNIPPETS =====
@@ -591,10 +549,8 @@ SELECT DATE_ADD('2024-01-01', INTERVAL day_offset DAY) as date
 FROM UNNEST(GENERATE_ARRAY(0, 364)) as day_offset;`,
     description: "Generate a series of dates for calendar tables",
     tags: ["date", "calendar", "series"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-26").toISOString(),
     updatedAt: new Date("2025-02-05").toISOString(),
-    source: ""
   },
 
   {
@@ -613,10 +569,8 @@ FROM customer_revenue
 ORDER BY revenue DESC;`,
     description: "Calculate percentiles and distribution metrics",
     tags: ["window", "percentile", "analytics"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-27").toISOString(),
     updatedAt: new Date("2025-02-06").toISOString(),
-    source: ""
   },
 
   {
@@ -641,10 +595,8 @@ SELECT * FROM gaps
 WHERE gap_end IS NOT NULL;`,
     description: "Identify missing values in sequential data",
     tags: ["data-quality", "gaps", "sequence"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-28").toISOString(),
     updatedAt: new Date("2025-02-07").toISOString(),
-    source: ""
   },
 
   {
@@ -679,10 +631,8 @@ VALUES (
 );`,
     description: "Implement SCD Type 2 for dimension tables",
     tags: ["scd", "dimension", "data-warehouse"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-29").toISOString(),
     updatedAt: new Date("2025-02-08").toISOString(),
-    source: ""
   },
 
   {
@@ -709,10 +659,8 @@ UNPIVOT (
 ) as unpvt;`,
     description: "Transform columns into rows (unpivot/melt operation)",
     tags: ["transformation", "unpivot", "reshape"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-30").toISOString(),
     updatedAt: new Date("2025-02-09").toISOString(),
-    source: ""
   },
 
   // ===== PYTHON SNIPPETS (10) =====
@@ -751,10 +699,8 @@ def api_call():
     pass`,
     description: "Automatically retry failed operations with exponential backoff",
     tags: ["decorator", "retry", "error-handling"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-12").toISOString(),
     updatedAt: new Date("2025-01-22").toISOString(),
-    source: ""
   },
 
   {
@@ -791,10 +737,8 @@ order = Order(
 )`,
     description: "Use dataclasses for clean data structures with validation",
     tags: ["dataclass", "validation", "typing"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-14").toISOString(),
     updatedAt: new Date("2025-01-24").toISOString(),
-    source: ""
   },
 
   // ===== DBT SNIPPETS (8) =====
@@ -819,10 +763,8 @@ SELECT * FROM {{ ref('staging_orders') }}
 {% endif %}`,
     description: "Efficient incremental model that only processes new data",
     tags: ["incremental", "performance", "materialization"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-13").toISOString(),
     updatedAt: new Date("2025-01-23").toISOString(),
-    source: ""
   },
 
   {
@@ -862,10 +804,8 @@ models:
               expression: ">= 0"`,
     description: "Common data quality tests for validating models",
     tags: ["testing", "data-quality", "validation"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-16").toISOString(),
     updatedAt: new Date("2025-01-26").toISOString(),
-    source: ""
   },
 
   // ===== KAFKA SNIPPETS (5) =====
@@ -906,10 +846,8 @@ logger = setup_logger('pipeline', 'pipeline.log')
 logger.info("Pipeline started")`,
     description: "Production-ready logging setup for data pipelines",
     tags: ["logging", "monitoring", "best-practices"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-17").toISOString(),
     updatedAt: new Date("2025-01-27").toISOString(),
-    source: ""
   },
 
   {
@@ -939,10 +877,8 @@ DATA_DIR = Path(os.getenv("DATA_DIR", "/data"))
 DATA_DIR.mkdir(parents=True, exist_ok=True)`,
     description: "Manage environment variables and secrets securely",
     tags: ["config", "security", "environment"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-18").toISOString(),
     updatedAt: new Date("2025-01-28").toISOString(),
-    source: ""
   },
 
   {
@@ -975,10 +911,8 @@ with ThreadPoolExecutor(max_workers=5) as executor:
             print(f"Error processing {filename}: {e}")`,
     description: "Process multiple files in parallel for faster pipelines",
     tags: ["parallel", "performance", "threading"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-19").toISOString(),
     updatedAt: new Date("2025-01-29").toISOString(),
-    source: ""
   },
 
   {
@@ -1025,10 +959,8 @@ except ValueError as e:
     print(f"Validation error: {e}")`,
     description: "Validate data schemas with automatic type checking",
     tags: ["validation", "pydantic", "data-quality"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-20").toISOString(),
     updatedAt: new Date("2025-01-30").toISOString(),
-    source: ""
   },
 
   {
@@ -1064,10 +996,8 @@ eastern = pytz.timezone('US/Eastern')
 dt_eastern = utc_now.astimezone(eastern)`,
     description: "Common date and time operations for data engineering",
     tags: ["datetime", "timezone", "utilities"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-21").toISOString(),
     updatedAt: new Date("2025-01-31").toISOString(),
-    source: ""
   },
 
   {
@@ -1105,10 +1035,8 @@ with get_db_connection('localhost', 'mydb', 'user', 'pass') as conn:
     results = cursor.fetchall()`,
     description: "Safe database connection handling with context managers",
     tags: ["database", "context-manager", "best-practices"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-22").toISOString(),
     updatedAt: new Date("2025-02-01").toISOString(),
-    source: ""
   },
 
   {
@@ -1145,10 +1073,8 @@ json_str = json.dumps(data, cls=DateTimeEncoder)
 parsed = json.loads(json_str)`,
     description: "Handle JSON data with custom encoders and formatting",
     tags: ["json", "serialization", "io"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-23").toISOString(),
     updatedAt: new Date("2025-02-02").toISOString(),
-    source: ""
   },
 
   {
@@ -1182,10 +1108,8 @@ report = profile_dataframe(df)
 print(json.dumps(report, indent=2))`,
     description: "Generate data quality profile for pandas DataFrames",
     tags: ["pandas", "data-quality", "profiling"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-24").toISOString(),
     updatedAt: new Date("2025-02-03").toISOString(),
-    source: ""
   },
 
   // ===== MORE DBT SNIPPETS =====
@@ -1210,10 +1134,8 @@ SELECT
 FROM {{ ref('source_table') }}`,
     description: "Dynamically select columns excluding sensitive fields",
     tags: ["macro", "security", "dynamic"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-25").toISOString(),
     updatedAt: new Date("2025-02-04").toISOString(),
-    source: ""
   },
 
   {
@@ -1244,10 +1166,8 @@ FROM {{ ref('staging_orders') }}
 {% endif %}`,
     description: "Generate deterministic surrogate keys from multiple columns",
     tags: ["surrogate-key", "incremental", "dbt-utils"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-26").toISOString(),
     updatedAt: new Date("2025-02-05").toISOString(),
-    source: ""
   },
 
   {
@@ -1275,10 +1195,8 @@ models:
           - valid_email`,
     description: "Create custom reusable test for email validation",
     tags: ["testing", "custom", "validation"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-27").toISOString(),
     updatedAt: new Date("2025-02-06").toISOString(),
-    source: ""
   },
 
   {
@@ -1305,10 +1223,8 @@ SELECT * FROM {{ source('staging', 'customers') }}
 {# This creates dbt_valid_from, dbt_valid_to, dbt_scd_id columns #}`,
     description: "Track slowly changing dimensions with dbt snapshots",
     tags: ["snapshot", "scd", "history"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-28").toISOString(),
     updatedAt: new Date("2025-02-07").toISOString(),
-    source: ""
   },
 
   {
@@ -1340,10 +1256,8 @@ SELECT * FROM {{ source('staging', 'customers') }}
 {% endfor %}`,
     description: "Dynamically union multiple source tables",
     tags: ["union", "dynamic", "multi-source"],
-    author: "Chris M.",
     createdAt: new Date("2025-01-29").toISOString(),
     updatedAt: new Date("2025-02-08").toISOString(),
-    source: ""
   },
 
   // ===== AIRFLOW DAG SNIPPETS =====
@@ -1376,10 +1290,8 @@ X_val, X_test, y_val, y_test = train_test_split(X_temp, y_temp, test_size=0.5, r
 print(f"Train: {len(X_train)}, Val: {len(X_val)}, Test: {len(X_test)}")`,
     description: "Split data into train/validation/test sets with proper stratification",
     tags: ["sklearn", "ml", "preprocessing"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-05").toISOString(),
     updatedAt: new Date("2025-02-15").toISOString(),
-    source: ""
   },
 
   {
@@ -1408,10 +1320,8 @@ score = pipeline.score(X_test, y_test)
 print(f"Accuracy: {score:.3f}")`,
     description: "Create ML pipeline with preprocessing steps and model",
     tags: ["sklearn", "pipeline", "preprocessing"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-06").toISOString(),
     updatedAt: new Date("2025-02-16").toISOString(),
-    source: ""
   },
 
   {
@@ -1438,10 +1348,8 @@ for metric in scoring:
     print(f"{metric}: {scores.mean():.3f} (+/- {scores.std():.3f})")`,
     description: "Evaluate model performance using k-fold cross-validation",
     tags: ["sklearn", "evaluation", "cross-validation"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-07").toISOString(),
     updatedAt: new Date("2025-02-17").toISOString(),
-    source: ""
   },
 
   {
@@ -1472,10 +1380,8 @@ df['price_per_sqft'] = df['price'] / df['square_feet']
 df = pd.get_dummies(df, columns=['category'], prefix='cat')`,
     description: "Common feature engineering patterns for ML",
     tags: ["pandas", "feature-engineering", "preprocessing"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-08").toISOString(),
     updatedAt: new Date("2025-02-18").toISOString(),
-    source: ""
   },
 
   {
@@ -1508,10 +1414,8 @@ sampling_pipeline.fit(X_train, y_train)
 model = RandomForestClassifier(class_weight='balanced')`,
     description: "Handle imbalanced datasets with SMOTE and sampling strategies",
     tags: ["imbalanced", "smote", "classification"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-09").toISOString(),
     updatedAt: new Date("2025-02-19").toISOString(),
-    source: ""
   },
 
   {
@@ -1549,10 +1453,8 @@ random_search = RandomizedSearchCV(model, param_dist, n_iter=20, cv=5, n_jobs=-1
 random_search.fit(X_train, y_train)`,
     description: "Find optimal hyperparameters using grid or random search",
     tags: ["sklearn", "hyperparameter", "tuning"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-10").toISOString(),
     updatedAt: new Date("2025-02-20").toISOString(),
-    source: ""
   },
 
   {
@@ -1588,10 +1490,8 @@ loaded_model = joblib.load('model.joblib')
 predictions = loaded_model.predict(X_test)`,
     description: "Save and load trained ML models with metadata",
     tags: ["model-persistence", "joblib", "mlops"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-11").toISOString(),
     updatedAt: new Date("2025-02-21").toISOString(),
-    source: ""
   },
 
   {
@@ -1626,10 +1526,8 @@ print(f"Recall: {recall_score(y_test, y_pred, average='weighted'):.3f}")
 print(f"F1: {f1_score(y_test, y_pred, average='weighted'):.3f}")`,
     description: "Evaluate classification models with confusion matrix and metrics",
     tags: ["evaluation", "metrics", "classification"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-12").toISOString(),
     updatedAt: new Date("2025-02-22").toISOString(),
-    source: ""
   },
 
   {
@@ -1664,10 +1562,8 @@ plt.tight_layout()
 plt.show()`,
     description: "Analyze and visualize feature importance from tree-based models",
     tags: ["feature-importance", "interpretation", "visualization"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-13").toISOString(),
     updatedAt: new Date("2025-02-23").toISOString(),
-    source: ""
   },
 
   {
@@ -1706,10 +1602,8 @@ print(f"Duplicates: {df.duplicated().sum()}")
 print(f"Memory: {df.memory_usage(deep=True).sum() / 1024**2:.2f} MB")`,
     description: "Automated exploratory data analysis with pandas profiling",
     tags: ["eda", "profiling", "pandas"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-14").toISOString(),
     updatedAt: new Date("2025-02-24").toISOString(),
-    source: ""
   },
 
   // ===== LANGCHAIN / RAG SNIPPETS (10) =====
@@ -1751,10 +1645,8 @@ response = qa_chain.run("What is the main topic?")
 print(response)`,
     description: "Complete RAG pipeline with LangChain for question answering",
     tags: ["langchain", "rag", "retrieval"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-15").toISOString(),
     updatedAt: new Date("2025-02-25").toISOString(),
-    source: ""
   },
 
   {
@@ -1792,10 +1684,8 @@ all_docs = pdf_docs + csv_docs + web_docs + md_docs
 print(f"Loaded {len(all_docs)} documents")`,
     description: "Load documents from various sources (PDF, CSV, web, markdown)",
     tags: ["langchain", "document-loading", "rag"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-16").toISOString(),
     updatedAt: new Date("2025-02-26").toISOString(),
-    source: ""
   },
 
   {
@@ -1839,10 +1729,8 @@ for i, chunk in enumerate(chunks):
 print(f"Created {len(chunks)} chunks")`,
     description: "Advanced text splitting strategies for RAG",
     tags: ["langchain", "text-splitting", "chunking"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-17").toISOString(),
     updatedAt: new Date("2025-02-27").toISOString(),
-    source: ""
   },
 
   {
@@ -1883,10 +1771,8 @@ for doc in response2['source_documents']:
     print(f"Source: {doc.metadata['source']}")`,
     description: "Build conversational RAG system with memory",
     tags: ["langchain", "conversational", "memory"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-18").toISOString(),
     updatedAt: new Date("2025-02-28").toISOString(),
-    source: ""
   },
 
   {
@@ -1936,10 +1822,8 @@ Q: {question}
 A:"""`,
     description: "Create reusable prompt templates for LLM applications",
     tags: ["langchain", "prompts", "templates"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-19").toISOString(),
     updatedAt: new Date("2025-03-01").toISOString(),
-    source: ""
   },
 
   {
@@ -1981,10 +1865,8 @@ result = agent.run("What is the current stock price of AAPL and calculate 10% in
 print(result)`,
     description: "Create LangChain agents that can use multiple tools",
     tags: ["langchain", "agents", "tools"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-20").toISOString(),
     updatedAt: new Date("2025-03-02").toISOString(),
-    source: ""
   },
 
   {
@@ -2022,10 +1904,8 @@ texts = ["text 1", "text 2", "text 3"]
 batch_vectors = openai_embeddings.embed_documents(texts)`,
     description: "Compare different embedding providers for RAG",
     tags: ["embeddings", "langchain", "rag"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-21").toISOString(),
     updatedAt: new Date("2025-03-03").toISOString(),
-    source: ""
   },
 
   {
@@ -2071,10 +1951,8 @@ results = vectorstore.similarity_search(
 )`,
     description: "Advanced retrieval with metadata filtering in vector stores",
     tags: ["retrieval", "metadata", "filtering"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-22").toISOString(),
     updatedAt: new Date("2025-03-04").toISOString(),
-    source: ""
   },
 
   {
@@ -2117,10 +1995,8 @@ parsed = parser.parse(output)
 print(parsed.name, parsed.age, parsed.occupation)`,
     description: "Parse LLM outputs into structured data formats",
     tags: ["langchain", "parsing", "structured-output"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-23").toISOString(),
     updatedAt: new Date("2025-03-05").toISOString(),
-    source: ""
   },
 
   {
@@ -2158,10 +2034,8 @@ class ChunkCollector(StreamingStdOutCallbackHandler):
 chain.run(topic="machine learning", callbacks=[ChunkCollector()])`,
     description: "Stream LLM responses for better user experience",
     tags: ["langchain", "streaming", "callbacks"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-24").toISOString(),
     updatedAt: new Date("2025-03-06").toISOString(),
-    source: ""
   },
 
   // ===== OPENAI / GENAI SNIPPETS (8) =====
@@ -2206,10 +2080,8 @@ if response.choices[0].message.get("function_call"):
     print(f"Args: {function_args}")`,
     description: "Use OpenAI GPT-4 with function calling for structured outputs",
     tags: ["openai", "gpt4", "function-calling"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-25").toISOString(),
     updatedAt: new Date("2025-03-07").toISOString(),
-    source: ""
   },
 
   {
@@ -2252,10 +2124,8 @@ for doc, score in ranked:
     print(f"{score:.3f}: {doc}")`,
     description: "Generate and use OpenAI embeddings for semantic search",
     tags: ["openai", "embeddings", "semantic-search"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-26").toISOString(),
     updatedAt: new Date("2025-03-08").toISOString(),
-    source: ""
   },
 
   {
@@ -2305,10 +2175,8 @@ response = openai.ChatCompletion.create(
 )`,
     description: "Use OpenAI Chat API with system prompts and conversation history",
     tags: ["openai", "chat", "system-prompt"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-27").toISOString(),
     updatedAt: new Date("2025-03-09").toISOString(),
-    source: ""
   },
 
   {
@@ -2348,10 +2216,8 @@ except Exception as e:
     print(f"Error during streaming: {e}")`,
     description: "Stream OpenAI responses for real-time user experience",
     tags: ["openai", "streaming", "real-time"],
-    author: "Chris M.",
     createdAt: new Date("2025-02-28").toISOString(),
     updatedAt: new Date("2025-03-10").toISOString(),
-    source: ""
   },
 
   {
@@ -2405,10 +2271,8 @@ Provide a detailed critique focusing on scalability and reliability.
 """`,
     description: "Effective prompt engineering techniques for better LLM outputs",
     tags: ["prompt-engineering", "best-practices", "llm"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-01").toISOString(),
     updatedAt: new Date("2025-03-11").toISOString(),
-    source: ""
   },
 
   {
@@ -2450,10 +2314,8 @@ cost = estimate_cost(prompt, max_tokens=1000)
 print(f"Estimated cost: \${cost['total_cost']:.4f}")`,
     description: "Count tokens and estimate OpenAI API costs before making requests",
     tags: ["openai", "tokens", "cost-estimation"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-02").toISOString(),
     updatedAt: new Date("2025-03-12").toISOString(),
-    source: ""
   },
 
   {
@@ -2500,10 +2362,8 @@ def call_with_backoff(messages, max_retries=3):
             time.sleep(wait_time)`,
     description: "Implement robust retry logic for OpenAI API calls",
     tags: ["openai", "retry", "error-handling"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-03").toISOString(),
     updatedAt: new Date("2025-03-13").toISOString(),
-    source: ""
   },
 
   {
@@ -2548,10 +2408,8 @@ print(json.dumps(result, indent=2))
 # }`,
     description: "Use OpenAI JSON mode for guaranteed structured outputs",
     tags: ["openai", "json", "structured-output"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-04").toISOString(),
     updatedAt: new Date("2025-03-14").toISOString(),
-    source: ""
   },
 
   // ===== VECTOR DATABASE SNIPPETS (6) =====
@@ -2600,10 +2458,8 @@ for match in results.matches:
     print(f"Score: {match.score}, Text: {match.metadata['text']}")`,
     description: "Set up and use Pinecone vector database for embeddings",
     tags: ["pinecone", "vector-db", "embeddings"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-05").toISOString(),
     updatedAt: new Date("2025-03-15").toISOString(),
-    source: ""
   },
 
   {
@@ -2651,10 +2507,8 @@ collection.update(
 collection.delete(ids=["id2"])`,
     description: "Use ChromaDB for local vector storage with persistence",
     tags: ["chromadb", "vector-db", "local"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-06").toISOString(),
     updatedAt: new Date("2025-03-16").toISOString(),
-    source: ""
   },
 
   {
@@ -2697,10 +2551,8 @@ index_ivf.nprobe = 10
 distances, indices = index_ivf.search(query, k)`,
     description: "Fast similarity search with FAISS vector index",
     tags: ["faiss", "vector-search", "similarity"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-07").toISOString(),
     updatedAt: new Date("2025-03-17").toISOString(),
-    source: ""
   },
 
   {
@@ -2752,10 +2604,8 @@ result = client.query.get(
 ).do()`,
     description: "Use Weaviate vector database with semantic search",
     tags: ["weaviate", "vector-db", "semantic-search"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-08").toISOString(),
     updatedAt: new Date("2025-03-18").toISOString(),
-    source: ""
   },
 
   {
@@ -2804,10 +2654,8 @@ for point in search_result:
     print(f"Score: {point.score}, Text: {point.payload['text']}")`,
     description: "Use Qdrant for fast vector similarity search",
     tags: ["qdrant", "vector-search", "similarity"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-09").toISOString(),
     updatedAt: new Date("2025-03-19").toISOString(),
-    source: ""
   },
 
   {
@@ -2846,10 +2694,8 @@ print(f"Manhattan Distance: {manhattan:.4f}")
 # - Manhattan: Robust to outliers`,
     description: "Compare different vector similarity metrics for search",
     tags: ["similarity", "metrics", "vector-search"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-10").toISOString(),
     updatedAt: new Date("2025-03-20").toISOString(),
-    source: ""
   },
 
   // ===== DATA QUALITY SNIPPETS (6) =====
@@ -2890,10 +2736,8 @@ print(f"Validation success: {results.success}")
 print(f"Failed expectations: {len([r for r in results.results if not r.success])}")`,
     description: "Validate data quality with Great Expectations framework",
     tags: ["great-expectations", "data-quality", "validation"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-11").toISOString(),
     updatedAt: new Date("2025-03-21").toISOString(),
-    source: ""
   },
 
   {
@@ -2947,10 +2791,8 @@ quality_report = data_quality_report(df)
 print(quality_report)`,
     description: "Generate comprehensive data quality report with pandas",
     tags: ["pandas", "data-quality", "validation"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-12").toISOString(),
     updatedAt: new Date("2025-03-22").toISOString(),
-    source: ""
   },
 
   {
@@ -2996,10 +2838,8 @@ print(f"Missing cells: {profile.description_set['table']['n_cells_missing']}")
 print(f"Duplicate rows: {profile.description_set['table']['n_duplicates']}")`,
     description: "Generate automated data profiling reports",
     tags: ["profiling", "eda", "data-quality"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-13").toISOString(),
     updatedAt: new Date("2025-03-23").toISOString(),
-    source: ""
   },
 
   {
@@ -3043,10 +2883,8 @@ except pa.errors.SchemaErrors as err:
     print(err.failure_cases)`,
     description: "Enforce data schemas and validate DataFrames with Pandera",
     tags: ["pandera", "schema", "validation"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-14").toISOString(),
     updatedAt: new Date("2025-03-24").toISOString(),
-    source: ""
   },
 
   {
@@ -3102,10 +2940,8 @@ report = monitor.check_data_quality(df, "sales_data")
 print(json.dumps(report, indent=2))`,
     description: "Monitor data quality metrics over time",
     tags: ["monitoring", "data-quality", "metrics"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-15").toISOString(),
     updatedAt: new Date("2025-03-25").toISOString(),
-    source: ""
   },
 
   {
@@ -3159,10 +2995,8 @@ plt.title("Amount Distribution with Outliers")
 plt.show()`,
     description: "Detect anomalies and outliers in data using multiple methods",
     tags: ["anomaly-detection", "outliers", "data-quality"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-16").toISOString(),
     updatedAt: new Date("2025-03-26").toISOString(),
-    source: ""
   },
 
   // ===== FEATURE ENGINEERING SNIPPETS (5) =====
@@ -3211,10 +3045,8 @@ full_pipeline.fit(X_train, y_train)
 predictions = full_pipeline.predict(X_test)`,
     description: "Create feature engineering pipeline with sklearn transformers",
     tags: ["sklearn", "pipeline", "feature-engineering"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-22").toISOString(),
     updatedAt: new Date("2025-04-01").toISOString(),
-    source: ""
   },
 
   {
@@ -3267,10 +3099,8 @@ train_df['city_encoded'] = train_encoded
 test_df['city_encoded'] = test_encoded`,
     description: "Implement target encoding with cross-validation for high-cardinality features",
     tags: ["feature-engineering", "encoding", "categorical"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-23").toISOString(),
     updatedAt: new Date("2025-04-02").toISOString(),
-    source: ""
   },
 
   {
@@ -3317,10 +3147,8 @@ def create_time_features(df, date_column):
 df = create_time_features(df, 'transaction_date')`,
     description: "Extract comprehensive time-based features including cyclical encodings",
     tags: ["feature-engineering", "time-series", "datetime"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-24").toISOString(),
     updatedAt: new Date("2025-04-03").toISOString(),
-    source: ""
   },
 
   {
@@ -3379,10 +3207,8 @@ customer_df = create_aggregate_features(
 )`,
     description: "Create aggregate features from related tables for entity-level predictions",
     tags: ["feature-engineering", "aggregation", "joins"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-25").toISOString(),
     updatedAt: new Date("2025-04-04").toISOString(),
-    source: ""
   },
 
   {
@@ -3430,10 +3256,8 @@ feature_scores = pd.DataFrame({
 print(feature_scores.head(10))`,
     description: "Compare multiple feature selection methods (statistical, MI, RFE, model-based)",
     tags: ["feature-selection", "sklearn", "dimensionality-reduction"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-26").toISOString(),
     updatedAt: new Date("2025-04-05").toISOString(),
-    source: ""
   },
 
   // ===== MLOPS SNIPPETS (5) =====
@@ -3482,10 +3306,8 @@ with mlflow.start_run(run_name="random-forest-v1"):
 print(f"Run ID: {mlflow.active_run().info.run_id}")`,
     description: "Track ML experiments with MLflow for reproducibility",
     tags: ["mlflow", "mlops", "experiment-tracking"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-17").toISOString(),
     updatedAt: new Date("2025-03-27").toISOString(),
-    source: ""
   },
 
   {
@@ -3535,10 +3357,8 @@ async def health():
 #   -d '{"features": [1.0, 2.0, 3.0]}'`,
     description: "Deploy ML model as REST API with FastAPI",
     tags: ["fastapi", "deployment", "mlops"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-18").toISOString(),
     updatedAt: new Date("2025-03-28").toISOString(),
-    source: ""
   },
 
   {
@@ -3589,10 +3409,8 @@ production_model = mlflow.pyfunc.load_model(
 predictions = production_model.predict(X_test)`,
     description: "Manage model versions and lifecycle with MLflow Model Registry",
     tags: ["mlflow", "model-registry", "versioning"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-19").toISOString(),
     updatedAt: new Date("2025-03-29").toISOString(),
-    source: ""
   },
 
   {
@@ -3656,10 +3474,8 @@ monitor.log_prediction([1, 2, 3], prediction=1, actual=1)
 drift_report = monitor.check_drift()`,
     description: "Monitor deployed model performance and detect drift",
     tags: ["monitoring", "drift-detection", "mlops"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-20").toISOString(),
     updatedAt: new Date("2025-03-30").toISOString(),
-    source: ""
   },
 
   {
@@ -3704,10 +3520,8 @@ CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
 # Test: curl http://localhost:8000/health`,
     description: "Containerize ML model with Docker for deployment",
     tags: ["docker", "containerization", "deployment"],
-    author: "Chris M.",
     createdAt: new Date("2025-03-21").toISOString(),
     updatedAt: new Date("2025-03-31").toISOString(),
-    source: ""
   },
 
   // ===== KAFKA SNIPPETS (2) =====
@@ -3755,10 +3569,8 @@ producer.flush()
 producer.close()`,
     description: "Kafka producer with proper error handling and acknowledgments",
     tags: ["kafka", "producer", "streaming"],
-    author: "Chris M.",
     createdAt: new Date("2024-11-15").toISOString(),
     updatedAt: new Date("2024-11-20").toISOString(),
-    source: ""
   },
 
   {
@@ -3806,10 +3618,8 @@ finally:
     consumer.close()`,
     description: "Kafka consumer with manual offset commit for reliable processing",
     tags: ["kafka", "consumer", "streaming"],
-    author: "Chris M.",
     createdAt: new Date("2024-11-16").toISOString(),
     updatedAt: new Date("2024-11-21").toISOString(),
-    source: ""
   },
 
   // ===== AIRFLOW SNIPPETS (3) =====
@@ -3871,10 +3681,8 @@ with DAG(
     extract_group >> transform_group >> load`,
     description: "Organize complex DAGs using TaskGroups for better readability",
     tags: ["airflow", "dag", "taskgroups"],
-    author: "Chris M.",
     createdAt: new Date("2024-11-17").toISOString(),
     updatedAt: new Date("2024-11-22").toISOString(),
-    source: ""
   },
 
   {
@@ -3920,10 +3728,8 @@ with DAG(
     wait_for_file >> process`,
     description: "Use FileSensor to wait for files before processing",
     tags: ["airflow", "sensor", "file-processing"],
-    author: "Chris M.",
     createdAt: new Date("2024-11-18").toISOString(),
     updatedAt: new Date("2024-11-23").toISOString(),
-    source: ""
   },
 
   {
@@ -3988,10 +3794,8 @@ with DAG(
     extract >> transform >> load`,
     description: "Share data between Airflow tasks using XCom",
     tags: ["airflow", "xcom", "data-passing"],
-    author: "Chris M.",
     createdAt: new Date("2024-11-19").toISOString(),
     updatedAt: new Date("2024-11-24").toISOString(),
-    source: ""
   },
 
   // ===== DATABRICKS SNIPPETS (3) =====
@@ -4029,10 +3833,8 @@ df_with_metadata = df.withColumn("ingestion_time", current_timestamp())
 # .trigger(processingTime='1 minute')`,
     description: "Use Databricks Autoloader for scalable incremental file ingestion",
     tags: ["databricks", "autoloader", "streaming"],
-    author: "Chris M.",
     createdAt: new Date("2024-11-20").toISOString(),
     updatedAt: new Date("2024-11-25").toISOString(),
-    source: ""
   },
 
   {
@@ -4069,10 +3871,8 @@ df = spark.sql(f"""
 # process_data(date=processing_date, env=environment)`,
     description: "Create interactive parameterized notebooks with Databricks widgets",
     tags: ["databricks", "widgets", "parameters"],
-    author: "Chris M.",
     createdAt: new Date("2024-11-21").toISOString(),
     updatedAt: new Date("2024-11-26").toISOString(),
-    source: ""
   },
 
   {
@@ -4120,10 +3920,8 @@ for secret in secrets:
     print(secret.key)`,
     description: "Securely manage credentials using Databricks Secrets",
     tags: ["databricks", "secrets", "security"],
-    author: "Chris M.",
     createdAt: new Date("2024-11-22").toISOString(),
     updatedAt: new Date("2024-11-27").toISOString(),
-    source: ""
   },
   {
     id: "pyspark-schema-enforcement-and-evolution",
@@ -4156,10 +3954,8 @@ if actual_schema != expected_schema:
     raise ValueError(f"Schema mismatch! Expected: {expected_schema}, Got: {actual_schema}")`,
     description: "Enforce schemas and handle schema evolution in PySpark",
     tags: ["pyspark", "schema", "data-quality"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-01").toISOString(),
     updatedAt: new Date("2025-04-10").toISOString(),
-    source: ""
   },
   {
     id: "pyspark-dynamic-partitioning-strategy",
@@ -4190,10 +3986,8 @@ partition_counts.show()
 df.repartition(100, "customer_id").write.partitionBy("date").parquet("output")`,
     description: "Implement dynamic partitioning strategies for optimized queries",
     tags: ["pyspark", "partitioning", "performance"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-02").toISOString(),
     updatedAt: new Date("2025-04-11").toISOString(),
-    source: ""
   },
   {
     id: "pyspark-memory-management",
@@ -4228,10 +4022,8 @@ spark.sparkContext.setCheckpointDir("hdfs://tmp/checkpoints")
 df.checkpoint()`,
     description: "Manage memory and optimize resource usage in PySpark",
     tags: ["pyspark", "memory", "performance"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-03").toISOString(),
     updatedAt: new Date("2025-04-12").toISOString(),
-    source: ""
   },
   {
     id: "pyspark-complex-nested-json-parsing",
@@ -4272,10 +4064,8 @@ df_exploded = df.select(
 df.withColumn("user_id", get_json_object(col("json_string"), "$.user.id"))`,
     description: "Parse complex nested JSON structures in PySpark",
     tags: ["pyspark", "json", "parsing"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-04").toISOString(),
     updatedAt: new Date("2025-04-13").toISOString(),
-    source: ""
   },
   {
     id: "pyspark-salting-for-data-skew",
@@ -4314,10 +4104,8 @@ df_joined = df_salted.join(df_small_salted, "salted_key")
 df_result = df_joined.drop("salt", "salted_key")`,
     description: "Handle data skew with salting technique for better performance",
     tags: ["pyspark", "performance", "skew"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-05").toISOString(),
     updatedAt: new Date("2025-04-14").toISOString(),
-    source: ""
   },
   {
     id: "pyspark-data-quality-checks",
@@ -4365,10 +4153,8 @@ report = data_quality_report(df, ["id", "name", "email"])
 print(report)`,
     description: "Implement comprehensive data quality checks in PySpark",
     tags: ["pyspark", "data-quality", "validation"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-06").toISOString(),
     updatedAt: new Date("2025-04-15").toISOString(),
-    source: ""
   },
   {
     id: "pyspark-incremental-processing-pattern",
@@ -4410,10 +4196,8 @@ spark.sql(f"""
 """)`,
     description: "Implement incremental data processing pattern for efficiency",
     tags: ["pyspark", "incremental", "delta"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-07").toISOString(),
     updatedAt: new Date("2025-04-16").toISOString(),
-    source: ""
   },
   {
     id: "pyspark-custom-aggregation-functions",
@@ -4452,10 +4236,8 @@ df.groupBy("user_id").agg(
 )`,
     description: "Create and use custom aggregation functions in PySpark",
     tags: ["pyspark", "aggregation", "udf"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-08").toISOString(),
     updatedAt: new Date("2025-04-17").toISOString(),
-    source: ""
   },
   {
     id: "pyspark-dataframe-to-pandas-conversion",
@@ -4492,10 +4274,8 @@ pandas_limited = spark_df.limit(10000).toPandas()
 spark_df_new = spark.createDataFrame(pandas_df)`,
     description: "Efficiently convert between PySpark and Pandas DataFrames",
     tags: ["pyspark", "pandas", "conversion"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-09").toISOString(),
     updatedAt: new Date("2025-04-18").toISOString(),
-    source: ""
   },
   {
     id: "pyspark-structured-streaming-watermarks",
@@ -4546,10 +4326,8 @@ query.lastProgress
 query.awaitTermination()`,
     description: "Handle late data with watermarks in Structured Streaming",
     tags: ["pyspark", "streaming", "watermark"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-10").toISOString(),
     updatedAt: new Date("2025-04-19").toISOString(),
-    source: ""
   },
   {
     id: "sql-advanced-window-functions",
@@ -4585,10 +4363,8 @@ SELECT
 FROM orders;`,
     description: "Advanced window function patterns for analytics",
     tags: ["sql", "window-functions", "analytics"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-11").toISOString(),
     updatedAt: new Date("2025-04-20").toISOString(),
-    source: ""
   },
   {
     id: "sql-efficient-pagination-keyset-method",
@@ -4627,10 +4403,8 @@ FROM page
 WHERE rn <= 20;`,
     description: "Implement efficient pagination for large datasets",
     tags: ["sql", "pagination", "performance"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-12").toISOString(),
     updatedAt: new Date("2025-04-21").toISOString(),
-    source: ""
   },
   {
     id: "sql-complex-json-queries-postgresql",
@@ -4676,10 +4450,8 @@ FROM users u
 CROSS JOIN LATERAL jsonb_array_elements(u.data->'orders') as o;`,
     description: "Query and manipulate JSON data in SQL",
     tags: ["sql", "json", "postgresql"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-13").toISOString(),
     updatedAt: new Date("2025-04-22").toISOString(),
-    source: ""
   },
   {
     id: "sql-index-optimization-strategies",
@@ -4728,10 +4500,8 @@ WHERE customer_id = 123
 ORDER BY order_date DESC;`,
     description: "Create and optimize indexes for better query performance",
     tags: ["sql", "indexes", "performance"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-14").toISOString(),
     updatedAt: new Date("2025-04-23").toISOString(),
-    source: ""
   },
   {
     id: "sql-upsert-patterns-merge-on-conflict",
@@ -4779,10 +4549,8 @@ DO UPDATE SET
     stock = EXCLUDED.stock;`,
     description: "Implement upsert operations (insert or update) efficiently",
     tags: ["sql", "upsert", "merge"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-15").toISOString(),
     updatedAt: new Date("2025-04-24").toISOString(),
-    source: ""
   },
   {
     id: "sql-data-sampling-techniques",
@@ -4828,10 +4596,8 @@ WITH RECURSIVE sample AS (
 SELECT * FROM sample;`,
     description: "Various sampling techniques for large datasets",
     tags: ["sql", "sampling", "performance"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-16").toISOString(),
     updatedAt: new Date("2025-04-25").toISOString(),
-    source: ""
   },
   {
     id: "sql-time-series-analytics",
@@ -4896,10 +4662,8 @@ SELECT
 FROM daily_metrics d, stats s;`,
     description: "Time-series analytics patterns for trend analysis",
     tags: ["sql", "time-series", "analytics"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-17").toISOString(),
     updatedAt: new Date("2025-04-26").toISOString(),
-    source: ""
   },
   {
     id: "sql-query-optimization-best-practices",
@@ -4945,10 +4709,8 @@ EXPLAIN (ANALYZE, BUFFERS)
 SELECT * FROM orders WHERE customer_id = 123;`,
     description: "Common SQL optimization patterns and anti-patterns",
     tags: ["sql", "optimization", "performance"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-18").toISOString(),
     updatedAt: new Date("2025-04-27").toISOString(),
-    source: ""
   },
   {
     id: "sql-cohort-retention-analysis",
@@ -4989,10 +4751,8 @@ JOIN cohort_size c ON m.cohort_month = c.cohort_month
 ORDER BY m.cohort_month, months_since_first;`,
     description: "Analyze user cohorts and retention over time",
     tags: ["sql", "cohort", "analytics"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-19").toISOString(),
     updatedAt: new Date("2025-04-28").toISOString(),
-    source: ""
   },
   {
     id: "sql-data-masking-for-privacy",
@@ -5042,10 +4802,8 @@ END;
 $$ LANGUAGE plpgsql;`,
     description: "Implement data masking strategies for sensitive information",
     tags: ["sql", "privacy", "security"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-20").toISOString(),
     updatedAt: new Date("2025-04-29").toISOString(),
-    source: ""
   },
   {
     id: "dbt-incremental-model-with-delete-logic",
@@ -5097,10 +4855,8 @@ INNER JOIN deleted_records d ON t.id = d.id
 {% endif %}`,
     description: "Incremental model that handles soft deletes properly",
     tags: ["dbt", "incremental", "delete"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-21").toISOString(),
     updatedAt: new Date("2025-04-30").toISOString(),
-    source: ""
   },
   {
     id: "dbt-dynamic-schema-based-on-environment",
@@ -5137,10 +4893,8 @@ models:
 SELECT * FROM {{ source('raw', 'data') }}`,
     description: "Dynamically set schemas and databases based on environment",
     tags: ["dbt", "schema", "environment"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-22").toISOString(),
     updatedAt: new Date("2025-05-01").toISOString(),
-    source: ""
   },
   {
     id: "dbt-generic-test-for-business-logic",
@@ -5202,10 +4956,8 @@ models:
               max_value: 0.5`,
     description: "Create reusable custom tests for business logic validation",
     tags: ["dbt", "testing", "generic-test"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-23").toISOString(),
     updatedAt: new Date("2025-05-02").toISOString(),
-    source: ""
   },
   {
     id: "dbt-macro-for-dynamic-column-pivoting",
@@ -5265,10 +5017,8 @@ FROM {{ ref('stg_orders') }}
 GROUP BY customer_id, order_date`,
     description: "Create dynamic pivot tables with macro",
     tags: ["dbt", "macro", "pivot"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-24").toISOString(),
     updatedAt: new Date("2025-05-03").toISOString(),
-    source: ""
   },
   {
     id: "dbt-slowly-changing-dimension-type-3",
@@ -5343,10 +5093,8 @@ FROM source_data
 {% endif %}`,
     description: "Implement SCD Type 3 to track current and previous values",
     tags: ["dbt", "scd", "dimension"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-25").toISOString(),
     updatedAt: new Date("2025-05-04").toISOString(),
-    source: ""
   },
   {
     id: "dbt-audit-columns-macro",
@@ -5395,10 +5143,8 @@ WHERE updated_at > (SELECT MAX(dbt_updated_at) FROM {{ this }})
 {% endif %}`,
     description: "Add standardized audit columns to all models",
     tags: ["dbt", "macro", "audit"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-26").toISOString(),
     updatedAt: new Date("2025-05-05").toISOString(),
-    source: ""
   },
   {
     id: "dbt-pre-post-hooks-for-data-quality",
@@ -5452,10 +5198,8 @@ models:
 }}`,
     description: "Use pre/post hooks for data quality checks and operations",
     tags: ["dbt", "hooks", "data-quality"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-27").toISOString(),
     updatedAt: new Date("2025-05-06").toISOString(),
-    source: ""
   },
   {
     id: "dbt-source-freshness-monitoring",
@@ -5521,10 +5265,8 @@ sources:
 {% endmacro %}`,
     description: "Monitor source data freshness and alert on stale data",
     tags: ["dbt", "freshness", "monitoring"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-28").toISOString(),
     updatedAt: new Date("2025-05-07").toISOString(),
-    source: ""
   },
   {
     id: "kafka-exactly-once-semantics-producer",
@@ -5570,10 +5312,8 @@ finally:
     producer.close()`,
     description: "Implement exactly-once semantics for guaranteed message delivery",
     tags: ["kafka", "exactly-once", "transactions"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-29").toISOString(),
     updatedAt: new Date("2025-05-08").toISOString(),
-    source: ""
   },
   {
     id: "kafka-consumer-with-manual-partition-assignment",
@@ -5630,10 +5370,8 @@ finally:
     consumer.close()`,
     description: "Manually assign partitions and control offset positioning",
     tags: ["kafka", "consumer", "partitions"],
-    author: "Chris M.",
     createdAt: new Date("2025-04-30").toISOString(),
     updatedAt: new Date("2025-05-09").toISOString(),
-    source: ""
   },
   {
     id: "kafka-schema-registry-integration-avro",
@@ -5701,10 +5439,8 @@ finally:
     consumer.close()`,
     description: "Use Schema Registry with Avro for schema evolution",
     tags: ["kafka", "avro", "schema-registry"],
-    author: "Chris M.",
     createdAt: new Date("2025-05-01").toISOString(),
     updatedAt: new Date("2025-05-10").toISOString(),
-    source: ""
   },
   {
     id: "kafka-streams-stateful-processing",
@@ -5763,10 +5499,8 @@ for message in consumer:
     producer.send('enriched-events', value=enriched)`,
     description: "Implement stateful stream processing with state stores",
     tags: ["kafka", "streams", "stateful"],
-    author: "Chris M.",
     createdAt: new Date("2025-05-02").toISOString(),
     updatedAt: new Date("2025-05-11").toISOString(),
-    source: ""
   },
   {
     id: "kafka-dead-letter-queue-pattern",
@@ -5841,10 +5575,8 @@ for dlq_message in dlq_consumer:
     # Alert or retry logic here`,
     description: "Implement dead letter queue pattern for failed messages",
     tags: ["kafka", "dlq", "error-handling"],
-    author: "Chris M.",
     createdAt: new Date("2025-05-03").toISOString(),
     updatedAt: new Date("2025-05-12").toISOString(),
-    source: ""
   },
   {
     id: "databricks-unity-catalog-table-management",
@@ -5888,10 +5620,8 @@ display(spark.sql("DESCRIBE EXTENDED prod_catalog.sales.orders"))
 spark.sql("ALTER TABLE prod_catalog.sales.orders SET TBLPROPERTIES ('delta.logRetentionDuration' = '365 days')")`,
     description: "Manage tables in Unity Catalog with proper governance",
     tags: ["databricks", "unity-catalog", "governance"],
-    author: "Chris M.",
     createdAt: new Date("2025-05-04").toISOString(),
     updatedAt: new Date("2025-05-13").toISOString(),
-    source: ""
   },
   {
     id: "databricks-optimize-and-vacuum-automation",
@@ -5941,10 +5671,8 @@ spark.sql("""
 """).display()`,
     description: "Automate Delta table optimization and maintenance",
     tags: ["databricks", "optimize", "delta"],
-    author: "Chris M.",
     createdAt: new Date("2025-05-05").toISOString(),
     updatedAt: new Date("2025-05-14").toISOString(),
-    source: ""
   },
   {
     id: "databricks-delta-live-tables-pipeline",
@@ -6003,10 +5731,8 @@ def daily_order_summary():
     )`,
     description: "Build medallion architecture with Delta Live Tables",
     tags: ["databricks", "dlt", "medallion"],
-    author: "Chris M.",
     createdAt: new Date("2025-05-06").toISOString(),
     updatedAt: new Date("2025-05-15").toISOString(),
-    source: ""
   },
   {
     id: "databricks-photon-acceleration-tips",
@@ -6056,10 +5782,8 @@ spark.sql("EXPLAIN COST SELECT * FROM table").show(truncate=False)
 # - String operations`,
     description: "Optimize queries to take advantage of Photon acceleration",
     tags: ["databricks", "photon", "performance"],
-    author: "Chris M.",
     createdAt: new Date("2025-05-07").toISOString(),
     updatedAt: new Date("2025-05-16").toISOString(),
-    source: ""
   },
   {
     id: "databricks-cluster-configuration-best-practices",
@@ -6114,10 +5838,8 @@ events = w.clusters.list_events(cluster_id=cluster_id)
 w.clusters.resize(cluster_id=cluster_id, num_workers=8)`,
     description: "Configure Databricks clusters for optimal performance",
     tags: ["databricks", "cluster", "configuration"],
-    author: "Chris M.",
     createdAt: new Date("2025-05-08").toISOString(),
     updatedAt: new Date("2025-05-17").toISOString(),
-    source: ""
   },
   {
     id: "airflow-dynamic-dag-generation",
@@ -6181,10 +5903,8 @@ for config in CONFIGS:
     globals()[f"etl_{config['name']}"] = create_dag(config)`,
     description: "Generate multiple similar DAGs dynamically from configuration",
     tags: ["airflow", "dynamic", "dag-generation"],
-    author: "Chris M.",
     createdAt: new Date("2025-05-09").toISOString(),
     updatedAt: new Date("2025-05-18").toISOString(),
-    source: ""
   },
   {
     id: "airflow-custom-operator-for-api-calls",
@@ -6271,10 +5991,8 @@ with DAG(
     )`,
     description: "Create reusable custom operator for API integrations",
     tags: ["airflow", "custom-operator", "api"],
-    author: "Chris M.",
     createdAt: new Date("2025-05-10").toISOString(),
     updatedAt: new Date("2025-05-19").toISOString(),
-    source: ""
   },
   {
     id: "airflow-sla-monitoring-and-alerts",
@@ -6363,10 +6081,8 @@ def check_sla_misses(session=None):
         print(f"SLA miss: {sla.dag_id}.{sla.task_id}")`,
     description: "Implement SLA monitoring with custom alerts",
     tags: ["airflow", "sla", "monitoring"],
-    author: "Chris M.",
     createdAt: new Date("2025-05-11").toISOString(),
     updatedAt: new Date("2025-05-20").toISOString(),
-    source: ""
   },
   {
     id: "airflow-backfill-strategy-pattern",
@@ -6449,10 +6165,8 @@ def trigger_backfill(dag_id, start_date, end_date):
     )`,
     description: "Implement smart backfill strategy for historical data processing",
     tags: ["airflow", "backfill", "strategy"],
-    author: "Chris M.",
     createdAt: new Date("2025-05-12").toISOString(),
     updatedAt: new Date("2025-05-21").toISOString(),
-    source: ""
   },
   {
     id: "airflow-taskflow-api-modern-pattern",
@@ -6528,10 +6242,8 @@ dag_instance = modern_etl_pipeline()
 # - Easier testing`,
     description: "Use modern TaskFlow API for cleaner DAG definitions",
     tags: ["airflow", "taskflow", "modern"],
-    author: "Chris M.",
     createdAt: new Date("2025-05-13").toISOString(),
     updatedAt: new Date("2025-05-22").toISOString(),
-    source: ""
   },
   {
     id: "dockerfile-docker-multi-stage-build-for-pyspark",
@@ -6594,10 +6306,8 @@ CMD ["spark-submit", "--master", "local[*]", "src/main.py"]
 # Run: docker run pyspark-app:latest`,
     description: "Efficient multi-stage Docker build for PySpark applications",
     tags: ["docker", "pyspark", "multi-stage"],
-    author: "Chris M.",
     createdAt: new Date("2025-05-14").toISOString(),
     updatedAt: new Date("2025-05-23").toISOString(),
-    source: ""
   },
   {
     id: "dockerfile-docker-compose-for-local-data-stack",
@@ -6706,10 +6416,8 @@ volumes:
 #   - Jupyter: localhost:8888`,
     description: "Complete local data stack with Docker Compose",
     tags: ["docker", "compose", "local-development"],
-    author: "Chris M.",
     createdAt: new Date("2025-05-15").toISOString(),
     updatedAt: new Date("2025-05-24").toISOString(),
-    source: ""
   },
 
 ];

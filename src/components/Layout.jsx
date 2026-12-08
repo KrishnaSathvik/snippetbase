@@ -29,17 +29,19 @@ function ThemeToggle() {
   );
 }
 
-function SearchButton({ className = '' }) {
+// Full search field on wide screens; an icon on phones and on the home page,
+// where the hero search is the main entry point.
+function SearchField() {
   const { open } = useSearchDialog();
   return (
     <button
       type="button"
       onClick={open}
-      className={`group flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm text-subtle transition hover:border-subtle/50 hover:text-muted ${className}`}
+      className="group ml-4 hidden h-9 w-full max-w-sm items-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm text-subtle transition hover:border-subtle/50 hover:text-muted sm:flex"
     >
       <Search size={15} className="shrink-0" />
-      <span className="flex-1 truncate whitespace-nowrap text-left">Search<span className="hidden sm:inline"> snippets</span>…</span>
-      <span className="hidden items-center gap-0.5 sm:flex">
+      <span className="flex-1 truncate whitespace-nowrap text-left">Search snippets, commands, and examples…</span>
+      <span className="flex items-center gap-0.5">
         <kbd className="kbd">⌘</kbd>
         <kbd className="kbd">K</kbd>
       </span>
@@ -47,23 +49,31 @@ function SearchButton({ className = '' }) {
   );
 }
 
+function SearchIcon({ className = '' }) {
+  const { open } = useSearchDialog();
+  return (
+    <button type="button" onClick={open} className={`btn-ghost h-9 w-9 p-0 ${className}`} aria-label="Search">
+      <Search size={17} />
+    </button>
+  );
+}
+
 function NavItems({ onNavigate }) {
   return (
     <ul className="space-y-0.5">
-      {NAV.map(({ to, label, icon: Icon, soon }) => (
+      {NAV.map(({ to, label, icon: Icon }) => (
         <li key={to}>
           <NavLink
             to={to}
             onClick={onNavigate}
             className={({ isActive }) =>
               `flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm transition-colors ${
-                isActive ? 'bg-accent/10 font-medium text-accent' : 'text-muted hover:bg-raised hover:text-fg'
+                isActive ? 'bg-accent/10 font-medium text-accent-strong dark:text-accent' : 'text-muted hover:bg-raised hover:text-fg'
               }`
             }
           >
             <Icon size={16} aria-hidden="true" />
             <span className="flex-1">{label}</span>
-            {soon && <span className="rounded bg-raised px-1.5 py-px text-[10px] font-medium uppercase tracking-wide text-subtle">Soon</span>}
           </NavLink>
         </li>
       ))}
@@ -94,7 +104,7 @@ function SidebarContent({ onNavigate }) {
               >
                 <span className="h-2 w-2 rounded-full" style={{ background: l.color }} aria-hidden="true" />
                 <span className="flex-1">{l.label}</span>
-                <span className="font-mono text-xs text-subtle">{l.count}</span>
+                <span className="font-mono text-xs text-muted">{l.count}</span>
               </NavLink>
             </li>
           ))}
@@ -134,9 +144,9 @@ function MobileNav({ open, onClose }) {
 
 function Footer() {
   return (
-    <footer className="mt-24 border-t border-line">
+    <footer className="mt-24 border-t border-line print:hidden">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p>SnippetBase — practical code reference for developers.</p>
+        <p>SnippetBase. Code snippets and cheat sheets.</p>
         <nav aria-label="Footer" className="flex gap-4">
           <Link to="/snippets" className="hover:text-fg">Snippets</Link>
           <Link to="/cheat-sheets" className="hover:text-fg">Cheat Sheets</Link>
@@ -161,21 +171,22 @@ export default function Layout({ children }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:shadow">
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur supports-[backdrop-filter]:bg-bg/70">
+      <header className="sticky top-0 z-40 print:hidden border-b border-line bg-bg/85 backdrop-blur supports-[backdrop-filter]:bg-bg/70">
         <div className="flex h-14 items-center gap-3 px-4 sm:px-6">
           <button type="button" className="btn-ghost -ml-2 h-9 w-9 p-0 lg:hidden" onClick={() => setNavOpen(true)} aria-label="Open navigation">
             <Menu size={18} />
           </button>
-          <Logo className="lg:w-[216px]" />
-          <SearchButton className="ml-auto w-full max-w-sm sm:ml-4" />
-          <div className="flex items-center sm:ml-auto">
+          <Logo className="shrink-0 lg:w-[216px]" />
+          {pathname !== '/' && <SearchField />}
+          <div className="ml-auto flex items-center gap-1">
+            <SearchIcon className={pathname === '/' ? '' : 'sm:hidden'} />
             <ThemeToggle />
           </div>
         </div>
       </header>
       <MobileNav open={navOpen} onClose={() => setNavOpen(false)} />
       <div className="flex">
-        <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-60 shrink-0 overflow-y-auto border-r border-line px-3 py-6 lg:block">
+        <aside aria-label="Sections" className="sticky top-14 hidden print:!hidden h-[calc(100vh-3.5rem)] w-60 shrink-0 overflow-y-auto border-r border-line px-3 py-6 lg:block">
           <SidebarContent />
         </aside>
         <div className="min-w-0 flex-1">

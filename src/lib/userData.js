@@ -76,7 +76,7 @@ export const newPersonalSnippet = (fields) => {
 export const migrateLegacy = ({ legacySnippets = [], legacyCheatSheets = [], snippets, cheatSheets }) => {
   const state = emptyState();
   const now = new Date().toISOString();
-  const snippetByTitle = new Map(snippets.map((s) => [s.title, s]));
+  const snippetByTitle = new Map(snippets.map((s) => [s.legacyTitle || s.title, s]));
   const sheetByTitle = new Map(cheatSheets.map((c) => [c.title, c]));
 
   for (const old of Array.isArray(legacySnippets) ? legacySnippets : []) {
@@ -122,6 +122,7 @@ export const normalizeState = (raw) => {
   state.personal = (Array.isArray(raw.personal) ? raw.personal : []).map((p) => sanitizePersonalSnippet(p)).filter(Boolean).slice(0, LIMITS.personalSnippets);
   state.legacyIds = map(raw.legacyIds, (v) => (isObj(v) && typeof v.id === 'string' && typeof v.kind === 'string' ? { kind: v.kind, id: v.id } : null));
   if (typeof raw.migratedAt === 'string') state.migratedAt = raw.migratedAt;
+  if (typeof raw.lastExportAt === 'string' && !Number.isNaN(Date.parse(raw.lastExportAt))) state.lastExportAt = raw.lastExportAt;
   return state;
 };
 

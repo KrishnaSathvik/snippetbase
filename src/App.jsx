@@ -10,7 +10,6 @@ import SnippetPage from './pages/SnippetPage';
 import CheatSheetsIndex from './pages/CheatSheetsIndex';
 import CheatSheetPage from './pages/CheatSheetPage';
 import Library from './pages/Library';
-import ComingSoon from './pages/ComingSoon';
 import LegacyRedirect from './pages/LegacyRedirect';
 import NotFound from './pages/NotFound';
 
@@ -29,9 +28,6 @@ export default function App() {
               <Route path="/snippets/:language/:slug" element={<SnippetPage />} />
               <Route path="/cheat-sheets" element={<CheatSheetsIndex />} />
               <Route path="/cheat-sheets/:slug" element={<CheatSheetPage />} />
-              <Route path="/fixes" element={<ComingSoon section="fixes" />} />
-              <Route path="/comparisons" element={<ComingSoon section="comparisons" />} />
-              <Route path="/playground" element={<ComingSoon section="playground" />} />
               <Route path="/library" element={<Library />} />
               <Route path="/snippet/:id" element={<LegacyRedirect />} />
               <Route path="/cheat-sheet/:id" element={<LegacyRedirect />} />

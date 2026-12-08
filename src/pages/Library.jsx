@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Download, FileText, Pencil, Plus, Star, Trash2, Upload } from 'lucide-react';
+import { Download, FileText, HardDrive, Pencil, Plus, Star, Trash2, Upload } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { cheatSheetPath, getCheatSheetById, getSnippetById, snippetPath } from '../content';
 import { languageLabel } from '../content/languages';
@@ -113,12 +113,12 @@ function Saved({ state }) {
     );
   }
   return (
-    <ul className="-mx-4 space-y-0.5">
+    <ul className="divide-y divide-line border-y border-line">
       {items.map(({ id, snippet, sheet, mine }) =>
         snippet ? (
           <SnippetRow key={id} snippet={snippet} />
         ) : (
-          <li key={id} className="flex items-start gap-3 rounded-xl px-4 py-3.5 hover:bg-surface">
+          <li key={id} className="flex items-start gap-3 px-3 py-3.5 hover:bg-surface sm:px-4">
             <FileText size={16} className="mt-1 shrink-0 text-subtle" />
             <div>
               <Link to={sheet ? cheatSheetPath(sheet) : `/library?tab=mine&snippet=${id}`} className="font-medium hover:underline">
@@ -140,6 +140,24 @@ function Empty({ icon: Icon, title, children, action }) {
       <p className="mt-3 font-medium">{title}</p>
       <p className="mx-auto mt-1 max-w-sm text-sm text-muted">{children}</p>
       {action && <div className="mt-5">{action}</div>}
+    </div>
+  );
+}
+
+// The library lives only in this browser; make that, and the backup status, obvious.
+function StorageNotice({ state, onBackup }) {
+  const items = state.personal.length + Object.keys(state.favorites).length;
+  if (!items) return null;
+  const last = state.lastExportAt ? new Date(state.lastExportAt) : null;
+  const stale = !last || Date.now() - last.getTime() > 30 * 24 * 3600 * 1000;
+  return (
+    <div className={`mb-6 flex flex-wrap items-start gap-3 rounded-xl border px-4 py-3 text-sm ${stale ? 'border-amber/40 bg-amber/5' : 'border-line bg-surface'}`}>
+      <HardDrive size={17} className={`mt-0.5 shrink-0 ${stale ? 'text-amber' : 'text-subtle'}`} aria-hidden="true" />
+      <p className="min-w-0 flex-1 text-muted">
+        <span className="font-medium text-fg">Saved in this browser only.</span> Clearing site data, private windows or a new device won’t have it.{' '}
+        {last ? <>Last backup: <time dateTime={state.lastExportAt}>{last.toLocaleDateString()}</time>.</> : 'You haven’t made a backup yet.'}
+      </p>
+      <button type="button" onClick={onBackup} className="btn-secondary h-8 px-3 text-xs">Back up</button>
     </div>
   );
 }
@@ -196,7 +214,8 @@ function Backup() {
         <button type="button" onClick={() => fileRef.current?.click()} className="btn-secondary mt-4"><Upload size={15} /> Choose file…</button>
       </div>
       <p className="text-sm text-subtle md:col-span-2">
-        Your library is stored only in this browser. There is no account and nothing is uploaded. Export it to move it to another browser or device.
+        Your library is stored only in this browser (IndexedDB). There is no account and nothing is uploaded. Export a backup regularly, and to move your library to another browser or device.
+        {state.lastExportAt && <> Last export: <time dateTime={state.lastExportAt}>{new Date(state.lastExportAt).toLocaleString()}</time>.</>}
       </p>
     </div>
   );
@@ -239,6 +258,8 @@ export default function Library() {
       >
         Saved references and your own snippets. Stored privately in this browser.
       </PageHeader>
+
+      {ready && <StorageNotice state={state} onBackup={() => selectTab('backup')} />}
 
       <div role="tablist" aria-label="Library sections" className="mb-6 flex gap-1 border-b border-line">
         {TABS.map((t) => (

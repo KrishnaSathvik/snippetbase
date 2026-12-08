@@ -1,6 +1,8 @@
-import { seedSnippets } from '../data/seedSnippets';
+import { allSnippets as seedSnippets } from '../data/snippets';
 import { cheatSheets as seedCheatSheets } from '../data/cheatSheets';
 import { LANGUAGES, languageLabel } from './languages';
+import verification from '../data/verification.json';
+import { verificationKey } from '../lib/hash';
 
 export const SITE_URL = 'https://snippetbase.dev';
 export const SITE_NAME = 'SnippetBase';
@@ -13,24 +15,38 @@ const toDate = (v) => (v ? String(v).slice(0, 10) : undefined);
 // Public, read-only content. Never written to the browser database: user state
 // (favourites, copy counts, personal snippets) lives separately and refers to
 // these records by their permanent `id`.
-export const snippets = seedSnippets.map((s) => ({
-  id: s.id,
-  slug: s.slug,
-  title: s.title,
-  language: s.language,
-  code: s.code,
-  description: s.description || '',
-  explanation: s.explanation || '',
-  example: s.example || null,
-  gotchas: s.gotchas || [],
-  compatibility: s.compatibility || [],
-  tags: s.tags || [],
-  status: s.status === 'verified' ? 'verified' : 'unverified',
-  verified: s.verified || null,
-  createdAt: toDate(s.createdAt),
-  updatedAt: toDate(s.updatedAt),
-  kind: 'snippet',
-}));
+// A snippet is "verified" only when scripts/verify.py has executed its example
+// and the recorded fingerprint still matches the current code and example.
+const verifiedRecord = (s) => {
+  const record = verification.results?.[s.id];
+  return record && record.key === verificationKey(s) ? { engines: record.engines, date: record.date } : null;
+};
+
+export const snippets = seedSnippets.map((s) => {
+  const verified = s.example ? verifiedRecord(s) : null;
+  return {
+    id: s.id,
+    slug: s.slug,
+    title: s.title,
+    legacyTitle: s.legacyTitle || s.title,
+    language: s.language,
+    code: s.code,
+    description: s.description || '',
+    explanation: s.explanation || '',
+    example: s.example || null,
+    prerequisites: s.prerequisites || [],
+    gotchas: s.gotchas || [],
+    expectedCompatibility: s.expectedCompatibility || [],
+    tags: s.tags || [],
+    status: verified ? 'verified' : 'unverified',
+    verified,
+    createdAt: toDate(s.createdAt),
+    updatedAt: toDate(s.updatedAt),
+    kind: 'snippet',
+  };
+});
+
+export const verifiedCount = snippets.filter((s) => s.status === 'verified').length;
 
 export const cheatSheets = seedCheatSheets.map((c) => ({
   id: c.id,
