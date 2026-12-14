@@ -7,8 +7,10 @@ import { flagshipPython } from './flagship/python.js';
 import { flagshipPyspark } from './flagship/pyspark.js';
 import { flagshipPlatform } from './flagship/platform.js';
 import { flagshipDocker } from './flagship/docker.js';
+import { flagshipOpenai } from './flagship/openai.js';
+import { flagshipLangchain } from './flagship/langchain.js';
 
-export const flagship = { ...flagshipSql, ...flagshipPython, ...flagshipPyspark, ...flagshipPlatform, ...flagshipDocker };
+export const flagship = { ...flagshipSql, ...flagshipPython, ...flagshipPyspark, ...flagshipPlatform, ...flagshipDocker, ...flagshipOpenai, ...flagshipLangchain };
 
 const withLegacyTitle = (s) =>
   flagship[s.id] ? { ...s, ...flagship[s.id], legacyTitle: s.title } : { ...s, legacyTitle: s.title };
