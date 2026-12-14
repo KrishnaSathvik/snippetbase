@@ -6,8 +6,9 @@ import { flagshipSql } from './flagship/sql.js';
 import { flagshipPython } from './flagship/python.js';
 import { flagshipPyspark } from './flagship/pyspark.js';
 import { flagshipPlatform } from './flagship/platform.js';
+import { flagshipDocker } from './flagship/docker.js';
 
-export const flagship = { ...flagshipSql, ...flagshipPython, ...flagshipPyspark, ...flagshipPlatform };
+export const flagship = { ...flagshipSql, ...flagshipPython, ...flagshipPyspark, ...flagshipPlatform, ...flagshipDocker };
 
 const withLegacyTitle = (s) =>
   flagship[s.id] ? { ...s, ...flagship[s.id], legacyTitle: s.title } : { ...s, legacyTitle: s.title };
