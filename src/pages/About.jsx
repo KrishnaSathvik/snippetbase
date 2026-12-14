@@ -5,6 +5,7 @@ import { Breadcrumbs, Container, PageHeader } from '../components/ui';
 
 export default function About() {
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }];
+  const reviewed = snippets.filter((s) => s.gotchas.length > 0).length;
   return (
     <Container>
       <Seo
@@ -25,8 +26,10 @@ export default function About() {
       <div className="max-w-2xl space-y-4 text-[15px] leading-relaxed text-muted [&_a]:text-accent-strong [&_a]:underline dark:[&_a]:text-accent [&_h2]:pt-4 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-fg">
         <p>
           SnippetBase is a free reference of {snippets.length} code snippets and {cheatSheets.length} cheat sheets for
-          everyday data engineering and backend work. Each snippet page has the code, what it does, what it needs to run,
-          and the mistakes people usually make with it.
+          everyday data engineering and backend work. Every snippet page has the code and what it does. {reviewed} of the
+          snippets have been reviewed in full: they also explain how the code works, list what it needs to run where that
+          matters, and cover the mistakes people usually make with it. The rest are older entries that are being brought
+          up to the same standard.
         </p>
         <h2>What it covers</h2>
         <ul className="list-disc space-y-1 pl-5">

@@ -1,16 +1,23 @@
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { FileText } from 'lucide-react';
 import { cheatSheets, cheatSheetCategories, cheatSheetPath } from '../content';
 import { languageLabel } from '../content/languages';
 import { Seo, breadcrumbJsonLd } from '../lib/seo';
+import { useHydrated } from '../hooks/useHydrated';
 import { Breadcrumbs, CategorySelect, Container, FavoriteButton, PageHeader, Pagination } from '../components/ui';
 
 const PAGE_SIZE = 12;
 
 export default function CheatSheetsIndex() {
-  const [page, setPage] = useState(1);
-  const [category, setCategory] = useState('all');
+  // Category and page live in the URL (?category=python&page=2) so a filtered
+  // view can be shared, bookmarked and survives a reload. Read after
+  // hydration so the pre-rendered HTML matches the first client render.
+  const [params, setParams] = useSearchParams();
+  const hydrated = useHydrated();
+  const requested = hydrated ? params.get('category') : null;
+  const category = requested && cheatSheetCategories.some((c) => c.key === requested) ? requested : 'all';
+  const page = hydrated ? Number(params.get('page')) || 1 : 1;
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Cheat Sheets', path: '/cheat-sheets' }];
 
   const filtered = useMemo(
@@ -20,16 +27,31 @@ export default function CheatSheetsIndex() {
     [category],
   );
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const current = Math.min(page, pageCount);
+  const current = Math.min(pageCount, Math.max(1, page));
   const list = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
 
-  const changeCategory = (value) => {
-    setCategory(value);
-    setPage(1);
+  const update = (changes, options) => {
+    const next = new URLSearchParams(params);
+    for (const [key, value] of Object.entries(changes)) {
+      if (value == null || value === 'all' || (key === 'page' && value <= 1)) next.delete(key);
+      else next.set(key, String(value));
+    }
+    setParams(next, options);
   };
 
+  // Drop an unknown category or an out-of-range page from the URL.
+  useEffect(() => {
+    if (!hydrated) return;
+    const fixes = {};
+    if (params.has('category') && category === 'all') fixes.category = null;
+    if (params.has('page') && String(current) !== params.get('page')) fixes.page = current;
+    if (Object.keys(fixes).length) update(fixes, { replace: true });
+  });
+
+  const changeCategory = (value) => update({ category: value, page: null });
+
   const goToPage = (nextPage) => {
-    setPage(nextPage);
+    update({ page: nextPage });
     window.scrollTo(0, 0);
   };
 
@@ -42,7 +64,7 @@ export default function CheatSheetsIndex() {
         jsonLd={{ '@context': 'https://schema.org', ...breadcrumbJsonLd(crumbs) }}
       />
       <Breadcrumbs items={crumbs} />
-      <PageHeader title="Cheat Sheets" eyebrow={`${cheatSheets.length} references`}>
+      <PageHeader title="Cheat Sheets" eyebrow={category === 'all' ? `${cheatSheets.length} references` : `${filtered.length} of ${cheatSheets.length} references`}>
         Condensed syntax and command references to keep open while you work.
       </PageHeader>
 

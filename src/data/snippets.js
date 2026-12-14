@@ -5,8 +5,9 @@ import { additions } from './additions.js';
 import { flagshipSql } from './flagship/sql.js';
 import { flagshipPython } from './flagship/python.js';
 import { flagshipPyspark } from './flagship/pyspark.js';
+import { flagshipPlatform } from './flagship/platform.js';
 
-export const flagship = { ...flagshipSql, ...flagshipPython, ...flagshipPyspark };
+export const flagship = { ...flagshipSql, ...flagshipPython, ...flagshipPyspark, ...flagshipPlatform };
 
 const withLegacyTitle = (s) =>
   flagship[s.id] ? { ...s, ...flagship[s.id], legacyTitle: s.title } : { ...s, legacyTitle: s.title };

@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { AlertTriangle } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { getSnippet, relatedSnippets, snippetPath, SITE_URL } from '../content';
+import { getSnippet, LANGUAGE_ALIASES, relatedSnippets, snippetPath, SITE_URL } from '../content';
 import { languageLabel } from '../content/languages';
 import { Seo, breadcrumbJsonLd } from '../lib/seo';
 import { useUserData } from '../state/UserData';
@@ -114,6 +114,7 @@ export default function SnippetPage() {
     if (snippet) recordView(snippet.id);
   }, [snippet?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  if (LANGUAGE_ALIASES[language]) return <Navigate replace to={`/snippets/${LANGUAGE_ALIASES[language]}/${slug}`} />;
   if (!snippet) return <NotFound />;
 
   const related = relatedSnippets(snippet);
@@ -162,7 +163,7 @@ export default function SnippetPage() {
           <div className="mt-3 flex flex-wrap items-center gap-2 sm:mt-4">
             <LanguageBadge language={snippet.language} />
             {snippet.tags.slice(0, 5).map((t, i) => (
-              <span key={t} className={`font-mono text-xs text-subtle${i >= 2 ? ' hidden sm:inline' : ''}`}>#{t}</span>
+              <Link key={t} to={`/snippets?q=${encodeURIComponent(t)}`} className={`font-mono text-xs text-subtle hover:text-fg hover:underline${i >= 2 ? ' hidden sm:inline' : ''}`}>#{t}</Link>
             ))}
             <span className="ml-auto"><FavoriteButton id={snippet.id} title={snippet.title} /></span>
           </div>

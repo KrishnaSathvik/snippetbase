@@ -11,11 +11,14 @@ import CodeBlock from '../components/CodeBlock';
 import SnippetRow from '../components/SnippetRow';
 import { Container, PageHeader } from '../components/ui';
 
+// "My snippets" is everything you keep: snippets and cheat sheets you saved,
+// plus any snippets of your own that came in with an imported backup.
 const TABS = [
-  { id: 'saved', label: 'Saved' },
   { id: 'mine', label: 'My snippets' },
   { id: 'backup', label: 'Backup' },
 ];
+// Old links used ?tab=saved for the saved list.
+const TAB_ALIASES = { saved: 'mine' };
 
 function SnippetForm({ initial, onSave, onCancel }) {
   const [form, setForm] = useState({
@@ -100,37 +103,24 @@ function PersonalSnippet({ snippet, open, onToggle, onEdit, onDelete }) {
   );
 }
 
-function Saved({ state }) {
-  const items = Object.entries(state.favorites)
-    .sort(([, a], [, b]) => b.localeCompare(a))
-    .map(([id]) => ({ id, snippet: getSnippetById(id), sheet: getCheatSheetById(id), mine: state.personal.find((p) => p.id === id) }))
-    .filter((x) => x.snippet || x.sheet || x.mine);
-  if (!items.length) {
-    return (
-      <Empty icon={Star} title="Nothing saved yet">
-        Press <strong className="font-medium text-fg">Save</strong> on any snippet or cheat sheet to keep it here. Saved items stay in this browser.
-      </Empty>
-    );
-  }
+function Section({ title, count, children }) {
   return (
-    <ul className="divide-y divide-line border-y border-line">
-      {items.map(({ id, snippet, sheet, mine }) =>
-        snippet ? (
-          <SnippetRow key={id} snippet={snippet} />
-        ) : (
-          <li key={id} className="flex items-start gap-3 px-3 py-3.5 hover:bg-surface sm:px-4">
-            <FileText size={16} className="mt-1 shrink-0 text-subtle" />
-            <div>
-              <Link to={sheet ? cheatSheetPath(sheet) : `/library?tab=mine&snippet=${id}`} className="font-medium hover:underline">
-                {(sheet || mine).title}
-              </Link>
-              <p className="text-sm text-muted">{sheet ? `${languageLabel(sheet.category)} cheat sheet` : 'My snippet'}</p>
-            </div>
-          </li>
-        ),
-      )}
-    </ul>
+    <section className="mb-8">
+      <h2 className="mb-2 flex items-baseline gap-2 text-sm font-semibold">
+        {title}
+        <span className="font-mono text-xs font-normal text-subtle">{count}</span>
+      </h2>
+      {children}
+    </section>
   );
+}
+
+function savedItems(state) {
+  const order = Object.entries(state.favorites).sort(([, a], [, b]) => b.localeCompare(a)).map(([id]) => id);
+  return {
+    snippets: order.map(getSnippetById).filter(Boolean),
+    sheets: order.map(getCheatSheetById).filter(Boolean),
+  };
 }
 
 function Empty({ icon: Icon, title, children, action }) {
@@ -224,7 +214,7 @@ function Backup() {
 export default function Library() {
   const { ready, state, updatePersonal, deletePersonal } = useUserData();
   const [params, setParams] = useSearchParams();
-  const [tab, setTab] = useState('saved');
+  const [tab, setTab] = useState('mine');
   const [editing, setEditing] = useState(null);
   const [openId, setOpenId] = useState(null);
 
@@ -235,21 +225,25 @@ export default function Library() {
       setTab('mine');
       setOpenId(focus);
       requestAnimationFrame(() => document.getElementById(focus)?.scrollIntoView({ block: 'start' }));
-    } else if (TABS.some((x) => x.id === t)) setTab(t);
+    } else {
+      const id = TAB_ALIASES[t] || t;
+      setTab(TABS.some((x) => x.id === id) ? id : 'mine');
+    }
   }, [params, ready]);
 
   const selectTab = (id) => {
     setTab(id);
-    setParams(id === 'saved' ? {} : { tab: id }, { replace: true });
+    setParams(id === 'mine' ? {} : { tab: id }, { replace: true });
   };
 
-  const counts = useMemo(() => ({ saved: Object.keys(state.favorites).length, mine: state.personal.length }), [state]);
+  const saved = useMemo(() => savedItems(state), [state]);
+  const counts = useMemo(() => ({ mine: saved.snippets.length + saved.sheets.length + state.personal.length }), [saved, state.personal.length]);
 
   return (
     <Container>
       <Seo title="My Library" description="Your saved snippets and personal code library, stored in your browser." path="/library" noindex />
       <PageHeader title="My Library">
-        Saved references and your own snippets. Stored privately in this browser.
+        Snippets and cheat sheets you save, kept privately in this browser.
       </PageHeader>
 
       {ready && <StorageNotice state={state} onBackup={() => selectTab('backup')} />}
@@ -275,42 +269,67 @@ export default function Library() {
           <div className="space-y-2" aria-busy="true" aria-label="Loading your library">
             {[0, 1, 2].map((i) => <div key={i} className="h-16 animate-pulse rounded-xl bg-raised" />)}
           </div>
-        ) : tab === 'saved' ? (
-          <Saved state={state} />
         ) : tab === 'backup' ? (
           <Backup />
+        ) : !counts.mine ? (
+          <Empty icon={Star} title="Nothing saved yet">
+            Press <strong className="font-medium text-fg">Save</strong> on any snippet or cheat sheet and it shows up here.
+            To bring back a library from another browser, use{' '}
+            <button type="button" className="link" onClick={() => selectTab('backup')}>Backup → Import</button>.
+          </Empty>
         ) : (
-          <div className="space-y-4">
-            {editing && (
-              <SnippetForm
-                initial={editing}
-                onCancel={() => setEditing(null)}
-                onSave={(fields) => {
-                  updatePersonal(editing.id, fields);
-                  toast.success('Snippet updated');
-                  setEditing(null);
-                }}
-              />
+          <div>
+            {saved.snippets.length > 0 && (
+              <Section title="Saved snippets" count={saved.snippets.length}>
+                <ul className="divide-y divide-line border-y border-line">
+                  {saved.snippets.map((sn) => <SnippetRow key={sn.id} snippet={sn} headingLevel={3} />)}
+                </ul>
+              </Section>
             )}
-            {state.personal.length ? (
-              <ul className="space-y-3">
-                {state.personal.map((p) => (
-                  <PersonalSnippet
-                    key={p.id}
-                    snippet={p}
-                    open={openId === p.id}
-                    onToggle={() => setOpenId(openId === p.id ? null : p.id)}
-                    onEdit={() => setEditing(p)}
-                    onDelete={() => window.confirm(`Delete “${p.title}”?`) && deletePersonal(p.id)}
-                  />
-                ))}
-              </ul>
-            ) : (
-              !editing && (
-                <Empty icon={FileText} title="No snippets of your own">
-                  Saved snippets and cheat sheets are on the Saved tab.
-                </Empty>
-              )
+            {saved.sheets.length > 0 && (
+              <Section title="Saved cheat sheets" count={saved.sheets.length}>
+                <ul className="divide-y divide-line border-y border-line">
+                  {saved.sheets.map((sheet) => (
+                    <li key={sheet.id} className="flex items-start gap-3 px-3 py-3.5 hover:bg-surface sm:px-4">
+                      <FileText size={16} className="mt-1 shrink-0 text-subtle" aria-hidden="true" />
+                      <div>
+                        <h3 className="font-medium"><Link to={cheatSheetPath(sheet)} className="hover:underline">{sheet.title}</Link></h3>
+                        <p className="text-sm text-muted">{languageLabel(sheet.category)} cheat sheet</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </Section>
+            )}
+            {state.personal.length > 0 && (
+              <Section title="Your own snippets" count={state.personal.length}>
+                <p className="mb-3 text-sm text-muted">Snippets you wrote yourself, added from an imported backup.</p>
+                <div className="space-y-4">
+                  {editing && (
+                    <SnippetForm
+                      initial={editing}
+                      onCancel={() => setEditing(null)}
+                      onSave={(fields) => {
+                        updatePersonal(editing.id, fields);
+                        toast.success('Snippet updated');
+                        setEditing(null);
+                      }}
+                    />
+                  )}
+                  <ul className="space-y-3">
+                    {state.personal.map((p) => (
+                      <PersonalSnippet
+                        key={p.id}
+                        snippet={p}
+                        open={openId === p.id}
+                        onToggle={() => setOpenId(openId === p.id ? null : p.id)}
+                        onEdit={() => setEditing(p)}
+                        onDelete={() => window.confirm(`Delete “${p.title}”?`) && deletePersonal(p.id)}
+                      />
+                    ))}
+                  </ul>
+                </div>
+              </Section>
             )}
           </div>
         )}

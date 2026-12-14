@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { highlight, tidyCode } from '../lib/highlight';
-import { languageLabel } from '../content/languages';
+import { codeLabel } from '../content/languages';
 
 export async function copyText(text) {
   try {
@@ -39,7 +39,7 @@ export default function CodeBlock({ code, language, title, onCopy, lineNumbers =
   return (
     <figure className="code-surface group overflow-hidden rounded-xl border border-code-border text-[13px]">
       <figcaption className="flex items-center justify-between gap-3 border-b border-code-border px-4 py-2">
-        <span className="font-mono text-xs text-code-muted">{title || languageLabel(language)}</span>
+        <span className="font-mono text-xs text-code-muted">{title || codeLabel(language, code)}</span>
         <button
           data-print="hide"
           type="button"

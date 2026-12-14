@@ -145,7 +145,7 @@ write(
   'llms.txt',
   `# SnippetBase
 
-> Copy-ready code snippets and cheat sheets for data engineering work: SQL, Python, PySpark, dbt, Airflow, Databricks, Kafka and Docker. Each snippet page has the code, what it does, requirements where they matter, an explanation and common gotchas; many include a sample input and the output it produces.
+> Copy-ready code snippets and cheat sheets for data engineering work: SQL, Python, PySpark, dbt, Airflow, Databricks, Kafka and Docker. Every snippet page has the code and what it does; ${snippets.filter((s) => s.gotchas.length).length} reviewed snippets also have an explanation, requirements where they matter and common gotchas, and many of those include a sample input and the output it produces.
 
 All pages are static HTML. Snippet URLs follow ${SITE_URL}/snippets/<technology>/<slug>.
 

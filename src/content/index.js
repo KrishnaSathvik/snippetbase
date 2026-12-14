@@ -12,6 +12,11 @@ export const cheatSheetPath = (s) => `/cheat-sheets/${s.slug}`;
 
 const toDate = (v) => (v ? String(v).slice(0, 10) : undefined);
 
+// The Docker category was stored as "dockerfile"; its URLs and label use
+// "docker" (/snippets/docker/...). Old /snippets/dockerfile URLs redirect.
+export const LANGUAGE_ALIASES = { dockerfile: 'docker' };
+const normalizeLanguage = (key) => LANGUAGE_ALIASES[key] || key;
+
 // Public, read-only content. Never written to the browser database: user state
 // (favourites, copy counts, personal snippets) lives separately and refers to
 // these records by their permanent `id`.
@@ -29,7 +34,7 @@ export const snippets = seedSnippets.map((s) => {
     slug: s.slug,
     title: s.title,
     legacyTitle: s.legacyTitle || s.title,
-    language: s.language,
+    language: normalizeLanguage(s.language),
     code: s.code,
     description: s.description || '',
     explanation: s.explanation || '',
@@ -94,12 +99,3 @@ export const relatedSnippets = (snippet, limit = 4) => {
     .map((x) => x.s);
 };
 
-// Title without the leading technology name ("SQL Deduplication…" → "Deduplication…").
-export const shortTitle = (s) => {
-  const label = languageLabel(s.language);
-  const prefixes = [label, s.language, s.language === 'dockerfile' ? 'Docker' : null].filter(Boolean);
-  for (const p of prefixes) {
-    if (s.title.toLowerCase().startsWith(p.toLowerCase() + ' ')) return s.title.slice(p.length + 1);
-  }
-  return s.title;
-};

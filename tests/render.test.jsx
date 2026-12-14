@@ -26,6 +26,11 @@ describe('code rendering is injection-safe', () => {
 });
 
 describe('pre-rendering', () => {
+  it('old /snippets/dockerfile URLs redirect to /snippets/docker', () => {
+    expect(render('/snippets/docker').head.canonical).toBe('https://snippetbase.dev/snippets/docker');
+    expect(render('/snippets/docker/docker-multi-stage-build-for-pyspark').head.noindex).toBe(false);
+  });
+
   it('renders a snippet page with its own metadata', () => {
     const { html, head } = render('/snippets/sql/deduplication-with-row-number');
     expect(head.title).toBe('SQL Deduplication with ROW_NUMBER | SnippetBase');

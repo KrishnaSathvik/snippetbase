@@ -119,3 +119,41 @@ describe('lookup', () => {
     expect(getSnippet('python', 'deduplication-with-row-number')).toBeNull();
   });
 });
+
+describe('audit fixes (2026-12-13)', () => {
+  it('Docker snippets live under /snippets/docker', async () => {
+    const { LANGUAGE_ALIASES } = await import('../src/content');
+    expect(LANGUAGE_ALIASES.dockerfile).toBe('docker');
+    const docker = snippets.filter((s) => s.id.startsWith('dockerfile-'));
+    expect(docker.length).toBeGreaterThan(0);
+    for (const s of docker) expect(snippetPath(s)).toMatch(/^\/snippets\/docker\//);
+    expect(snippets.some((s) => snippetPath(s).includes('/dockerfile/'))).toBe(false);
+  });
+
+  it('labels code by what it is written in', async () => {
+    const { codeLabel } = await import('../src/content/languages');
+    expect(codeLabel('kafka', 'from kafka import KafkaConsumer')).toBe('Python');
+    expect(codeLabel('databricks', '{\n  "num_workers": 2\n}')).toBe('JSON');
+    expect(codeLabel('dbt', 'version: 2\nmodels:')).toBe('YAML');
+    expect(codeLabel('dbt', "{{ config(materialized='table') }}")).toBe('dbt (SQL + Jinja)');
+    expect(codeLabel('docker', 'FROM python:3.12-slim')).toBe('Dockerfile');
+    expect(codeLabel('sql', 'select 1')).toBe('SQL');
+  });
+
+  it('rewritten platform snippets are complete and use current APIs', async () => {
+    const { flagshipPlatform } = await import('../src/data/flagship/platform.js');
+    for (const id of Object.keys(flagshipPlatform)) {
+      const s = snippets.find((x) => x.id === id);
+      expect(s, id).toBeTruthy();
+      expect(s.explanation.length, id).toBeGreaterThan(80);
+      expect(s.gotchas.length, id).toBeGreaterThan(1);
+      expect(s.prerequisites.length, id).toBeGreaterThan(0);
+    }
+    const code = (id) => snippets.find((x) => x.id === id).code;
+    expect(code('airflow-taskflow-api-modern-pattern')).not.toMatch(/schedule_interval\s*=/);
+    expect(code('python-chromadb-local-vector-store')).not.toMatch(/chroma_db_impl/);
+    expect(code('dockerfile-docker-multi-stage-build-for-pyspark')).not.toMatch(/FROM openjdk/);
+    expect(code('dbt-incremental-model-template')).toMatch(/updated_at >= /);
+    expect(code('kafka-exactly-once-semantics-producer')).toMatch(/send_offsets_to_transaction/);
+  });
+});

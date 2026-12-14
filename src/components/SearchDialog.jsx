@@ -20,6 +20,11 @@ function Dialog({ onClose }) {
   const index = useMemo(() => createIndex(state.personal), [state.personal]);
   const results = useMemo(() => runSearch(index, query, { limit: 30 }), [index, query]);
   const listRef = useRef(null);
+  const inputRef = useRef(null);
+  const suggest = (s) => {
+    setQuery(s);
+    requestAnimationFrame(() => inputRef.current?.focus());
+  };
   const [selected, setSelected] = useState('');
 
   const go = (path) => {
@@ -67,6 +72,7 @@ function Dialog({ onClose }) {
         <div className="flex items-center gap-2 border-b border-line px-4">
           <Search size={17} className="shrink-0 text-subtle" />
           <Command.Input
+            ref={inputRef}
             autoFocus
             value={query}
             onValueChange={setQuery}
@@ -82,7 +88,7 @@ function Dialog({ onClose }) {
               <p className="mt-1 text-subtle">Check the spelling, use fewer words, or try one of these:</p>
               <p className="mt-3 flex flex-wrap justify-center gap-1.5">
                 {SUGGESTED_QUERIES.slice(0, 4).map((s) => (
-                  <button key={s} type="button" onClick={() => setQuery(s)} className="chip hover:border-accent/50 hover:text-fg">{s}</button>
+                  <button key={s} type="button" onClick={() => suggest(s)} className="chip hover:border-accent/50 hover:text-fg">{s}</button>
                 ))}
               </p>
             </Command.Empty>
@@ -90,7 +96,7 @@ function Dialog({ onClose }) {
           {!query.trim() && (
             <Command.Group heading="Try searching for" className="sb-cmd-group">
               {SUGGESTED_QUERIES.map((s) => (
-                <Command.Item key={s} value={`suggest:${s}`} onSelect={() => setQuery(s)} className="sb-cmd-item">
+                <Command.Item key={s} value={`suggest:${s}`} onSelect={() => suggest(s)} className="sb-cmd-item">
                   <Search size={16} className="text-subtle" />
                   <span className="flex-1">{s}</span>
                 </Command.Item>

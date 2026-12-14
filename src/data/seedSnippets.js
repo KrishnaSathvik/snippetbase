@@ -3771,7 +3771,7 @@ def load_data(**context):
 
 with DAG(
     'xcom_example',
-    schedule_interval='@daily',
+    schedule='@daily',
     start_date=datetime(2024, 1, 1),
     catchup=False
 ) as dag:
@@ -5876,7 +5876,7 @@ def create_dag(config):
         dag_id=dag_id,
         default_args=default_args,
         description=f"ETL pipeline for {config['name']}",
-        schedule_interval=config['schedule'],
+        schedule=config['schedule'],
         start_date=datetime(2024, 1, 1),
         catchup=False,
         tags=[config['name'], 'dynamic']
