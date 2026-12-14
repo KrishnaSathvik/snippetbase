@@ -157,3 +157,40 @@ describe('audit fixes (2026-12-13)', () => {
     expect(code('kafka-exactly-once-semantics-producer')).toMatch(/send_offsets_to_transaction/);
   });
 });
+
+describe('old snippet rewrites (2026-12-14)', () => {
+  const removedApis = {
+    'Airflow schedule_interval=': /schedule_interval\s*=/,
+    'Airflow apply_defaults': /apply_defaults/,
+    'Airflow provide_context=': /provide_context\s*=/,
+    'Airflow SlaMiss / sla=': /SlaMiss|\bsla\s*=/,
+    'openai.ChatCompletion / Completion / Embedding': /openai\.(ChatCompletion|Completion|Embedding)\b/,
+    'pinecone.init': /pinecone\.init\(/,
+    'old langchain import paths': /from langchain\.(llms|embeddings|vectorstores|chat_models|document_loaders|chains|memory|agents\.agent_types)\b/,
+    'FROM openjdk': /FROM openjdk:/,
+    'EOL python 3.8/3.9 base image': /FROM python:3\.[89]\b/,
+    'Compose version key': /^version: ['"]?3/m,
+  };
+
+  for (const [name, re] of Object.entries(removedApis)) {
+    it(`no snippet uses ${name}`, () => {
+      expect(snippets.filter((s) => re.test(s.code)).map((s) => s.id)).toEqual([]);
+    });
+  }
+
+  it('every rewritten snippet is complete', async () => {
+    const files = await Promise.all(
+      ['airflow', 'openai', 'langchain', 'docker'].map((f) => import(`../src/data/flagship/${f}.js`)),
+    );
+    const ids = files.flatMap((m) => Object.keys(Object.values(m)[0]));
+    expect(ids.length).toBe(22);
+    for (const id of ids) {
+      const s = snippets.find((x) => x.id === id);
+      expect(s, id).toBeTruthy();
+      expect(s.explanation.length, id).toBeGreaterThan(80);
+      expect(s.gotchas.length, id).toBeGreaterThan(1);
+      expect(s.prerequisites.length, id).toBeGreaterThan(0);
+      expect(s.description.endsWith('.'), id).toBe(false);
+    }
+  });
+});
