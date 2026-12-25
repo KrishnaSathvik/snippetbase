@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
 import { snippets, cheatSheets, snippetPath, cheatSheetPath, getSnippet } from '../src/content';
 import { LANGUAGES } from '../src/content/languages';
 import verification from '../src/data/verification.json';
@@ -75,6 +76,24 @@ describe('content catalogue', () => {
     }
     for (const lang of ['sql', 'python', 'pyspark']) {
       expect(snippets.filter((s) => s.language === lang && s.status === 'verified').length, lang).toBeGreaterThanOrEqual(10);
+    }
+  });
+
+  it('every snippet explains how it works and what to watch out for', () => {
+    for (const s of snippets) {
+      expect(s.explanation.length, s.id).toBeGreaterThan(80);
+      expect(s.gotchas.length, s.id).toBeGreaterThan(0);
+    }
+  });
+
+  it('merged snippets are gone and redirect to an existing page', async () => {
+    const { mergedSnippets } = await import('../src/data/merged.js');
+    const { redirects } = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+    for (const [id, m] of Object.entries(mergedSnippets)) {
+      const kept = snippets.find((s) => s.id === m.into);
+      expect(snippets.some((s) => s.id === id)).toBe(false);
+      expect(kept, m.into).toBeTruthy();
+      expect(redirects).toContainEqual({ source: m.path, destination: snippetPath(kept), permanent: true });
     }
   });
 

@@ -128,10 +128,25 @@ describe('legacy title mapping', () => {
   it('every v1 seed title still resolves to a snippet', async () => {
     const { LEGACY_SEED_DEFAULTS } = await import('../src/lib/legacySeedDefaults.js');
     const { snippets } = await import('../src/content/index.js');
+    const { mergedSnippets } = await import('../src/data/merged.js');
     const known = new Set(snippets.map((s) => `${s.language}::${s.legacyTitle}`));
     const titles = new Set(snippets.map((s) => s.legacyTitle));
+    for (const m of Object.values(mergedSnippets)) titles.add(m.title);
     const missing = Object.keys(LEGACY_SEED_DEFAULTS).filter((k) => !known.has(k) && !titles.has(k.split('::')[1]));
     expect(missing).toEqual([]);
+  });
+});
+
+describe('merged snippets', () => {
+  const old = 'python-pandas-profiling-for-eda';
+  const kept = 'python-data-profiling-with-pandas-profiling';
+  it('moves saved items, old titles and imports to the page that stayed', () => {
+    expect(normalizeState({ favorites: { [old]: '2026-01-01' } }).favorites).toEqual({ [kept]: '2026-01-01' });
+    const migrated = migrateLegacy({ legacySnippets: [{ id: 'x', title: 'pandas Profiling for EDA', language: 'python', isFavorite: true }], ...ctx });
+    expect(migrated.favorites[kept]).toBeTruthy();
+    expect(migrated.legacyIds.x).toEqual({ kind: 'snippet', id: kept });
+    const file = JSON.stringify({ format: 'snippetbase-library', favorites: [old], personal: [] });
+    expect(parseImport(file, ctx).favorites).toEqual([kept]);
   });
 });
 

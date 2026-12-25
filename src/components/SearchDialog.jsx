@@ -1,17 +1,15 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Command } from 'cmdk';
-import { ArrowRight, Bookmark, Code2, FileText, Search, User } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { createIndex, runSearch, SUGGESTED_QUERIES } from '../lib/search';
 import { languageLabel } from '../content/languages';
 import { useUserData } from '../state/UserData';
-import { NAV } from '../content/nav';
 
 const SearchContext = createContext({ open: () => {} });
 export const useSearchDialog = () => useContext(SearchContext);
 
-const KIND_ICON = { snippet: Code2, cheatsheet: FileText, personal: User };
-const KIND_LABEL = { snippet: 'Snippet', cheatsheet: 'Cheat sheet', personal: 'My snippet' };
+const KIND_LABEL = { snippet: 'Snippet', cheatsheet: 'Cheat sheet', personal: 'Your snippet' };
 
 function Dialog({ onClose }) {
   const navigate = useNavigate();
@@ -47,7 +45,7 @@ function Dialog({ onClose }) {
       heading: `${KIND_LABEL[kind]}s`,
       items: results.filter((r) => r.kind === kind && r.tier !== 'code'),
     })),
-    { key: 'code', heading: 'Also mentioned in code', items: results.filter((r) => r.tier === 'code').slice(0, 5) },
+    { key: 'code', heading: 'Mentioned in the code', items: results.filter((r) => r.tier === 'code').slice(0, 5) },
   ].filter((g) => g.items.length);
 
   // Every new query starts at the top, with the best result selected.
@@ -58,57 +56,46 @@ function Dialog({ onClose }) {
   }, [query, firstValue]);
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[12vh]" role="presentation">
-      <div className="absolute inset-0 animate-fade-in bg-black/50 backdrop-blur-sm" onClick={onClose} />
+    <div className="fixed inset-0 z-[70] flex items-start justify-center px-3 pt-3 sm:px-4 sm:pt-[12vh]" role="presentation">
+      <div className="absolute inset-0 animate-fade-in bg-black/60" onClick={onClose} />
       <Command
         label="Search SnippetBase"
         shouldFilter={false}
         loop
         value={selected}
         onValueChange={setSelected}
-        className="relative w-full max-w-xl animate-pop-in overflow-hidden rounded-xl border border-line bg-surface shadow-2xl shadow-black/30"
+        className="relative w-full max-w-xl animate-pop-in overflow-hidden rounded-xl border border-line bg-surface shadow-2xl shadow-black/20"
         onKeyDown={(e) => e.key === 'Escape' && onClose()}
       >
-        <div className="flex items-center gap-2 border-b border-line px-4">
+        <div className="flex items-center gap-2 border-b border-line pl-4 pr-2">
           <Search size={17} className="shrink-0 text-subtle" />
           <Command.Input
             ref={inputRef}
             autoFocus
             value={query}
             onValueChange={setQuery}
-            placeholder="Search snippets, commands, and examples…"
-            className="h-12 w-full bg-transparent text-[15px] text-fg placeholder:text-subtle focus:outline-none"
+            placeholder="Search snippets and cheat sheets"
+            className="h-14 w-full bg-transparent text-base text-fg placeholder:text-subtle focus:outline-none"
           />
-          <kbd className="kbd">Esc</kbd>
+          <button type="button" onClick={onClose} className="icon-btn" aria-label="Close search"><X size={18} aria-hidden="true" /></button>
         </div>
-        <Command.List ref={listRef} className="max-h-[min(60vh,440px)] overflow-y-auto p-2">
+        <Command.List ref={listRef} className="max-h-[min(70vh,480px)] overflow-y-auto p-2">
           {query.trim() && (
             <Command.Empty className="px-3 py-8 text-center text-sm">
               <p className="font-medium text-fg">No results for “{query}”</p>
-              <p className="mt-1 text-subtle">Check the spelling, use fewer words, or try one of these:</p>
-              <p className="mt-3 flex flex-wrap justify-center gap-1.5">
+              <p className="mt-1 text-muted">Try fewer words, or one of these:</p>
+              <p className="mt-4 flex flex-wrap justify-center gap-2">
                 {SUGGESTED_QUERIES.slice(0, 4).map((s) => (
-                  <button key={s} type="button" onClick={() => suggest(s)} className="chip hover:border-accent/50 hover:text-fg">{s}</button>
+                  <button key={s} type="button" onClick={() => suggest(s)} className="pill">{s}</button>
                 ))}
               </p>
             </Command.Empty>
           )}
           {!query.trim() && (
-            <Command.Group heading="Try searching for" className="sb-cmd-group">
+            <Command.Group heading="Popular searches" className="sb-cmd-group">
               {SUGGESTED_QUERIES.map((s) => (
                 <Command.Item key={s} value={`suggest:${s}`} onSelect={() => suggest(s)} className="sb-cmd-item">
-                  <Search size={16} className="text-subtle" />
-                  <span className="flex-1">{s}</span>
-                </Command.Item>
-              ))}
-            </Command.Group>
-          )}
-          {!query.trim() && (
-            <Command.Group heading="Go to" className="sb-cmd-group">
-              {NAV.map((n) => (
-                <Command.Item key={n.to} value={n.to} onSelect={() => go(n.to)} className="sb-cmd-item">
-                  <n.icon size={16} className="text-subtle" />
-                  <span className="flex-1">{n.label}</span>
+                  {s}
                 </Command.Item>
               ))}
             </Command.Group>
@@ -116,32 +103,24 @@ function Dialog({ onClose }) {
           {groups.map((g) => (
             <Command.Group key={g.key} heading={g.heading} className="sb-cmd-group">
               {g.items.map((r) => {
-                const Icon = KIND_ICON[r.kind] || Bookmark;
                 return (
                   <Command.Item key={`${r.kind}:${r.id}`} value={`${r.kind}:${r.id}`} onSelect={() => go(r.path)} className="sb-cmd-item">
-                    <Icon size={16} className="shrink-0 text-subtle" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate">{r.title}</span>
-                      {r.description && <span className="block truncate text-xs text-subtle">{r.description}</span>}
+                      {r.description && <span className="block truncate text-[13px] text-muted">{r.description}</span>}
                     </span>
-                    <span className="shrink-0 rounded bg-raised px-1.5 py-0.5 text-[11px] text-muted">{languageLabel(r.language)}</span>
+                    <span className="shrink-0 text-[13px] text-muted">{languageLabel(r.language)}</span>
                   </Command.Item>
                 );
               })}
             </Command.Group>
           ))}
-          {query.trim() && results.length > 0 && (
-            <Command.Item value="__all" onSelect={() => go(`/snippets?q=${encodeURIComponent(query)}`)} className="sb-cmd-item text-muted">
-              <ArrowRight size={16} className="text-subtle" />
-              See all matching snippets
+          {query.trim() && results.length >= 30 && (
+            <Command.Item value="__all" onSelect={() => go(`/snippets?q=${encodeURIComponent(query)}`)} className="sb-cmd-item text-accent">
+              See all results
             </Command.Item>
           )}
         </Command.List>
-        <div className="flex items-center gap-4 border-t border-line px-4 py-2 text-xs text-subtle">
-          <span className="flex items-center gap-1"><kbd className="kbd">↑</kbd><kbd className="kbd">↓</kbd> navigate</span>
-          <span className="flex items-center gap-1"><kbd className="kbd">↵</kbd> open</span>
-          <span className="ml-auto hidden sm:inline">Tip: press <kbd className="kbd">/</kbd> anywhere to search</span>
-        </div>
       </Command>
     </div>
   );

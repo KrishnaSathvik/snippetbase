@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Navigate, useParams } from 'react-router-dom';
+import { Navigate, useLocation, useParams } from 'react-router-dom';
 import { cheatSheetPath, getCheatSheetById, getSnippetById, snippetPath } from '../content';
+import { Seo } from '../lib/seo';
 import { useUserData } from '../state/UserData';
 import NotFound from './NotFound';
 
@@ -9,6 +10,7 @@ import NotFound from './NotFound';
 // during migration; anything else is a 404.
 export default function LegacyRedirect() {
   const { id } = useParams();
+  const { pathname } = useLocation();
   const { ready, state } = useUserData();
   const [target, setTarget] = useState(undefined);
 
@@ -24,7 +26,11 @@ export default function LegacyRedirect() {
 
   if (target) return <Navigate to={target} replace />;
   if (target === null) {
-    return <NotFound title="This link is from the old SnippetBase">Links from the previous version used temporary IDs, so we can’t tell which page this was. Search for it instead; every snippet now has a permanent address.</NotFound>;
+    return <NotFound title="This is an old link">We can’t tell which page it pointed to. Search for it, or start from one of these lists.</NotFound>;
   }
-  return <div className="min-h-[50vh]" aria-busy="true" />;
+  return (
+    <div className="min-h-[50vh]" aria-busy="true">
+      <Seo title="Old link" path={pathname} noindex />
+    </div>
+  );
 }

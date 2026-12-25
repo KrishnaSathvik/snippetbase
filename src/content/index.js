@@ -43,7 +43,6 @@ export const snippets = seedSnippets.map((s) => {
     gotchas: s.gotchas || [],
     expectedCompatibility: s.expectedCompatibility || [],
     tags: s.tags || [],
-    recent: Boolean(s.recent),
     status: verified ? 'verified' : 'unverified',
     verified,
     createdAt: toDate(s.createdAt),

@@ -9,14 +9,13 @@ export default function NotFound({ title = 'Page not found', children }) {
   return (
     <Container className="py-20 text-center">
       <Seo title={title} path="/404" noindex />
-      <p className="font-mono text-sm text-accent">404</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight">{title}</h1>
+      <h1 className="page-title">{title}</h1>
       <p className="mx-auto mt-3 max-w-md text-muted">
-        {children || 'This page doesn’t exist or has moved. Search for what you were looking for, or start from one of these.'}
+        {children || 'This page doesn’t exist. Try a search, or start from one of these lists.'}
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-2">
-        <button type="button" onClick={open} className="btn-primary"><Search size={15} /> Search</button>
-        <Link to="/snippets" className="btn-secondary">Browse snippets</Link>
+        <button type="button" onClick={open} className="btn-primary"><Search size={15} aria-hidden="true" /> Search</button>
+        <Link to="/snippets" className="btn-secondary">Snippets</Link>
         <Link to="/cheat-sheets" className="btn-secondary">Cheat sheets</Link>
       </div>
     </Container>

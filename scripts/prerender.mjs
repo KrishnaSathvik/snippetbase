@@ -10,18 +10,20 @@ const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
 
-const { render, snippets, cheatSheets, languageList, snippetPath, cheatSheetPath, SITE_URL, languageLabel, languageColor } = await import(pathToFileURL(ssrEntry).href);
+const { render, snippets, cheatSheets, languageList, snippetPath, cheatSheetPath, SITE_URL, languageLabel } = await import(pathToFileURL(ssrEntry).href);
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 if (!template.includes('<!--app-html-->') || !template.includes('<!--app-head-->')) {
   throw new Error('dist/index.html is missing the prerender markers');
 }
 
+// The replacements are functions because code on the page can hold "$'" or
+// "$&", which replace() would otherwise expand.
 const fill = (url) => {
   const { html, head, headHtml } = render(url);
   const page = template
-    .replace(/<!--app-head-->[\s\S]*?<!--\/app-head-->/, headHtml)
-    .replace('<!--app-html-->', html);
+    .replace(/<!--app-head-->[\s\S]*?<!--\/app-head-->/, () => headHtml)
+    .replace('<!--app-html-->', () => html);
   return { page, head };
 };
 
@@ -41,7 +43,6 @@ const routes = [
   ...snippets.map((s) => [snippetPath(s), s.updatedAt]),
   ['/cheat-sheets', latest(cheatSheets)],
   ...cheatSheets.map((c) => [cheatSheetPath(c), c.updatedAt]),
-  ['/about'],
   ['/library'],
 ];
 
@@ -81,25 +82,37 @@ const pageCopy = Object.fromEntries(heads.map(({ url, head }) => [url, head]));
 const titleOnly = (t) => t.replace(/ \| SnippetBase$/, '');
 
 await card('/', 'default', { technologies: languageList });
-for (const url of ['/snippets', '/cheat-sheets', '/about']) {
+for (const url of ['/snippets', '/cheat-sheets']) {
   await card(url, 'page', { title: titleOnly(pageCopy[url].title), description: pageCopy[url].description });
 }
 for (const l of languageList) {
   const list = snippets.filter((s) => s.language === l.key);
-  await card(`/snippets/${l.key}`, 'technology', { ...l, count: list.length, examples: list.slice(0, 3).map((s) => s.title) });
+  await card(`/snippets/${l.key}`, 'technology', { ...l, examples: list.slice(0, 3).map((s) => s.title) });
 }
 for (const s of snippets) {
   const l = language[s.language];
-  await card(snippetPath(s), 'snippet', { title: s.title, description: s.description, language: l?.label || s.language, color: l?.color, code: s.code, tagList: s.tags });
+  await card(snippetPath(s), 'snippet', { title: s.title, description: s.description, language: l.label, code: s.code });
 }
 for (const c of cheatSheets) {
-  await card(cheatSheetPath(c), 'cheatSheet', { title: c.title, description: c.description, category: languageLabel(c.category), color: languageColor(c.category), sections: sectionsOf(c.content) });
+  await card(cheatSheetPath(c), 'cheatSheet', { title: c.title, description: c.description, category: languageLabel(c.category), sections: sectionsOf(c.content) });
 }
 for (const { url, head } of heads) {
   const file = path.join(dist, new URL(head.image).pathname);
   if (!fs.existsSync(file)) throw new Error(`${url}: social image ${head.image} was not generated`);
 }
 const ogMs = Date.now() - t0;
+
+// Every page in the sitemap must be reachable from the home page by plain
+// links in the HTML, because search engines don't press buttons.
+const linksOf = (url) => {
+  const file = path.join(dist, url === '/' ? 'index.html' : `${url.slice(1)}.html`);
+  if (!fs.existsSync(file)) throw new Error(`Link to a page that doesn't exist: ${url}`);
+  return [...fs.readFileSync(file, 'utf8').matchAll(/<a [^>]*href="(\/[^"#?]*)/g)].map((m) => m[1]);
+};
+const reached = new Set(['/']);
+for (const url of reached) for (const link of linksOf(url)) reached.add(link);
+const orphans = indexable.map((p) => p.url).filter((url) => !reached.has(url));
+if (orphans.length) throw new Error(`No link leads to: ${orphans.join(', ')}`);
 
 // Unknown URLs: Vercel serves 404.html with a 404 status.
 write('404.html', fill('/__not-found__').page);
@@ -145,7 +158,7 @@ write(
   'llms.txt',
   `# SnippetBase
 
-> Copy-ready code snippets and cheat sheets for data engineering work: SQL, Python, PySpark, dbt, Airflow, Databricks, Kafka and Docker. Every snippet page has the code and what it does; ${snippets.filter((s) => s.gotchas.length).length} reviewed snippets also have an explanation, requirements where they matter and common gotchas, and many of those include a sample input and the output it produces.
+> Copy-ready code snippets and cheat sheets for data engineering work: SQL, Python, PySpark, dbt, Airflow, Databricks, Kafka and Docker. Each of the ${snippets.length} snippet pages has the code, how it works, what it needs and what to watch out for, and many include a sample input and the output it produces.
 
 All pages are static HTML. Snippet URLs follow ${SITE_URL}/snippets/<technology>/<slug>.
 
@@ -165,7 +178,6 @@ ${languageList
 
 ## Optional
 
-- [About SnippetBase](${SITE_URL}/about)
 - [Sitemap](${SITE_URL}/sitemap.xml)
 `,
 );

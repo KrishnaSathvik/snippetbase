@@ -1566,45 +1566,6 @@ plt.show()`,
     updatedAt: new Date("2025-02-23").toISOString(),
   },
 
-  {
-    id: "python-pandas-profiling-for-eda",
-    slug: "pandas-profiling-for-eda",
-    title: "pandas Profiling for EDA",
-    language: "python",
-    code: `import pandas as pd
-from ydata_profiling import ProfileReport
-
-# Load data
-df = pd.read_csv('data.csv')
-
-# Quick overview
-print(df.info())
-print(df.describe())
-print(df.isnull().sum())
-
-# Generate comprehensive profile report
-profile = ProfileReport(df, 
-    title="Data Profiling Report",
-    explorative=True,
-    dark_mode=True
-)
-
-# Save report
-profile.to_file("data_profile.html")
-
-# In Jupyter: display inline
-# profile.to_widgets()
-
-# Quick pandas EDA
-print("\\nBasic Stats:")
-print(f"Shape: {df.shape}")
-print(f"Duplicates: {df.duplicated().sum()}")
-print(f"Memory: {df.memory_usage(deep=True).sum() / 1024**2:.2f} MB")`,
-    description: "Automated exploratory data analysis with pandas profiling",
-    tags: ["eda", "profiling", "pandas"],
-    createdAt: new Date("2025-02-14").toISOString(),
-    updatedAt: new Date("2025-02-24").toISOString(),
-  },
 
   // ===== LANGCHAIN / RAG SNIPPETS (10) =====
   {

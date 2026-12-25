@@ -2,6 +2,7 @@
 // migration, import validation and export. No browser APIs here, so all of it
 // is unit-tested (tests/userData.test.js).
 import { LEGACY_SEED_DEFAULTS } from './legacySeedDefaults';
+import { currentId, mergedSnippets } from '../data/merged';
 
 export const STATE_VERSION = 2;
 export const EXPORT_FORMAT = 'snippetbase-library';
@@ -77,6 +78,10 @@ export const migrateLegacy = ({ legacySnippets = [], legacyCheatSheets = [], sni
   const state = emptyState();
   const now = new Date().toISOString();
   const snippetByTitle = new Map(snippets.map((s) => [s.legacyTitle || s.title, s]));
+  for (const m of Object.values(mergedSnippets)) {
+    const kept = snippets.find((s) => s.id === m.into);
+    if (kept) snippetByTitle.set(m.title, kept);
+  }
   const sheetByTitle = new Map(cheatSheets.map((c) => [c.title, c]));
 
   for (const old of Array.isArray(legacySnippets) ? legacySnippets : []) {
@@ -115,12 +120,12 @@ export const migrateLegacy = ({ legacySnippets = [], legacyCheatSheets = [], sni
 export const normalizeState = (raw) => {
   const state = emptyState();
   if (!isObj(raw)) return state;
-  const map = (v, fn) => (isObj(v) ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fn(x)]).filter(([, x]) => x)) : {});
+  const map = (v, fn) => (isObj(v) ? Object.fromEntries(Object.entries(v).map(([k, x]) => [currentId(k), fn(x)]).filter(([, x]) => x)) : {});
   state.favorites = map(raw.favorites, (v) => (typeof v === 'string' ? v : null));
   state.copies = map(raw.copies, (v) => count(v) || null);
   state.views = map(raw.views, (v) => count(v) || null);
   state.personal = (Array.isArray(raw.personal) ? raw.personal : []).map((p) => sanitizePersonalSnippet(p)).filter(Boolean).slice(0, LIMITS.personalSnippets);
-  state.legacyIds = map(raw.legacyIds, (v) => (isObj(v) && typeof v.id === 'string' && typeof v.kind === 'string' ? { kind: v.kind, id: v.id } : null));
+  state.legacyIds = map(raw.legacyIds, (v) => (isObj(v) && typeof v.id === 'string' && typeof v.kind === 'string' ? { kind: v.kind, id: currentId(v.id) } : null));
   if (typeof raw.migratedAt === 'string') state.migratedAt = raw.migratedAt;
   if (typeof raw.lastExportAt === 'string' && !Number.isNaN(Date.parse(raw.lastExportAt))) state.lastExportAt = raw.lastExportAt;
   return state;
@@ -156,7 +161,7 @@ export const parseImport = (text, { snippets, cheatSheets }) => {
     const rawPersonal = Array.isArray(data.personal) ? data.personal : [];
     const personal = rawPersonal.map((p) => sanitizePersonalSnippet(p)).filter(Boolean).slice(0, LIMITS.personalSnippets);
     const personalIds = new Set(personal.map((p) => p.id));
-    const favorites = (Array.isArray(data.favorites) ? data.favorites : []).filter(
+    const favorites = (Array.isArray(data.favorites) ? data.favorites : []).map(currentId).filter(
       (id) => typeof id === 'string' && (knownIds.has(id) || personalIds.has(id)),
     );
     return { ok: true, favorites, personal, skipped: rawPersonal.length - personal.length };

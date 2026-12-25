@@ -1,14 +1,14 @@
 // Technology metadata. `prism` is the grammar used to highlight code; the key
 // itself is the technology used in URLs (/snippets/<key>/<slug>).
 export const LANGUAGES = {
-  sql: { label: 'SQL', prism: 'sql', color: '#39C6B5', blurb: 'Window functions, CTEs, deduplication, pivots and query patterns.' },
-  python: { label: 'Python', prism: 'python', color: '#F5B84B', blurb: 'Utilities, pandas, machine learning, LLM APIs and vector databases.' },
-  pyspark: { label: 'PySpark', prism: 'python', color: '#EC6F72', blurb: 'DataFrames, joins, partitioning, Delta Lake and streaming.' },
-  dbt: { label: 'dbt', prism: 'sql', color: '#F08A5D', blurb: 'Models, macros, tests, snapshots and incremental logic.' },
-  airflow: { label: 'Airflow', prism: 'python', color: '#5BA4E6', blurb: 'DAGs, TaskFlow, sensors, XCom and scheduling patterns.' },
-  databricks: { label: 'Databricks', prism: 'python', color: '#E86A50', blurb: 'Auto Loader, Unity Catalog, Delta Live Tables, secrets and cluster settings.' },
-  kafka: { label: 'Kafka', prism: 'python', color: '#A78BFA', blurb: 'Producers, consumers, schema registry and delivery guarantees.' },
-  docker: { label: 'Docker', prism: 'docker', color: '#60A5FA', blurb: 'Dockerfiles and Compose stacks for data and ML work.' },
+  sql: { label: 'SQL', prism: 'sql', blurb: 'Window functions, CTEs, removing duplicates, pivots and dates.' },
+  python: { label: 'Python', prism: 'python', blurb: 'Everyday utilities, pandas, machine learning and AI apps.' },
+  pyspark: { label: 'PySpark', prism: 'python', blurb: 'DataFrames, joins, partitioning, Delta Lake and streaming.' },
+  dbt: { label: 'dbt', prism: 'sql', blurb: 'Models, macros, tests, snapshots and incremental loads.' },
+  airflow: { label: 'Airflow', prism: 'python', blurb: 'DAGs, sensors, scheduling, alerts and passing data between tasks.' },
+  databricks: { label: 'Databricks', prism: 'python', blurb: 'Loading files, Unity Catalog, pipelines, secrets and clusters.' },
+  kafka: { label: 'Kafka', prism: 'python', blurb: 'Producers, consumers, schemas and safe delivery.' },
+  docker: { label: 'Docker', prism: 'docker', blurb: 'Dockerfiles and Compose files for data and ML work.' },
 };
 
 export const CATEGORY_LABELS = {
@@ -19,7 +19,6 @@ export const CATEGORY_LABELS = {
 };
 
 export const languageLabel = (key) => LANGUAGES[key]?.label || CATEGORY_LABELS[key] || key;
-export const languageColor = (key) => LANGUAGES[key]?.color || '#94A3B8';
 
 // Label for a code block: what the code is written in, which for platform
 // categories (Kafka, Airflow, Databricks, dbt, Docker) differs from the category.
@@ -33,3 +32,14 @@ export const codeLabel = (language, code = '') => {
   if (/^[{[]/.test(first)) return 'JSON';
   return 'Python';
 };
+
+// Python covers a lot of ground, so its page is split by subject. The first
+// rule that matches decides; everything else is everyday Python.
+const PYTHON_SUBJECTS = [
+  ['AI and language models', /langchain|openai|prompt|rag\b|vector|embedding|chroma|pinecone|weaviate|qdrant|faiss|text-splitting|overlapping-chunks|structured-object|shared-word|stop-marker|cosine/],
+  ['Machine learning', /train|ml-pipeline|cross-validation|classification|gridsearch|ml-model|confusion|feature|mlflow|fastapi|model|softmax|precision|scale-numbers|one-hot|hold-out|encoding/],
+  ['pandas and data checks', /pandas|quality|great-expectations|pandera|profil|anomal/],
+];
+export const EVERYDAY_PYTHON = 'Everyday Python';
+export const pythonSubject = (id) => PYTHON_SUBJECTS.find(([, re]) => re.test(id))?.[0] || EVERYDAY_PYTHON;
+export const PYTHON_SUBJECT_ORDER = [EVERYDAY_PYTHON, 'pandas and data checks', 'Machine learning', 'AI and language models'];

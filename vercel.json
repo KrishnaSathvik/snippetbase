@@ -14,6 +14,16 @@
       "source": "/snippets/dockerfile/:slug",
       "destination": "/snippets/docker/:slug",
       "permanent": true
+    },
+    {
+      "source": "/snippets/python/pandas-profiling-for-eda",
+      "destination": "/snippets/python/data-profiling-with-pandas-profiling",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "rewrites": [

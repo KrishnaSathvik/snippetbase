@@ -5,7 +5,6 @@ export const cheatSheets = [
     title: "PySpark Functions Cheat Sheet",
     category: "pyspark",
     description: "Complete reference for PySpark transformations, actions, and functions",
-    emoji: "⚡",
     color: "#FF6B6B",
     content: `# PySpark Functions Cheat Sheet
 
@@ -108,12 +107,12 @@ coalesce(col("phone"), col("email"), lit("N/A"))
 
 ## Performance Tips
 
-- ✅ Use \`filter()\` before joins
-- ✅ Use \`broadcast()\` for small tables
-- ✅ Cache frequently used DataFrames
-- ✅ Partition data properly
-- ❌ Avoid \`collect()\` on large datasets
-- ❌ Avoid UDFs when possible (use native functions)
+- Use \`filter()\` before joins
+- Use \`broadcast()\` for small tables
+- Cache frequently used DataFrames
+- Partition data properly
+- Avoid \`collect()\` on large datasets
+- Avoid UDFs when possible (use native functions)
 `,
     tags: ["pyspark", "functions", "reference"],
     createdAt: new Date("2025-01-15").toISOString(),
@@ -126,7 +125,6 @@ coalesce(col("phone"), col("email"), lit("N/A"))
     title: "SQL Window Functions Visual Guide",
     category: "sql",
     description: "SQL window functions with visual examples and common patterns",
-    emoji: "🪟",
     color: "#4ECDC4",
     content: `# SQL Window Functions Cheat Sheet
 
@@ -205,10 +203,10 @@ ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING  -- All rows after
 
 ## Performance Tips
 
-- ✅ Create indexes on PARTITION BY columns
-- ✅ Create indexes on ORDER BY columns
-- ✅ Limit data with WHERE before window functions
-- ❌ Avoid UNBOUNDED when not needed
+- Create indexes on PARTITION BY columns
+- Create indexes on ORDER BY columns
+- Limit data with WHERE before window functions
+- Avoid UNBOUNDED when not needed
 `,
     tags: ["sql", "window-functions", "analytics"],
     createdAt: new Date("2025-01-16").toISOString(),
@@ -221,7 +219,6 @@ ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING  -- All rows after
     title: "dbt Jinja Template Reference",
     category: "dbt",
     description: "Essential Jinja syntax and macros for dbt development",
-    emoji: "🎨",
     color: "#A8E6CF",
     content: `# dbt Jinja Cheat Sheet
 
@@ -318,10 +315,10 @@ loop.last        -- True on last iteration
 
 ## Tips
 
-- ✅ Use {# comments #} for documentation
-- ✅ Test macros in compiled SQL
-- ✅ Use whitespace control: {{- -}}
-- ❌ Don't overuse Jinja - keep SQL readable
+- Use {# comments #} for documentation
+- Test macros in compiled SQL
+- Use whitespace control: {{- -}}
+- Don't overuse Jinja - keep SQL readable
 `,
     tags: ["dbt", "jinja", "templates"],
     createdAt: new Date("2025-01-17").toISOString(),
@@ -334,7 +331,6 @@ loop.last        -- True on last iteration
     title: "Kafka CLI Commands",
     category: "kafka",
     description: "Essential Kafka command-line operations for topic management and debugging",
-    emoji: "🚀",
     color: "#95E1D3",
     content: `# Kafka CLI Commands Cheat Sheet
 
@@ -511,7 +507,6 @@ kafka-configs.sh --describe \\
     title: "Git Commands for Data Engineers",
     category: "git",
     description: "Essential Git workflows and commands for data pipeline development",
-    emoji: "🌿",
     color: "#F38181",
     content: `# Git Cheat Sheet for Data Engineers
 
@@ -676,13 +671,13 @@ data/processed/
 
 ## Tips for Data Teams
 
-- ✅ Branch per feature/pipeline
-- ✅ Commit often with clear messages
-- ✅ Never commit credentials
-- ✅ Never commit large data files
-- ✅ Use .gitignore for data folders
-- ❌ Don't commit to main directly
-- ❌ Don't force push to shared branches
+- Branch per feature/pipeline
+- Commit often with clear messages
+- Never commit credentials
+- Never commit large data files
+- Use .gitignore for data folders
+- Don't commit to main directly
+- Don't force push to shared branches
 `,
     tags: ["git", "version-control", "workflow"],
     createdAt: new Date("2025-01-19").toISOString(),
@@ -793,22 +788,22 @@ docker history image_id
 
 \`\`\`bash
 # Start services
-docker-compose up
+docker compose up
 
 # Start in background
-docker-compose up -d
+docker compose up -d
 
 # Stop services
-docker-compose down
+docker compose down
 
 # View logs
-docker-compose logs -f
+docker compose logs -f
 
 # Rebuild services
-docker-compose up --build
+docker compose up --build
 
 # Scale service
-docker-compose up --scale web=3
+docker compose up --scale web=3
 \`\`\`
 
 ## Cleanup
@@ -847,16 +842,16 @@ CMD ["python", "app.py"]
 
 ## Tips
 
-- ✅ Use \`.dockerignore\` to exclude files
-- ✅ Use multi-stage builds for smaller images
-- ✅ Don't run as root in production
-- ✅ One process per container
-- ❌ Don't store data in containers
-- ❌ Don't use \`:latest\` in production
+- Use \`.dockerignore\` to exclude files
+- Use multi-stage builds for smaller images
+- Don't run as root in production
+- One process per container
+- Don't store data in containers
+- Don't use \`:latest\` in production
 `,
     tags: ["docker", "containers", "devops"],
     createdAt: new Date("2025-01-20").toISOString(),
-    updatedAt: new Date("2025-01-20").toISOString()
+    updatedAt: new Date("2026-12-25").toISOString()
   },
 
   {
@@ -999,12 +994,12 @@ t.index(2)             # Find index
 
 ## Performance Tips
 
-- ✅ Use sets for membership testing
-- ✅ Use dict for key lookups
-- ✅ Use tuples for immutable data
-- ✅ Use list comprehensions (faster than loops)
-- ❌ Don't use lists for lookups (slow)
-- ❌ Don't modify list while iterating
+- Use sets for membership testing
+- Use dict for key lookups
+- Use tuples for immutable data
+- Use list comprehensions (faster than loops)
+- Don't use lists for lookups (slow)
+- Don't modify list while iterating
 `,
     tags: ["python", "data-structures", "basics"],
     createdAt: new Date("2025-01-21").toISOString(),
@@ -1079,24 +1074,24 @@ df[(df['age'] > 25) & (df['city'] == 'NYC')]
 df['new_col'] = df['col1'] + df['col2']
 
 # Rename columns
-df.rename(columns={'old': 'new'}, inplace=True)
+df = df.rename(columns={'old': 'new'})
 
 # Drop columns
-df.drop(['col1', 'col2'], axis=1, inplace=True)
+df = df.drop(columns=['col1', 'col2'])
 
 # Drop rows
-df.drop([0, 1], axis=0, inplace=True)
+df = df.drop(index=[0, 1])
 
 # Replace values
-df['col'].replace('old', 'new', inplace=True)
+df['col'] = df['col'].replace('old', 'new')
 
 # Fill missing values
-df.fillna(0, inplace=True)
-df.fillna(method='ffill', inplace=True)  # Forward fill
+df = df.fillna(0)
+df = df.ffill()  # Copy the last value down
 
 # Drop missing values
-df.dropna(inplace=True)
-df.dropna(subset=['col1'], inplace=True)
+df = df.dropna()
+df = df.dropna(subset=['col1'])
 \`\`\`
 
 ## GroupBy Operations
@@ -1171,16 +1166,16 @@ df.to_sql('table_name', connection, if_exists='replace')
 
 ## Performance Tips
 
-- ✅ Use vectorized operations (avoid loops)
-- ✅ Use \`query()\` for complex filters
-- ✅ Use \`category\` dtype for repeated strings
-- ✅ Use \`inplace=True\` to save memory
-- ❌ Don't use \`iterrows()\` (very slow)
-- ❌ Don't chain too many operations
+- Use vectorized operations (avoid loops)
+- Use \`query()\` for complex filters
+- Use \`category\` dtype for repeated strings
+- Assign the result back, as in \`df = df.dropna()\`. \`inplace=True\` rarely saves memory
+- Don't use \`iterrows()\` (very slow)
+- Don't chain too many operations
 `,
     tags: ["pandas", "python", "data-analysis"],
     createdAt: new Date("2025-01-22").toISOString(),
-    updatedAt: new Date("2025-01-22").toISOString()
+    updatedAt: new Date("2026-12-25").toISOString()
   },
 
   {
@@ -1344,12 +1339,12 @@ text = re.sub(r'\\d{3}-\\d{2}-\\d{4}', 'XXX-XX-XXXX', text)
 
 ## Tips
 
-- ✅ Test patterns at regex101.com
-- ✅ Use raw strings: r'pattern'
-- ✅ Use named groups for clarity
-- ✅ Compile patterns used repeatedly
-- ❌ Don't use regex for complex parsing (use parser)
-- ❌ Avoid greedy quantifiers when possible
+- Test patterns at regex101.com
+- Use raw strings: r'pattern'
+- Use named groups for clarity
+- Compile patterns used repeatedly
+- Don't use regex for complex parsing (use parser)
+- Avoid greedy quantifiers when possible
 `,
     tags: ["regex", "data-cleaning", "validation"],
     createdAt: new Date("2025-01-23").toISOString(),
@@ -1576,12 +1571,12 @@ tail -n +2 data.csv | \\       # Skip header
 
 ## Tips
 
-- ✅ Use \`man command\` for help
-- ✅ Pipe commands together for complex operations
-- ✅ Use \`less\` to view large files
-- ✅ Test commands on small data first
-- ❌ Be careful with \`rm -rf\` (no undo!)
-- ❌ Don't process huge files without sampling
+- Use \`man command\` for help
+- Pipe commands together for complex operations
+- Use \`less\` to view large files
+- Test commands on small data first
+- Be careful with \`rm -rf\` (no undo!)
+- Don't process huge files without sampling
 `,
     tags: ["linux", "bash", "shell"],
     createdAt: new Date("2025-01-24").toISOString(),
@@ -1778,11 +1773,11 @@ WHERE EXISTS (
 ## Join Performance Tips
 
 \`\`\`sql
--- ✅ Index join columns
+-- Index join columns
 CREATE INDEX idx_orders_customer 
     ON orders(customer_id);
 
--- ✅ Filter before joining when possible
+-- Filter before joining when possible
 SELECT c.*, o.*
 FROM customers c
 INNER JOIN (
@@ -1790,11 +1785,11 @@ INNER JOIN (
     WHERE order_date >= '2024-01-01'
 ) o ON c.customer_id = o.customer_id;
 
--- ✅ Use appropriate join type
+-- Use appropriate join type
 -- Don't use FULL JOIN if LEFT JOIN is enough
 
--- ❌ Avoid Cartesian products (CROSS JOIN without condition)
--- ❌ Don't join on functions
+-- Avoid Cartesian products (CROSS JOIN without condition)
+-- Don't join on functions
 -- Bad:  ON LOWER(c.email) = LOWER(o.email)
 -- Good: ON c.email = o.email (with proper casing)
 \`\`\`
@@ -1835,12 +1830,12 @@ INNER JOIN courses c
 
 ## Tips
 
-- ✅ Always specify join condition
-- ✅ Use table aliases for readability
-- ✅ Test with small datasets first
-- ✅ Index foreign key columns
-- ❌ Avoid SELECT * in production
-- ❌ Be careful with FULL OUTER JOIN (expensive)
+- Always specify join condition
+- Use table aliases for readability
+- Test with small datasets first
+- Index foreign key columns
+- Avoid SELECT * in production
+- Be careful with FULL OUTER JOIN (expensive)
 `,
     tags: ["sql", "joins", "database"],
     createdAt: new Date("2025-01-25").toISOString(),
@@ -1859,8 +1854,8 @@ INNER JOIN courses c
 ## Import
 
 \`\`\`python
-from datetime import datetime, date, time, timedelta
-import pytz  # For timezones
+from datetime import datetime, date, time, timedelta, timezone
+from zoneinfo import ZoneInfo  # Python 3.9 or newer
 \`\`\`
 
 ## Create Datetime Objects
@@ -1947,26 +1942,25 @@ dt.strftime('%B')                     # Month name: 'January'
 ## Timezones
 
 \`\`\`python
-import pytz
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
-# List timezones
-pytz.all_timezones
+central = ZoneInfo('America/Chicago')
 
-# Create timezone-aware datetime
-utc_tz = pytz.UTC
-eastern_tz = pytz.timezone('US/Eastern')
-
-# Current time in timezone
-now_utc = datetime.now(utc_tz)
-now_eastern = datetime.now(eastern_tz)
+# Current time in a timezone
+now_utc = datetime.now(timezone.utc)
+now_central = datetime.now(central)
 
 # Convert between timezones
-utc_time = datetime.now(pytz.UTC)
-eastern_time = utc_time.astimezone(eastern_tz)
+central_time = now_utc.astimezone(central)
 
-# Make naive datetime aware
-naive_dt = datetime.now()
-aware_dt = eastern_tz.localize(naive_dt)
+# Say which timezone a plain datetime is in
+plain = datetime(2024, 1, 15, 14, 30)
+aware = plain.replace(tzinfo=central)
+
+# List all names
+from zoneinfo import available_timezones
+sorted(available_timezones())
 \`\`\`
 
 ## Common Pandas Operations
@@ -2004,7 +1998,7 @@ timestamp = dt.timestamp()            # 1705334400.0
 dt = datetime.fromtimestamp(timestamp)
 
 # UTC timestamp
-dt = datetime.utcfromtimestamp(timestamp)
+dt = datetime.fromtimestamp(timestamp, tz=timezone.utc)
 \`\`\`
 
 ## Common Patterns
@@ -2043,7 +2037,7 @@ business_days = pd.bdate_range(start, end).size
 \`\`\`python
 # Generate date range
 dates = pd.date_range('2024-01-01', '2024-12-31', freq='D')  # Daily
-months = pd.date_range('2024-01-01', '2024-12-31', freq='M')  # Monthly
+months = pd.date_range('2024-01-01', '2024-12-31', freq='ME')  # Month ends
 \`\`\`
 
 ### First/Last Day of Month
@@ -2087,16 +2081,16 @@ df.withColumn('days_diff', F.datediff('end_date', 'start_date'))
 
 ## Tips
 
-- ✅ Always use timezone-aware datetimes for UTC
-- ✅ Store dates in UTC, convert to local for display
-- ✅ Use ISO 8601 format (YYYY-MM-DD) for strings
-- ✅ Use pandas for bulk date operations
-- ❌ Don't compare naive and aware datetimes
-- ❌ Don't hardcode timezones (use pytz)
+- Always use timezone-aware datetimes for UTC
+- Store dates in UTC, convert to local for display
+- Use ISO 8601 format (YYYY-MM-DD) for strings
+- Use pandas for bulk date operations
+- Don't compare naive and aware datetimes
+- Don't write fixed UTC offsets. Use zoneinfo names like \`America/Chicago\`
 `,
     tags: ["python", "datetime", "dates"],
     createdAt: new Date("2025-01-26").toISOString(),
-    updatedAt: new Date("2025-01-26").toISOString()
+    updatedAt: new Date("2026-12-25").toISOString()
   },
 
   {
@@ -2463,12 +2457,12 @@ for notebook in notebooks:
 
 ## Tips
 
-- ✅ Use %fs for quick file operations
-- ✅ Use widgets for parameterized notebooks
-- ✅ Use dbutils.secrets for credentials
-- ✅ Display DataFrames with display() for visualizations
-- ❌ Don't hardcode secrets in notebooks
-- ❌ Don't use %sh for production code
+- Use %fs for quick file operations
+- Use widgets for parameterized notebooks
+- Use dbutils.secrets for credentials
+- Display DataFrames with display() for visualizations
+- Don't hardcode secrets in notebooks
+- Don't use %sh for production code
 `,
     tags: ["databricks", "magic-commands", "notebooks"],
     createdAt: new Date("2025-01-27").toISOString(),
@@ -2742,19 +2736,19 @@ np.random.shuffle(arr)
 ## Performance Tips
 
 \`\`\`python
-# ✅ Vectorized operations (fast)
+# Vectorized operations (fast)
 arr * 2
 
-# ❌ Python loops (slow)
+# Python loops (slow)
 [x * 2 for x in arr]
 
-# ✅ Use views when possible (no copy)
+# Use views when possible (no copy)
 arr_view = arr[1:5]
 
-# ✅ Specify dtype to save memory
+# Specify dtype to save memory
 arr = np.array([1, 2, 3], dtype=np.int8)  # Instead of int64
 
-# ✅ Use in-place operations
+# Use in-place operations
 arr += 10  # Instead of arr = arr + 10
 \`\`\`
 
@@ -2787,12 +2781,12 @@ dist = np.linalg.norm(points[:, None] - points, axis=2)
 
 ## Tips
 
-- ✅ Use NumPy for numerical operations (100x faster than Python)
-- ✅ Avoid loops - use vectorization
-- ✅ Use views instead of copies when possible
-- ✅ Specify dtype to control memory usage
-- ❌ Don't convert to Python list for operations
-- ❌ Don't use NumPy for string operations
+- Use NumPy for numerical operations (much faster than Python loops)
+- Avoid loops - use vectorization
+- Use views instead of copies when possible
+- Specify dtype to control memory usage
+- Don't convert to Python list for operations
+- Don't use NumPy for string operations
 `,
     tags: ["numpy", "python", "arrays"],
     createdAt: new Date("2025-01-28").toISOString(),
@@ -2864,9 +2858,8 @@ Cmd/Ctrl + Shift + \`   New terminal
 
 ## Tips
 
-- ✅ Learn 5 shortcuts per week
-- ✅ Customize shortcuts for your workflow
-- ✅ Use Command Palette when unsure
+- Customize shortcuts for your workflow
+- Use Command Palette when unsure
 `,
     tags: ["vscode", "shortcuts", "productivity"],
     createdAt: new Date("2025-01-29").toISOString(),
@@ -2924,11 +2917,11 @@ Cmd/Ctrl + Shift + \`   New terminal
 
 ## API Design Tips
 
-- ✅ Use 201 for POST requests that create resources
-- ✅ Use 204 for DELETE requests
-- ✅ Use 409 for conflicts (duplicate email, etc.)
-- ✅ Return 422 with validation details
-- ❌ Don't use 200 for everything
+- Use 201 for POST requests that create resources
+- Use 204 for DELETE requests
+- Use 409 for conflicts (duplicate email, etc.)
+- Return 422 with validation details
+- Don't use 200 for everything
 `,
     tags: ["http", "api", "web"],
     createdAt: new Date("2025-01-30").toISOString(),
@@ -3062,11 +3055,11 @@ words = ["hello", "world", "python"]
 
 ## Tips
 
-- ✅ Use comprehensions for simple transformations
-- ✅ Use generator expressions for large datasets
-- ✅ Keep comprehensions simple (1-2 lines max)
-- ❌ Don't nest comprehensions deeply (hard to read)
-- ❌ Don't use for complex logic (use functions)
+- Use comprehensions for simple transformations
+- Use generator expressions for large datasets
+- Keep comprehensions simple (1-2 lines max)
+- Don't nest comprehensions deeply (hard to read)
+- Don't use for complex logic (use functions)
 `,
     tags: ["python", "comprehensions", "functional"],
     createdAt: new Date("2025-01-31").toISOString(),
@@ -3078,22 +3071,19 @@ words = ["hello", "world", "python"]
     slug: "airflow-dag-patterns",
     title: "Airflow DAG Patterns",
     category: "airflow",
-    description: "Common Airflow DAG patterns and best practices",
+    description: "Common Airflow 3 patterns: DAGs, operators, sensors and passing data",
     color: "#FFEAA7",
     content: `# Airflow DAG Patterns Cheat Sheet
 
 ## Basic DAG Structure
 
 \`\`\`python
-from airflow import DAG
-from airflow.operators.python import PythonOperator
 from datetime import datetime, timedelta
+from airflow.sdk import DAG
 
 default_args = {
     'owner': 'data_team',
     'depends_on_past': False,
-    'email_on_failure': True,
-    'email_on_retry': False,
     'retries': 1,
     'retry_delay': timedelta(minutes=5)
 }
@@ -3102,7 +3092,7 @@ dag = DAG(
     'my_dag',
     default_args=default_args,
     description='My DAG description',
-    schedule_interval=timedelta(days=1),
+    schedule=timedelta(days=1),
     start_date=datetime(2024, 1, 1),
     catchup=False,
     tags=['etl', 'daily']
@@ -3126,9 +3116,13 @@ task2.set_downstream([task3, task4])
 ## Common Operators
 
 \`\`\`python
-# Python Operator
-def my_function(**context):
-    print(context['ds'])  # Execution date
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.providers.standard.operators.bash import BashOperator
+from airflow.providers.common.sql.operators.sql import SQLExecuteQueryOperator
+
+# Run a Python function
+def my_function(run_id, **context):
+    print(run_id)  # name of this run
     return "success"
 
 python_task = PythonOperator(
@@ -3137,28 +3131,29 @@ python_task = PythonOperator(
     dag=dag
 )
 
-# Bash Operator
+# Run a shell command
 bash_task = BashOperator(
     task_id='bash_task',
     bash_command='echo "Hello"',
     dag=dag
 )
 
-# SQL Operator
-sql_task = PostgresOperator(
+# Run SQL on any connected database
+sql_task = SQLExecuteQueryOperator(
     task_id='sql_task',
-    postgres_conn_id='postgres_default',
-    sql='SELECT * FROM table',
+    conn_id='postgres_default',
+    sql='SELECT COUNT(*) FROM orders',
     dag=dag
 )
 \`\`\`
 
-## TaskFlow API (Airflow 2.0+)
+## TaskFlow API
 
 \`\`\`python
-from airflow.decorators import task, dag
+from datetime import datetime
+from airflow.sdk import dag, task
 
-@dag(schedule_interval='@daily', start_date=datetime(2024, 1, 1))
+@dag(schedule='@daily', start_date=datetime(2024, 1, 1), catchup=False)
 def my_dag():
     @task
     def extract():
@@ -3183,7 +3178,7 @@ my_dag()
 
 \`\`\`python
 # File Sensor
-from airflow.sensors.filesystem import FileSensor
+from airflow.providers.standard.sensors.filesystem import FileSensor
 
 file_sensor = FileSensor(
     task_id='wait_for_file',
@@ -3233,16 +3228,16 @@ for i in range(10):
 
 ## Tips
 
-- ✅ Use TaskFlow API for simple DAGs
-- ✅ Set catchup=False for backfill control
-- ✅ Use sensors for external dependencies
-- ✅ Use XCom for small data (< 48KB)
-- ❌ Don't store large data in XCom
-- ❌ Don't use dynamic start dates
+- Use TaskFlow API for simple DAGs
+- Set catchup=False so a new DAG doesn't run every past day
+- Use sensors for external dependencies
+- Use XCom for small values such as ids and file paths
+- Don't store large data in XCom
+- Don't use dynamic start dates
 `,
     tags: ["airflow", "dag", "orchestration"],
     createdAt: new Date("2025-02-01").toISOString(),
-    updatedAt: new Date("2025-02-01").toISOString()
+    updatedAt: new Date("2026-12-25").toISOString()
   },
 
   {
@@ -3389,10 +3384,10 @@ jobs:
 
 ## Tips
 
-- ✅ Use 2 spaces for indentation (no tabs)
-- ✅ Quote strings with special characters
-- ✅ Use anchors for repeated values
-- ❌ Don't mix tabs and spaces
+- Use 2 spaces for indentation (no tabs)
+- Quote strings with special characters
+- Use anchors for repeated values
+- Don't mix tabs and spaces
 `,
     tags: ["yaml", "config", "devops"],
     createdAt: new Date("2025-02-02").toISOString(),
@@ -3474,10 +3469,10 @@ filtered = [x for x in data if x['status'] == 'active']
 
 ## Tips
 
-- ✅ Use \`json.loads()\` for strings
-- ✅ Use \`json.load()\` for files
-- ✅ Handle JSONDecodeError exceptions
-- ❌ Don't parse untrusted JSON
+- Use \`json.loads()\` for strings
+- Use \`json.load()\` for files
+- Handle JSONDecodeError exceptions
+- Check the fields of JSON that comes from outside before you use them
 `,
     tags: ["python", "json", "data"],
     createdAt: new Date("2025-02-03").toISOString(),
@@ -3605,10 +3600,10 @@ done < file.txt
 
 ## Tips
 
-- ✅ Quote variables: "$VAR"
-- ✅ Use local in functions
-- ✅ Check exit codes: $?
-- ❌ Don't forget spaces in [ ]
+- Quote variables: "$VAR"
+- Use local in functions
+- Check exit codes: $?
+- Don't forget spaces in [ ]
 `,
     tags: ["bash", "shell", "scripting"],
     createdAt: new Date("2025-02-04").toISOString(),
@@ -3695,9 +3690,9 @@ db.collection.aggregate([
 
 ## Tips
 
-- ✅ Use indexes for performance
-- ✅ Use $set for updates
-- ✅ Use aggregation for complex queries
+- Use indexes for performance
+- Use $set for updates
+- Use aggregation for complex queries
 `,
     tags: ["mongodb", "database", "nosql"],
     createdAt: new Date("2025-02-05").toISOString(),
@@ -3797,10 +3792,10 @@ SELECT * FROM ranked_data WHERE rn = 1;
 
 ## Tips
 
-- ✅ Use EXPLAIN ANALYZE for query plans
-- ✅ Create indexes on frequently queried columns
-- ✅ Use CTEs for complex queries
-- ❌ Don't use SELECT * in production
+- Use EXPLAIN ANALYZE for query plans
+- Create indexes on frequently queried columns
+- Use CTEs for complex queries
+- Don't use SELECT * in production
 `,
     tags: ["sql", "postgresql", "database"],
     createdAt: new Date("2025-02-06").toISOString(),
@@ -3899,12 +3894,12 @@ GET /api/users?fields=id,name,email
 
 ## Tips
 
-- ✅ Use nouns for resources, not verbs
-- ✅ Use plural nouns: /users not /user
-- ✅ Return consistent response format
-- ✅ Use proper HTTP status codes
-- ❌ Don't use verbs in URLs
-- ❌ Don't return 200 for errors
+- Use nouns for resources, not verbs
+- Use plural nouns: /users not /user
+- Return consistent response format
+- Use proper HTTP status codes
+- Don't use verbs in URLs
+- Don't return 200 for errors
 `,
     tags: ["api", "rest", "web"],
     createdAt: new Date("2025-02-07").toISOString(),
@@ -3999,11 +3994,11 @@ with handle_error():
 
 ## Tips
 
-- ✅ Catch specific exceptions
-- ✅ Use finally for cleanup
-- ✅ Log exceptions properly
-- ❌ Don't catch all exceptions silently
-- ❌ Don't use bare except:
+- Catch specific exceptions
+- Use finally for cleanup
+- Log exceptions properly
+- Don't catch all exceptions silently
+- Don't use bare except:
 `,
     tags: ["python", "exceptions", "error-handling"],
     createdAt: new Date("2025-02-08").toISOString(),
@@ -4063,9 +4058,9 @@ with handle_error():
 
 ## Tips
 
-- ✅ Use Flexbox for 1D layouts
-- ✅ Use Grid for 2D layouts
-- ✅ Combine both when needed
+- Use Flexbox for 1D layouts
+- Use Grid for 2D layouts
+- Combine both when needed
 `,
     tags: ["css", "layout", "frontend"],
     createdAt: new Date("2025-02-09").toISOString(),
@@ -4140,9 +4135,9 @@ def hello():
 
 ## Tips
 
-- ✅ Use fenced code blocks with language
-- ✅ Use tables for structured data
-- ✅ Keep line length reasonable
+- Use fenced code blocks with language
+- Use tables for structured data
+- Keep line length reasonable
 `,
     tags: ["markdown", "documentation", "writing"],
     createdAt: new Date("2025-02-10").toISOString(),
@@ -4218,11 +4213,11 @@ NOT EXISTS stays correct when the other table contains NULL keys. NOT IN does no
 
 ## Tips
 
-- ✅ Filter raw rows in WHERE and groups in HAVING
-- ✅ Use COALESCE when a report should show 0 instead of a blank
-- ✅ Prefer NOT EXISTS to NOT IN for anti-joins
-- ❌ Do not turn every NULL into 0 before you store it; you lose "we do not know yet"
-- ❌ Do not use COUNT(column) when you meant to count rows
+- Filter raw rows in WHERE and groups in HAVING
+- Use COALESCE when a report should show 0 instead of a blank
+- Prefer NOT EXISTS to NOT IN for anti-joins
+- Do not turn every NULL into 0 before you store it; you lose "we do not know yet"
+- Do not use COUNT(column) when you meant to count rows
 `,
     tags: ["aggregation", "null", "group-by", "coalesce", "having"],
     createdAt: new Date("2026-12-08").toISOString(),
@@ -4292,11 +4287,11 @@ Answer:
 
 ## Tips
 
-- ✅ Put the source text in delimiters so it is not mixed with the instruction
-- ✅ Name every key you expect, and what to write when the source is silent
-- ✅ Keep a few fixed examples in the template, not a new style each call
-- ❌ Do not ask for "a JSON object" and also for a friendly introduction
-- ❌ Do not trust a reply that has the object buried after a paragraph; parse the object, or reject the reply
+- Put the source text in delimiters so it is not mixed with the instruction
+- Name every key you expect, and what to write when the source is silent
+- Keep a few fixed examples in the template, not a new style each call
+- Do not ask for "a JSON object" and also for a friendly introduction
+- Do not trust a reply that has the object buried after a paragraph; parse the object, or reject the reply
 `,
     tags: ["prompt", "few-shot", "structured-output"],
     createdAt: new Date("2026-12-08").toISOString(),
@@ -4361,11 +4356,11 @@ Truth: 1, 0, 1, 1, 0. Prediction: 1, 0, 0, 1, 1.
 
 ## Tips
 
-- ✅ Report precision and recall for the class you act on, not accuracy alone
-- ✅ Keep the truth and the prediction in the same row order
-- ✅ Say what you do when the model predicts no positives, because precision has nothing to divide by
-- ❌ Do not average a metric across classes until you know whether each class should count the same
-- ❌ Do not compute the score on the rows the model was trained on and treat it as the score for new rows
+- Report precision and recall for the class you act on, not accuracy alone
+- Keep the truth and the prediction in the same row order
+- Say what you do when the model predicts no positives, because precision has nothing to divide by
+- Do not average a metric across classes until you know whether each class should count the same
+- Do not compute the score on the rows the model was trained on and treat it as the score for new rows
 `,
     tags: ["precision", "recall", "evaluation", "classification"],
     createdAt: new Date("2026-12-08").toISOString(),

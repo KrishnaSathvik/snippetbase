@@ -37,7 +37,7 @@ describe('pre-rendering', () => {
     expect(head.canonical).toBe('https://snippetbase.dev/snippets/sql/deduplication-with-row-number');
     expect(head.noindex).toBe(false);
     expect(head.description.length).toBeLessThanOrEqual(158);
-    expect(html).toContain('Gotchas');
+    expect(html).toContain('Watch out for');
     expect(html).toContain('ROW_NUMBER');
   });
 
@@ -45,6 +45,29 @@ describe('pre-rendering', () => {
     expect(render('/snippets/sql/does-not-exist').head.noindex).toBe(true);
     expect(render('/snippets/cobol').head.noindex).toBe(true);
     expect(render('/library').head.noindex).toBe(true);
+  });
+
+  it('names the technology in every snippet title', async () => {
+    const { snippets, snippetPath, languageLabel } = await import('../src/entry-server');
+    const missing = snippets.filter((s) => !render(snippetPath(s)).head.title.toLowerCase().includes(languageLabel(s.language).toLowerCase()));
+    expect(missing.map((s) => s.id)).toEqual([]);
+  });
+
+  it('technology pages link to every one of their snippets', async () => {
+    const { snippets, snippetPath, languageList } = await import('../src/entry-server');
+    const all = render('/snippets').html;
+    for (const l of languageList) {
+      const { html } = render(`/snippets/${l.key}`);
+      for (const s of snippets.filter((x) => x.language === l.key)) {
+        expect(html, s.id).toContain(`href="${snippetPath(s)}"`);
+        expect(all, s.id).toContain(`href="${snippetPath(s)}"`);
+      }
+    }
+  });
+
+  it('keeps old links with random ids out of search results', () => {
+    expect(render('/snippet/abc123').head.noindex).toBe(true);
+    expect(render('/cheat-sheet/abc123').head.noindex).toBe(true);
   });
 
   it('clamps long descriptions at a word boundary', () => {

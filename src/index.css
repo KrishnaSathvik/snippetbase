@@ -2,36 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design tokens. Light is the default; .dark on <html> switches. */
+/* Design tokens. Light is the default; .dark on <html> switches.
+   Black, white and one blue. Blue means "you can press this" or "you are here".
+   Each theme has its own code colors, checked for readable contrast in
+   tests/colors.test.js. */
 @layer base {
   :root {
-    --bg: 248 250 252;        /* #F8FAFC */
+    --bg: 255 255 255;
     --surface: 255 255 255;
-    --raised: 241 245 249;
-    --line: 226 232 240;
-    --fg: 15 23 42;
-    --muted: 71 85 105;
-    --subtle: 100 116 139;
-    --accent: 13 128 116;      /* teal, darkened for 4.5:1 on white */
-    --accent-strong: 10 104 94;
+    --raised: 244 244 245;
+    --line: 226 226 230;
+    --fg: 10 10 12;
+    --muted: 78 78 86;
+    --subtle: 104 104 113;
+    --accent: 29 78 216;
+    --accent-strong: 30 58 168;
     --on-accent: 255 255 255;
-    --amber: 180 108 6;
-    --coral: 200 62 66;
+    --danger: 185 28 28;
+
+    --code-bg: 247 247 248;
+    --code-line: 226 226 230;
+    --code-fg: 24 24 27;
+    --code-muted: 92 92 101;
+    --code-comment: 98 98 108;
+    --code-punct: 82 82 91;
+    --code-keyword: 29 78 216;
+    --code-function: 109 40 180;
+    --code-string: 20 104 56;
+    --code-number: 160 60 8;
     color-scheme: light;
   }
   .dark {
-    --bg: 12 16 23;            /* #0C1017 */
-    --surface: 23 29 40;       /* #171D28 */
-    --raised: 30 38 52;
-    --line: 41 50 66;
-    --fg: 226 232 240;
-    --muted: 160 172 191;
-    --subtle: 122 135 156;
-    --accent: 57 198 181;      /* #39C6B5 */
-    --accent-strong: 94 217 202;
-    --on-accent: 6 24 22;
-    --amber: 245 184 75;       /* #F5B84B */
-    --coral: 236 111 114;      /* #EC6F72 */
+    --bg: 10 10 11;
+    --surface: 20 20 22;
+    --raised: 32 32 35;
+    --line: 44 44 48;
+    --fg: 244 244 245;
+    --muted: 178 178 186;
+    --subtle: 146 146 155;
+    --accent: 116 169 255;
+    --accent-strong: 156 194 255;
+    --on-accent: 8 12 24;
+    --danger: 248 130 130;
+
+    --code-bg: 20 20 22;
+    --code-line: 44 44 48;
+    --code-fg: 228 228 231;
+    --code-muted: 160 160 170;
+    --code-comment: 142 142 152;
+    --code-punct: 168 168 178;
+    --code-keyword: 122 173 255;
+    --code-function: 205 180 255;
+    --code-string: 139 214 160;
+    --code-number: 247 184 122;
     color-scheme: dark;
   }
 
@@ -40,6 +63,7 @@
     @apply bg-bg font-sans text-fg antialiased;
     font-feature-settings: 'cv11', 'ss01';
     text-rendering: optimizeLegibility;
+    overflow-wrap: break-word;
   }
   code, pre, kbd, samp, .font-mono { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; }
   ::selection { background: rgb(var(--accent) / 0.25); }
@@ -51,79 +75,82 @@
 }
 
 @layer components {
-  .kbd {
-    @apply inline-flex h-5 min-w-[20px] items-center justify-center rounded border border-line bg-surface px-1 font-mono text-[11px] font-medium text-subtle;
-  }
+  .page { @apply mx-auto w-full max-w-5xl px-4 sm:px-8; }
+  .reading { max-width: 70ch; }
+  .page-title { @apply text-[1.6rem] font-semibold leading-tight tracking-tight sm:text-[2rem]; }
+  .lead { @apply mt-2 text-base leading-relaxed text-muted; max-width: 62ch; }
+  .section-title { @apply text-lg font-semibold tracking-tight; }
+  .link { @apply font-medium text-accent underline-offset-4 hover:underline; }
+
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50;
   }
   .btn-primary { @apply btn bg-accent text-on-accent hover:bg-accent-strong; }
   .btn-secondary { @apply btn border border-line bg-surface text-fg hover:bg-raised; }
   .btn-ghost { @apply btn text-muted hover:bg-raised hover:text-fg; }
-  .card { @apply rounded-xl border border-line bg-surface; }
-  .chip {
-    @apply inline-flex items-center gap-1 rounded-md border border-line bg-surface px-2 py-0.5 text-xs font-medium text-muted;
+  .icon-btn { @apply grid h-10 w-10 shrink-0 place-items-center rounded-lg text-muted transition-colors hover:bg-raised hover:text-fg; }
+  .pill {
+    @apply inline-flex h-9 items-center rounded-lg border border-line bg-surface px-3 text-sm text-fg transition-colors hover:bg-raised;
   }
+  .pill[aria-current='page'] { @apply border-accent bg-accent font-medium text-on-accent; }
+  .search-box {
+    @apply items-center gap-2.5 rounded-lg border border-line bg-surface px-3 text-left text-muted transition-colors hover:border-subtle;
+  }
+  .card { @apply rounded-xl border border-line bg-surface; }
   .input {
     @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-fg placeholder:text-subtle focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20;
   }
-  .link { @apply font-medium text-accent underline decoration-accent/30 underline-offset-2 hover:decoration-accent; }
-  .eyebrow { @apply text-xs font-semibold uppercase tracking-wider text-subtle; }
-  .page { @apply mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-10; }
-  .inline-code {
-    @apply rounded border border-line bg-raised px-1 py-px font-mono text-[0.85em] text-fg;
+  .inline-code { @apply rounded bg-raised px-1 py-0.5 font-mono text-[0.88em] text-fg; }
+
+  .code-surface { @apply bg-code-bg text-code-fg; }
+  .code-pre { @apply m-0 font-mono text-[13px] leading-6; tab-size: 4; white-space: pre; }
+  .copy-btn {
+    @apply inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] font-medium text-accent transition-colors hover:bg-raised;
   }
 
-  /* Code surfaces are dark in both themes. */
-  .code-surface { @apply bg-code-bg text-[#D5DEEA]; }
-  .code-pre { @apply m-0 font-mono leading-6; tab-size: 4; white-space: pre; }
-  .code-fade { background: linear-gradient(to top, #0B1017, transparent); }
-
-  /* Long-form content (cheat sheets, explanations). */
-  .prose-sb { @apply text-[15px] leading-7 text-fg; }
+  /* Cheat sheets. */
+  .prose-sb { @apply leading-7; }
   .prose-sb > * + * { @apply mt-4; }
-  .prose-sb .md-h1, .prose-sb .md-h2 { @apply mt-12 border-b border-line pb-2 text-xl font-semibold tracking-tight; }
+  .prose-sb .md-h1, .prose-sb .md-h2 { @apply mt-12 text-xl font-semibold tracking-tight; }
+  .prose-sb > .md-h2:first-child { margin-top: 0; }
   .prose-sb .md-h3 { @apply mt-8 text-base font-semibold; }
-  .prose-sb .md-h4 { @apply mt-6 text-sm font-semibold; }
-  .prose-sb p { @apply text-muted; }
-  .prose-sb strong { @apply font-semibold text-fg; }
-  .prose-sb ul { @apply list-disc space-y-1 pl-5 text-muted marker:text-subtle; }
-  .prose-sb ol { @apply list-decimal space-y-1 pl-5 text-muted marker:text-subtle; }
-  .prose-sb blockquote { @apply border-l-2 border-accent pl-4 italic text-muted; }
-  .prose-sb hr { @apply my-8 border-line; }
+  .prose-sb .md-h4 { @apply mt-6 text-base font-semibold; }
+  .prose-sb strong { @apply font-semibold; }
+  .prose-sb ul { @apply list-disc space-y-1 pl-5 marker:text-subtle; }
+  .prose-sb ol { @apply list-decimal space-y-1 pl-5 marker:text-subtle; }
+  .prose-sb blockquote { @apply border-l-2 border-line pl-4 text-muted; }
+  .prose-sb hr { @apply hidden; }
   .prose-sb .table-wrap { @apply overflow-x-auto rounded-lg border border-line; }
-  .prose-sb table { @apply w-full border-collapse text-sm; }
-  .prose-sb th { @apply bg-raised px-3 py-2 text-left font-semibold text-fg; }
-  .prose-sb td { @apply border-t border-line px-3 py-2 align-top text-muted; }
+  .prose-sb table { @apply w-full border-collapse text-[15px]; }
+  .prose-sb th { @apply bg-raised px-3 py-2 text-left font-semibold; }
+  .prose-sb td { @apply border-t border-line px-3 py-2 align-top; }
 }
 
-/* Prism tokens, tuned for the dark code surface. */
-.token.comment, .token.prolog, .token.doctype, .token.cdata { color: #8593A8; font-style: italic; }
-.token.punctuation { color: #9AA7BA; }
-.token.keyword, .token.important, .token.atrule, .token.rule { color: #7DD3C8; }
-.token.builtin, .token.class-name, .token.function { color: #F5B84B; }
-.token.string, .token.char, .token.attr-value, .token.regex, .token.inserted { color: #A6D98F; }
-.token.number, .token.boolean, .token.constant, .token.symbol { color: #F59E8B; }
-.token.operator, .token.entity, .token.url { color: #C3CDDB; }
-.token.variable, .token.property, .token.tag, .token.selector { color: #93C5FD; }
-.token.decorator, .token.annotation { color: #C4B5FD; }
-.token.deleted { color: #EC6F72; }
+/* Prism tokens. Few colors on purpose: words of the language are blue, names
+   that are called purple, text green, numbers orange, the rest plain. */
+.token.comment, .token.prolog, .token.doctype, .token.cdata { color: rgb(var(--code-comment)); }
+.token.punctuation, .token.operator, .token.entity { color: rgb(var(--code-punct)); }
+.token.keyword, .token.important, .token.atrule, .token.rule, .token.tag, .token.selector { color: rgb(var(--code-keyword)); }
+.token.builtin, .token.class-name, .token.function, .token.decorator, .token.annotation { color: rgb(var(--code-function)); }
+.token.string, .token.char, .token.attr-value, .token.regex, .token.inserted, .token.url { color: rgb(var(--code-string)); }
+.token.number, .token.boolean, .token.constant, .token.symbol { color: rgb(var(--code-number)); }
+.token.deleted { color: rgb(var(--danger)); }
 .token.bold { font-weight: 600; }
 .token.italic { font-style: italic; }
 
 /* Search dialog (cmdk) */
-.sb-cmd-group [cmdk-group-heading] { @apply px-2 pb-1 pt-3 text-xs font-medium text-subtle; }
-.sb-cmd-item { @apply flex cursor-pointer select-none items-center gap-3 rounded-lg px-2.5 py-2 text-sm text-fg; }
+.sb-cmd-group [cmdk-group-heading] { @apply px-2 pb-1 pt-3 text-[13px] font-medium text-subtle; }
+.sb-cmd-item { @apply flex cursor-pointer select-none items-center gap-3 rounded-lg px-2.5 py-2.5 text-[15px] text-fg; }
 .sb-cmd-item[data-selected='true'] { @apply bg-raised; }
 
 /* Print: cheat sheets and snippets print as clean black-on-white reference pages. */
 @media print {
   :root, .dark {
     --bg: 255 255 255; --surface: 255 255 255; --raised: 245 245 245;
-    --fg: 0 0 0; --muted: 40 40 40; --subtle: 90 90 90; --line: 200 200 200;
+    --fg: 0 0 0; --muted: 40 40 40; --subtle: 90 90 90; --line: 200 200 200; --code-bg: 255 255 255;
   }
   html, body { background: #fff !important; color: #000 !important; }
-  [data-print='hide'], .toaster, #sb-mobile-nav { display: none !important; }
+  [data-print='hide'], .toaster { display: none !important; }
   main, article { max-width: none !important; }
   figure, pre, table, li { break-inside: avoid; }
   h2, h3 { break-after: avoid; }

@@ -17,7 +17,7 @@ export const clampDescription = (s, max = 158) => {
   return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.\s]+$/, '') + '…';
 };
 
-export const HOME_TITLE = `${SITE_NAME} — Data engineering snippets and cheat sheets`;
+export const HOME_TITLE = `${SITE_NAME}: data engineering snippets and cheat sheets`;
 
 // Social card for a page: scripts/prerender.mjs writes one 1200x630 PNG per
 // indexable route at /og/<route>.png; the home page and noindex pages use the

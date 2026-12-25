@@ -12,9 +12,9 @@ export default defineConfig(({ isSsrBuild }) => ({
         manifest: {
           name: 'SnippetBase',
           short_name: 'SnippetBase',
-          description: 'Practical code snippets and cheat sheets for developers.',
-          theme_color: '#0C1017',
-          background_color: '#0C1017',
+          description: 'Code snippets and cheat sheets for developers.',
+          theme_color: '#FFFFFF',
+          background_color: '#FFFFFF',
           display: 'standalone',
           icons: [{ src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }],
           start_url: '/',
