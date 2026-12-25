@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { getSnippet, getSnippetById, LANGUAGE_ALIASES, relatedSnippets, snippetPath, SITE_URL } from '../content';
 import { mergedSnippets } from '../data/merged';
 import { languageLabel } from '../content/languages';
+import { snippetDescription, snippetTitle } from '../lib/pageCopy';
 import { Seo, breadcrumbJsonLd } from '../lib/seo';
 import { useUserData } from '../state/UserData';
 import CodeBlock from '../components/CodeBlock';
@@ -87,12 +88,6 @@ const Section = ({ id, title, aside, children }) => (
   </section>
 );
 
-// Google shows the page title on its own, so it always names the technology.
-export const searchTitle = ({ title, language }) => {
-  const label = languageLabel(language);
-  return title.toLowerCase().includes(label.toLowerCase()) ? title : `${title} in ${label}`;
-};
-
 export default function SnippetPage() {
   const { language, slug } = useParams();
   const snippet = getSnippet(language, slug);
@@ -124,8 +119,8 @@ export default function SnippetPage() {
   return (
     <div className="page py-6 sm:py-10">
       <Seo
-        title={searchTitle(snippet)}
-        description={`${sentence(snippet.description)}${snippet.explanation ? ' ' + snippet.explanation.split('\n')[0] : ''}`.slice(0, 300)}
+        title={snippetTitle(snippet)}
+        description={snippetDescription(snippet)}
         path={path}
         type="article"
         jsonLd={{

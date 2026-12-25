@@ -53,6 +53,17 @@ describe('pre-rendering', () => {
     expect(missing.map((s) => s.id)).toEqual([]);
   });
 
+  it('titles and descriptions fit in search results and are never cut', async () => {
+    const { snippets, cheatSheets, snippetPath, cheatSheetPath, languageList } = await import('../src/entry-server');
+    const paths = ['/', '/snippets', '/cheat-sheets', ...languageList.map((l) => `/snippets/${l.key}`), ...snippets.map(snippetPath), ...cheatSheets.map(cheatSheetPath)];
+    for (const path of paths) {
+      const { title, description } = render(path).head;
+      expect(title.length, `${path}: ${title}`).toBeLessThanOrEqual(65);
+      expect(description.length, `${path}: ${description}`).toBeLessThanOrEqual(158);
+      expect(description, path).toMatch(/[.!?]$/);
+    }
+  });
+
   it('technology pages link to every one of their snippets', async () => {
     const { snippets, snippetPath, languageList } = await import('../src/entry-server');
     const all = render('/snippets').html;

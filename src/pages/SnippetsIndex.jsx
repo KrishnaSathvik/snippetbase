@@ -83,8 +83,8 @@ export default function SnippetsIndex() {
         title={meta ? `${meta.label} code snippets and examples` : 'Code snippets for data engineers and developers'}
         description={
           meta
-            ? `${count} copy-ready ${meta.label} snippets, each with a plain explanation: ${meta.blurb}`
-            : `${count} copy-ready snippets with plain explanations for SQL, Python, PySpark, dbt, Airflow, Databricks, Kafka and Docker.`
+            ? `${count} ${meta.label} snippets to copy, each with a plain explanation. ${meta.blurb}`
+            : `${count} code snippets to copy, each with a plain explanation, for SQL, Python, PySpark, dbt, Airflow, Databricks, Kafka and Docker.`
         }
         path={path}
         jsonLd={{ '@context': 'https://schema.org', ...breadcrumbJsonLd(crumbs) }}

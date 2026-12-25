@@ -67,7 +67,7 @@ report.csv after 3 calls`,
 
   'python-dataclass-for-data-validation': {
     title: 'Python Dataclass with Validation',
-    description: 'Validate and normalise fields when a dataclass is created',
+    description: 'Validate and normalize fields when a dataclass is created',
     code: `from dataclasses import dataclass, field
 from datetime import date
 
@@ -316,7 +316,7 @@ print(month_bounds(date(2024, 2, 10)))`,
 
   'python-json-handling-and-pretty-printing': {
     title: 'Python JSON: Custom Types, Pretty Printing and JSON Lines',
-    description: 'Serialise dates, decimals and sets, pretty-print JSON, and read and write JSON Lines',
+    description: 'Serialize dates, decimals and sets, pretty-print JSON, and read and write JSON Lines',
     code: `import json
 from dataclasses import asdict, is_dataclass
 from datetime import date, datetime
@@ -519,7 +519,7 @@ print(features.drop(columns="event_time").to_string(index=False))`,
 
   'python-aggregate-features-from-related-tables': {
     title: 'pandas Aggregate Features from a Related Table',
-    description: 'Summarise a child table (orders) into per-customer features and join them back',
+    description: 'Summarize a child table (orders) into per-customer features and join them back',
     code: `import pandas as pd
 
 

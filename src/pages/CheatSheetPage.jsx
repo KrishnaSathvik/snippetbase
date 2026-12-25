@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { Printer } from 'lucide-react';
 import { cheatSheets, cheatSheetPath, getCheatSheet, SITE_URL } from '../content';
 import { languageLabel } from '../content/languages';
+import { cheatSheetTitle } from '../lib/pageCopy';
 import { Seo, breadcrumbJsonLd } from '../lib/seo';
 import { useUserData } from '../state/UserData';
 import Markdown, { headingsOf, lexMarkdown } from '../components/Markdown';
@@ -51,7 +52,7 @@ export default function CheatSheetPage() {
   return (
     <div className="page py-6 sm:py-10">
       <Seo
-        title={/cheat sheet/i.test(sheet.title) ? sheet.title : `${sheet.title} cheat sheet`}
+        title={cheatSheetTitle(sheet)}
         description={`${sheet.description}. ${toc.length} sections with examples you can copy.`}
         path={path}
         type="article"

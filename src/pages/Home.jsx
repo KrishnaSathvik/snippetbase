@@ -24,7 +24,7 @@ export default function Home() {
     <>
       <Seo
         path="/"
-        description="Copy-ready SQL, Python, PySpark and data engineering snippets with plain explanations, examples and cheat sheets."
+        description="Code snippets and cheat sheets for SQL, Python, PySpark, dbt and more. Copy the code and see how it works in plain words."
         jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'SnippetBase', url: 'https://snippetbase.dev/' }}
       />
       <div className="page">

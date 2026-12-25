@@ -28,7 +28,9 @@ export const ogImagePath = (path, noindex = false) => (noindex || path === '/' ?
 
 export const buildHead = ({ title, description = DEFAULT_DESCRIPTION, path = '/', noindex = false, type = 'website', jsonLd, imageAlt }) => {
   description = clampDescription(description);
-  const fullTitle = title ? `${title} | ${SITE_NAME}` : HOME_TITLE;
+  // Google shows the site name next to the result, so a long title goes without it.
+  const withName = `${title} | ${SITE_NAME}`;
+  const fullTitle = !title ? HOME_TITLE : withName.length > 65 ? title : withName;
   return {
     title: fullTitle,
     description,
